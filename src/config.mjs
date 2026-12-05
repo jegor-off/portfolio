@@ -6,6 +6,7 @@ export const LANGS = ['en', 'ru'];
 export const PAGES = [
   { id: 'home', slug: '' },
   { id: 'studio', slug: 'studio/' },
+  { id: 'ai', slug: 'ai/' },
 ];
 
 export const CONTACTS = {

@@ -1,42 +1,132 @@
 {
  "hub-page": {
   "w": 2880,
-  "h": 1800
+  "h": 1800,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  },
  "hub-constructor": {
   "w": 2880,
-  "h": 1800
+  "h": 1800,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  },
  "charts-editor": {
   "w": 2880,
-  "h": 1800
+  "h": 1800,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  },
  "charts-selected": {
   "w": 2880,
-  "h": 1800
+  "h": 1800,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  },
  "hub-chart-card": {
   "w": 2880,
-  "h": 1440
+  "h": 1440,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  },
  "search-typo": {
   "w": 2480,
-  "h": 1320
+  "h": 1320,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  },
  "search-layout": {
   "w": 2480,
-  "h": 1320
+  "h": 1320,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  },
  "search-synonym": {
   "w": 2480,
-  "h": 1320
+  "h": 1320,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  },
  "search-prefix": {
   "w": 2480,
-  "h": 1320
+  "h": 1320,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  },
  "search-editor": {
   "w": 2880,
-  "h": 1800
+  "h": 1800,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2400
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
  }
 }

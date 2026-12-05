@@ -151,6 +151,7 @@ html { scrollbar-color: var(--line-2) transparent; }
 .ai-l p { grid-column: 7 / 13; }
 .ai-l li:last-child { border-bottom: 1px solid var(--line); }
 .ai-l h3 { font: 500 17px/1.4 var(--text); letter-spacing: -.01em; }
+.ai-l h3 a { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-block: -10px; text-decoration: none; }
 .ai-l p { color: var(--ink-2); font-size: 16px; }
 
 .about { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
@@ -309,4 +310,87 @@ figcaption { font-size: 14px; color: var(--ink-3); margin-top: 12px; max-width: 
   .tl li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
   .tl-d, .tl p { grid-column: 1 / -1; }
   .ft-links { flex-direction: column; gap: 0; }
+}
+
+/* ---------- side projects: the page takes the palette of the app on screen ----------
+   site.js sets body[data-pj] to the band crossing the middle of the viewport.
+   The colour tokens are registered so the browser can interpolate them: one change, a smooth fade. */
+@property --paper   { syntax: "<color>"; inherits: true; initial-value: #F2EFE8; }
+@property --paper-2 { syntax: "<color>"; inherits: true; initial-value: #E8E4DA; }
+@property --ink     { syntax: "<color>"; inherits: true; initial-value: #161513; }
+@property --ink-2   { syntax: "<color>"; inherits: true; initial-value: #57534C; }
+@property --ink-3   { syntax: "<color>"; inherits: true; initial-value: #6F6A62; }
+@property --line    { syntax: "<color>"; inherits: true; initial-value: rgba(22, 21, 19, .14); }
+@property --line-2  { syntax: "<color>"; inherits: true; initial-value: rgba(22, 21, 19, .32); }
+@property --red     { syntax: "<color>"; inherits: true; initial-value: #E23428; }
+@property --pj-f    { syntax: "<color>"; inherits: true; initial-value: #161513; }
+@property --pj-on   { syntax: "<color>"; inherits: true; initial-value: #F2EFE8; }
+
+:root { --pj-f: var(--ink); --pj-on: var(--paper); }
+body { transition: --paper .9s var(--ease), --paper-2 .9s var(--ease), --ink .9s var(--ease), --ink-2 .9s var(--ease), --ink-3 .9s var(--ease), --line .9s var(--ease), --line-2 .9s var(--ease), --red .9s var(--ease), --pj-f .9s var(--ease), --pj-on .9s var(--ease); }
+
+/* Pocket Coach: the app is dark only, so its band is black with gym green in both themes */
+body[data-pj="coach"] { --paper: #0A0B0A; --paper-2: #161717; --ink: #F4F4F5; --ink-2: #A9A9B1; --ink-3: #8D8D95; --line: rgba(244, 244, 245, .12); --line-2: rgba(244, 244, 245, .28); --red: #4ADE80; --pj-f: #4ADE80; --pj-on: #04210F; }
+[data-theme="dark"] body[data-pj="coach"] { --paper: #000000; }
+/* Phrasebook: the full-screen phrase colour, Thai vermilion */
+body[data-pj="phrasebook"] { --paper: #C4472A; --paper-2: #B23E23; --ink: #FFFFFF; --ink-2: #FFFFFF; --ink-3: #FFFFFF; --line: rgba(255, 255, 255, .3); --line-2: rgba(255, 255, 255, .55); --red: #FFFFFF; --pj-f: #131417; --pj-on: #FFFFFF; }
+[data-theme="dark"] body[data-pj="phrasebook"] { --paper: #170C09; --paper-2: #22130E; --ink: #F6EEEA; --ink-2: #C3B2AB; --ink-3: #A39089; --line: rgba(246, 238, 234, .12); --line-2: rgba(246, 238, 234, .28); --red: #FF7A54; --pj-f: #FF7A54; --pj-on: #170C09; }
+/* Chisto: lime on graphite */
+body[data-pj="chisto"] { --paper: #DAFA9C; --paper-2: #CBEC8A; --ink: #0F0F0F; --ink-2: #2D3818; --ink-3: #3E4A26; --line: rgba(15, 15, 15, .16); --line-2: rgba(15, 15, 15, .38); --red: #0F0F0F; --pj-f: #0F0F0F; --pj-on: #DAFA9C; }
+[data-theme="dark"] body[data-pj="chisto"] { --paper: #0F110A; --paper-2: #1A1D14; --ink: #FFFFFF; --ink-2: #B3B7A9; --ink-3: #959A8A; --line: rgba(255, 255, 255, .12); --line-2: rgba(255, 255, 255, .28); --red: #DAFA9C; --pj-f: #DAFA9C; --pj-on: #0F0F0F; }
+/* the phones keep their own edge whatever the band colour */
+body[data-pj="coach"] .ph .shot { outline-color: rgba(255, 255, 255, .22); }
+body[data-pj="phrasebook"] .ph .shot { outline-color: rgba(255, 255, 255, .5); }
+
+.ai-h .lead { grid-column: 1 / 8; }
+.ai-toc { grid-column: 1 / 13; margin-top: clamp(32px, 4vw, 48px); }
+.ai-toc ol { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 15px; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.ai-toc a:hover { border-color: var(--ink); }
+
+.pj { padding-block: clamp(96px, 12vw, 176px) 0; scroll-margin-top: 24px; }
+.pj-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.pj-h { grid-column: 1 / 9; }
+.pj h2 { font-weight: 300; font-size: clamp(44px, 6.6vw, 108px); line-height: .95; letter-spacing: -.05em; }
+.pj-what { margin-top: clamp(20px, 2.4vw, 32px); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 54ch; }
+
+/* phones: the lead screen larger, the rest stepped down like a contact sheet */
+.pj-ph { grid-column: 1 / 13; margin-top: clamp(48px, 6vw, 96px); display: flex; align-items: flex-start; gap: clamp(20px, 3.4vw, 56px); }
+.ph { flex: 0 0 auto; width: clamp(200px, 18vw, 272px); }
+.ph-1 { width: clamp(240px, 24vw, 352px); }
+.ph:nth-child(2) { margin-top: clamp(32px, 5vw, 88px); }
+.ph:nth-child(3) { margin-top: clamp(64px, 10vw, 176px); }
+.ph:nth-child(4) { margin-top: clamp(16px, 2.5vw, 44px); }
+.ph .shot { border-radius: clamp(22px, 2.2vw, 34px); overflow: hidden; background: var(--paper-2); box-shadow: var(--shadow); outline: 1px solid var(--line); outline-offset: -1px; }
+.ph .shot:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+.pj-t { grid-column: 1 / 13; margin-top: clamp(56px, 6vw, 104px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.pj-why { grid-column: 1 / 7; }
+.pj-why h3 { font-size: clamp(24px, 2.3vw, 34px); line-height: 1.15; letter-spacing: -.03em; }
+.pj-why > p { margin-top: 16px; color: var(--ink-2); max-width: 60ch; }
+.pj-side { grid-column: 8 / 13; }
+.pj-n { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); column-gap: var(--gap); }
+.pj-n div { padding: 14px 0 18px; border-top: 1px solid var(--line-2); }
+.pj-n dt { font: 300 clamp(34px, 3.4vw, 52px)/1 var(--display); letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pj-n dd { margin-top: 8px; font-size: 14px; color: var(--ink-3); }
+.pj-stack { margin-top: 24px; font-size: 15px; color: var(--ink-2); }
+.pj-stack span { display: block; font-size: 13px; color: var(--ink-3); }
+.pj-note { margin-top: 12px; font-size: 14px; color: var(--ink-3); }
+.pj-open { margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; background: var(--pj-f); color: var(--pj-on); font-weight: 500; text-decoration: none; }
+.pj-open .ar { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+.pj-open:hover .ar { transform: translate(3px, -3px) rotate(-45deg); }
+
+.pj-last { padding-bottom: clamp(24px, 4vw, 48px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.pj-last h2 { grid-column: 1 / 7; font-size: clamp(32px, 3.6vw, 56px); line-height: 1.02; }
+.pj-last p { grid-column: 7 / 13; color: var(--ink-2); max-width: 60ch; }
+
+.ai-more { margin-top: 24px; }
+
+@media (max-width: 900px) {
+  .ai-h .lead, .pj-h, .pj-why, .pj-side { grid-column: 1 / 13; }
+  .pj-side { margin-top: 40px; }
+  .pj-ph { margin-inline: calc(var(--pad) * -1); padding: 4px var(--pad) 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: thin; }
+  .ph, .ph-1 { width: min(72vw, 300px); scroll-snap-align: start; margin-top: 0 !important; }
+  .pj-last h2, .pj-last p { grid-column: 1 / 13; }
+  .pj-last p { margin-top: 20px; }
 }

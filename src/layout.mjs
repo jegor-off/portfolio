@@ -5,17 +5,20 @@ export const esc = s => String(s)
 
 export const arrow = `<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
 
-// A Studio screenshot: one <picture> per theme, the inactive one is hidden by CSS (and, being lazy, never fetched).
-export function shot(ctx, name, alt, { sizes = '(min-width: 1024px) 66vw, 100vw', cls = '' } = {}) {
+// A screenshot: one <picture> per theme, the inactive one is hidden by CSS (and, being lazy, never fetched).
+// An app that has a single theme gets one picture that shows in both.
+export function shot(ctx, name, alt, { sizes = '(min-width: 1024px) 66vw, 100vw', cls = '', eager = false } = {}) {
   const m = ctx.shots[name];
-  const w1 = Math.min(1200, m.w), w2 = Math.min(2400, m.w);
+  const [s1, s2] = m.ws || [1200, 2400];
+  const w1 = Math.min(s1, m.w), w2 = Math.min(s2, m.w);
   const h1 = Math.round(m.h * w1 / m.w);
-  const base = `${ctx.rel}assets/img/studio/${name}`;
-  const pic = th => `<picture class="th-${th}">` +
+  const base = `${ctx.rel}assets/img/${m.dir || 'studio'}/${name}`;
+  const themes = m.themes || ['light', 'dark'];
+  const pic = th => `<picture${themes.length > 1 ? ` class="th-${th}"` : ''}>` +
     `<source type="image/avif" srcset="${base}-${th}-${w1}.avif ${w1}w, ${base}-${th}-${w2}.avif ${w2}w" sizes="${sizes}">` +
     `<source type="image/webp" srcset="${base}-${th}-${w1}.webp ${w1}w, ${base}-${th}-${w2}.webp ${w2}w" sizes="${sizes}">` +
-    `<img src="${base}-${th}-${w1}.webp" width="${w1}" height="${h1}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
-  return `<button class="shot ${cls}" type="button" aria-label="${esc(ctx.t.ui.openShot)}: ${esc(alt)}">${pic('light')}${pic('dark')}</button>`;
+    `<img src="${base}-${th}-${w1}.webp" width="${w1}" height="${h1}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" data-full="${base}-${th}-${w2}"></picture>`;
+  return `<button class="shot ${cls}" type="button" aria-label="${esc(ctx.t.ui.openShot)}: ${esc(alt)}">${themes.map(pic).join('')}</button>`;
 }
 
 const themeIcon = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>`;
@@ -63,7 +66,7 @@ if(l==='ru'||(!l&&/^ru\\b/i.test((navigator.languages&&navigator.languages[0])||
   <a class="nm" href="${homeHref}"${page.slug === '' ? ' aria-current="page"' : ''}>${esc(t.meta.name)}</a>
   <nav class="nav" aria-label="${esc(t.ui.nav.label)}">
     <a href="${homeHref}#work">${esc(t.ui.nav.work)}</a>
-    <a href="${homeHref}#ai">${esc(t.ui.nav.ai)}</a>
+    <a href="${ctx.has('ai') ? ctx.href(lang, ctx.slugOf('ai')) : homeHref + '#ai'}">${esc(t.ui.nav.ai)}</a>
     <a href="${homeHref}#about">${esc(t.ui.nav.about)}</a>
   </nav>
   <div class="ctl">

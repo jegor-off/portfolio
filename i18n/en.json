@@ -6,7 +6,12 @@
     "skip": "Skip to content"
   },
   "ui": {
-    "nav": { "label": "Main", "work": "Work", "ai": "Built with AI", "about": "About" },
+    "nav": {
+      "label": "Main",
+      "work": "Work",
+      "ai": "Built with AI",
+      "about": "About"
+    },
     "lang": "Language",
     "theme": "Dark theme",
     "openShot": "Open the screenshot full size",
@@ -35,13 +40,34 @@
     "heroCap": "Studio: a knowledge hub page exported from my editor into a wiki.",
     "numsCaption": "October 2025 – October 2026, 13 months",
     "nums": [
-      { "n": "110", "t": "knowledge-base pages written from scratch" },
-      { "n": "2,841", "t": "edits across 181 Confluence pages" },
-      { "n": "22", "t": "trainee training flows supervised" },
-      { "n": "77", "t": "trainees trained, 33 cleared for probation" },
-      { "n": "6", "t": "specialists reporting to me" },
-      { "n": "3", "t": "teams on one documentation design system" },
-      { "n": "7", "t": "browser extensions shipped for support agents" }
+      {
+        "n": "110",
+        "t": "knowledge-base pages written from scratch"
+      },
+      {
+        "n": "2,841",
+        "t": "edits across 181 Confluence pages"
+      },
+      {
+        "n": "22",
+        "t": "trainee training flows supervised"
+      },
+      {
+        "n": "77",
+        "t": "trainees trained, 33 cleared for probation"
+      },
+      {
+        "n": "6",
+        "t": "specialists reporting to me"
+      },
+      {
+        "n": "3",
+        "t": "teams on one documentation design system"
+      },
+      {
+        "n": "7",
+        "t": "browser extensions shipped for support agents"
+      }
     ],
     "workTitle": "Work",
     "workIntro": "Training programmes, a knowledge base, tools for agents and one product of my own. Each began with a problem I saw on the support floor.",
@@ -51,23 +77,59 @@
       "meta": "May – November 2026 · idea, product and UX decisions"
     },
     "cases": [
-      { "id": "trainee", "title": "Trainee programme", "text": "One Moodle course trainees are assessed on before probation, an onboarding deck and a training space for remote trainees.", "fact": "77 trained · 33 cleared" },
-      { "id": "kb", "title": "Knowledge base and documentation design system", "text": "Moved the knowledge base to Confluence, then gave three teams one look and one content logic.", "fact": "110 pages · 3 teams" },
-      { "id": "tools", "title": "Tools for support agents", "text": "Seven browser extensions that remove manual steps inside the ticket, plus a template generator and a one-to-one page.", "fact": "7 extensions" },
-      { "id": "kpi", "title": "KPI and bonus regulation", "text": "The KPI and bonus rules merged into one article with interactive calculators.", "fact": "17 sections · 7 calculators" }
+      {
+        "id": "trainee",
+        "title": "Trainee programme",
+        "text": "One Moodle course trainees are assessed on before probation, an onboarding deck and a training space for remote trainees.",
+        "fact": "77 trained · 33 cleared"
+      },
+      {
+        "id": "kb",
+        "title": "Knowledge base and documentation design system",
+        "text": "Moved the knowledge base to Confluence, then gave three teams one look and one content logic.",
+        "fact": "110 pages · 3 teams"
+      },
+      {
+        "id": "tools",
+        "title": "Tools for support agents",
+        "text": "Seven browser extensions that remove manual steps inside the ticket, plus a template generator and a one-to-one page.",
+        "fact": "7 extensions"
+      },
+      {
+        "id": "kpi",
+        "title": "KPI and bonus regulation",
+        "text": "The KPI and bonus rules merged into one article with interactive calculators.",
+        "fact": "17 sections · 7 calculators"
+      }
     ],
     "aiTitle": "Built with AI",
     "aiIntro": "Side projects. Each one is a learning or habit system I designed and shipped with AI as a pair programmer.",
     "ai": [
-      { "title": "Pocket Coach", "text": "A personal trainer in a PWA: the gym programme is deterministic, AI only picks exercises once a week." },
-      { "title": "Phrasebook", "text": "Offline phrasebook for Thailand, Vietnam and Malaysia with Russian transcription." },
-      { "title": "Chisto", "text": "One hour a day keeps the flat clean, with the apartment drawn as an SVG floor plan." },
-      { "title": "Karaoke for Windows", "text": "Guests' phones become wireless microphones through a QR code." },
-      { "title": "Site redesign userscripts", "text": "Full redesigns of two old websites with a sticky search and light and dark themes." }
+      {
+        "id": "coach",
+        "title": "Pocket Coach",
+        "text": "A personal trainer in a PWA: the gym programme follows fixed rules, AI only picks exercises once a week."
+      },
+      {
+        "id": "phrasebook",
+        "title": "Phrasebook",
+        "text": "Offline phrasebook for Thailand, Vietnam and Malaysia with Russian transcription."
+      },
+      {
+        "id": "chisto",
+        "title": "Chisto",
+        "text": "A cleaning habit that starts at two minutes a day, with the apartment drawn as an SVG floor plan."
+      },
+      {
+        "id": "scripts",
+        "title": "Site redesign userscripts",
+        "text": "Full redesigns of two old websites with a sticky search and light and dark themes."
+      }
     ],
     "aboutTitle": "About",
     "about": "I've been teaching people since 2018: first wine, now payment support. I make the product and UX calls and build working tools with AI as a pair programmer.",
-    "aboutLink": "My path from wine educator to L&D"
+    "aboutLink": "My path from wine educator to L&D",
+    "aiLink": "All side projects"
   },
   "studio": {
     "title": "Studio: internal docs people actually open — Egor Dziuban",
@@ -75,10 +137,22 @@
     "h1": "Studio: internal docs people actually open",
     "lead": "Two visual editors for company documentation. Charts builds org charts with roles, people and the documents that connect teams. Hubs assembles knowledge-base landing pages with a built-in smart search. Both export a single self-contained HTML page that drops straight into Confluence.",
     "facts": [
-      { "k": "Product", "v": "Static web app, free and open source" },
-      { "k": "Timeline", "v": "May – November 2026" },
-      { "k": "My part", "v": "Idea, product and UX decisions, review" },
-      { "k": "Built with", "v": "Plain HTML, CSS, JS · Claude Code" }
+      {
+        "k": "Product",
+        "v": "Static web app, free and open source"
+      },
+      {
+        "k": "Timeline",
+        "v": "May – November 2026"
+      },
+      {
+        "k": "My part",
+        "v": "Idea, product and UX decisions, review"
+      },
+      {
+        "k": "Built with",
+        "v": "Plain HTML, CSS, JS · Claude Code"
+      }
     ],
     "heroCap": "A hub page exported from Studio. All screenshots show a fictional support team; the product interface is in Russian.",
     "originTitle": "It started as an org chart",
@@ -110,29 +184,84 @@
     "searchTitle": "A search engine that runs in the reader's browser",
     "searchBefore": "Before, the global Confluence search returned everything, and a team search looked only at titles and short descriptions.",
     "searchIntro": "Now the hub owner picks the pages of their space. When a reader opens the hub, their browser fetches those pages through the Confluence REST API with the reader's own permissions, builds an index and searches it. Pages a reader cannot open never reach their results. No server, no database, no third party.",
-    "field": { "n": "1,400", "t": "lines of dependency-free JavaScript: the whole search engine, shipped inside the exported page" },
+    "field": {
+      "n": "1,400",
+      "t": "lines of dependency-free JavaScript: the whole search engine, shipped inside the exported page"
+    },
     "pipeLabel": "How a query is answered",
     "pipe": [
-      { "b": "Fetch", "s": "Confluence REST API, as the reader" },
-      { "b": "Extract", "s": "Text, headings, expand blocks, HTML macros" },
-      { "b": "Stem", "s": "Snowball for Russian, a light English stemmer" },
-      { "b": "Index", "s": "Title, headings and body as separate fields" },
-      { "b": "Understand", "s": "Layout, translit, typos, prefixes, synonyms", "key": true },
-      { "b": "Rank", "s": "BM25F with phrase and proximity bonuses", "key": true },
-      { "b": "Show", "s": "Highlighted snippets under their heading" }
+      {
+        "b": "Fetch",
+        "s": "Confluence REST API, as the reader"
+      },
+      {
+        "b": "Extract",
+        "s": "Text, headings, expand blocks, HTML macros"
+      },
+      {
+        "b": "Stem",
+        "s": "Snowball for Russian, a light English stemmer"
+      },
+      {
+        "b": "Index",
+        "s": "Title, headings and body as separate fields"
+      },
+      {
+        "b": "Understand",
+        "s": "Layout, translit, typos, prefixes, synonyms",
+        "key": true
+      },
+      {
+        "b": "Rank",
+        "s": "BM25F with phrase and proximity bonuses",
+        "key": true
+      },
+      {
+        "b": "Show",
+        "s": "Highlighted snippets under their heading"
+      }
     ],
     "examples": [
-      { "img": "search-typo", "q": "refnud limts", "t": "Typos: up to two edits in a long word. The engine says it corrected the query and offers an exact-match fallback.", "alt": "Search for 'refnud limts' corrected to 'refund limits'" },
-      { "img": "search-layout", "q": "дшьшеы", "t": "\"limits\" typed with the Russian layout still on. Layout and translit apply to the whole line, because on a Russian layout the \".\" key is the letter \"ю\".", "alt": "Search typed in the wrong keyboard layout finds 'limits'" },
-      { "img": "search-synonym", "q": "case escalation", "t": "Synonyms from the author's dictionary: \"case\" finds pages that only say \"ticket\".", "alt": "Search for 'case escalation' finds ticket pages through synonyms" },
-      { "img": "search-prefix", "q": "statu", "t": "Prefixes: results appear while the last word is still being typed.", "alt": "Search for 'statu' finds statuses as the reader types" }
+      {
+        "img": "search-typo",
+        "q": "refnud limts",
+        "t": "Typos: up to two edits in a long word. The engine says it corrected the query and offers an exact-match fallback.",
+        "alt": "Search for 'refnud limts' corrected to 'refund limits'"
+      },
+      {
+        "img": "search-layout",
+        "q": "дшьшеы",
+        "t": "\"limits\" typed with the Russian layout still on. Layout and translit apply to the whole line, because on a Russian layout the \".\" key is the letter \"ю\".",
+        "alt": "Search typed in the wrong keyboard layout finds 'limits'"
+      },
+      {
+        "img": "search-synonym",
+        "q": "case escalation",
+        "t": "Synonyms from the author's dictionary: \"case\" finds pages that only say \"ticket\".",
+        "alt": "Search for 'case escalation' finds ticket pages through synonyms"
+      },
+      {
+        "img": "search-prefix",
+        "q": "statu",
+        "t": "Prefixes: results appear while the last word is still being typed.",
+        "alt": "Search for 'statu' finds statuses as the reader types"
+      }
     ],
     "rankTitle": "Ranking that respects where a word is",
     "rankText": "BM25F weighs each field of a page differently, so a match in the title beats the same word buried in the body. On top come bonuses for the exact phrase and for query words standing close together. Pages with every word come first; partial matches appear only when nothing matches fully.",
     "weights": [
-      { "k": "Page title", "v": 8 },
-      { "k": "Subheading", "v": 3 },
-      { "k": "Body text", "v": 1 }
+      {
+        "k": "Page title",
+        "v": 8
+      },
+      {
+        "k": "Subheading",
+        "v": 3
+      },
+      {
+        "k": "Body text",
+        "v": 1
+      }
     ],
     "weightsLabel": "Field weights",
     "rankList": [
@@ -143,15 +272,33 @@
     "editorAlt": "Full-screen search editor with sections, subsections and page links",
     "chartsTitle": "Org charts with the paperwork attached",
     "chartsIntro": "A chart shows not only who reports to whom but which agreements hold the teams together. Documents sit as bubbles right on the links; a click on a card opens duties, people and documents. The same chart embeds into a hub as a snapshot, so the hub stays self-contained.",
-    "chartsSelected": { "cap": "Editor: a selected block, its colour, duties and people.", "alt": "Chart editor with a selected supervisor block and its properties panel" },
-    "chartsCard": { "cap": "Inside a hub: the switcher in the heading and an opened role card.", "alt": "Org chart embedded in a hub with an opened role card" },
+    "chartsSelected": {
+      "cap": "Editor: a selected block, its colour, duties and people.",
+      "alt": "Chart editor with a selected supervisor block and its properties panel"
+    },
+    "chartsCard": {
+      "cap": "Inside a hub: the switcher in the heading and an opened role card.",
+      "alt": "Org chart embedded in a hub with an opened role card"
+    },
     "decisionsTitle": "Decisions made in the back-and-forth with AI",
     "decisionsIntro": "My part was the product and UX calls. Four of them.",
     "decisions": [
-      { "b": "One input instead of a dashboard.", "t": "The first search UI had a heading, a status line and index counters. I cut it to one input and a thin progress line: readers don't need stem counts." },
-      { "b": "A cache that knows what it was built from.", "t": "The cache was keyed to the number of links, so swapping one link kept a stale index. Now it carries a signature of everything it was built from." },
-      { "b": "Layout fixes apply to the whole query.", "t": "On a Russian layout the \".\" key is the letter \"ю\", so fixing words one by one broke queries." },
-      { "b": "Browser storage instead of a hosted database.", "t": "Internal docs should not travel to a third party to be edited." }
+      {
+        "b": "One input instead of a dashboard.",
+        "t": "The first search UI had a heading, a status line and index counters. I cut it to one input and a thin progress line: readers don't need stem counts."
+      },
+      {
+        "b": "A cache that knows what it was built from.",
+        "t": "The cache was keyed to the number of links, so swapping one link kept a stale index. Now it carries a signature of everything it was built from."
+      },
+      {
+        "b": "Layout fixes apply to the whole query.",
+        "t": "On a Russian layout the \".\" key is the letter \"ю\", so fixing words one by one broke queries."
+      },
+      {
+        "b": "Browser storage instead of a hosted database.",
+        "t": "Internal docs should not travel to a third party to be edited."
+      }
     ],
     "archTitle": "No server, no accounts, nothing leaves the browser",
     "archIntro": "Studio started on a hosted database and moved to plain browser storage. People exchange work as files instead.",
@@ -170,21 +317,198 @@
       "Light and dark themes in the editors and in every exported page"
     ],
     "nums": [
-      { "n": "5", "t": "HTML files, the whole product" },
-      { "n": "14k", "t": "lines of hand-written code" },
-      { "n": "0", "t": "dependencies and build steps" },
-      { "n": "64", "t": "commits, May to November 2026" }
+      {
+        "n": "5",
+        "t": "HTML files, the whole product"
+      },
+      {
+        "n": "14k",
+        "t": "lines of hand-written code"
+      },
+      {
+        "n": "0",
+        "t": "dependencies and build steps"
+      },
+      {
+        "n": "64",
+        "t": "commits, May to November 2026"
+      }
     ],
     "timelineTitle": "From an org chart editor to a documentation studio",
     "timeline": [
-      { "d": "May 2026", "b": "OrgChart editor.", "t": "A canvas editor for team structures with a dashboard and a read-only viewer." },
-      { "d": "Aug 14", "b": "Hubs and the Studio name.", "t": "A hub page builder joins Charts as a peer product, with HTML import and a per-hub library." },
-      { "d": "Aug 14–17", "b": "Local-first.", "t": "The hosted database is dropped for browser storage and file exchange; all personal and company data stripped from examples." },
-      { "d": "Aug 19–28", "b": "Chats, search, badges.", "t": "Chat sections, the in-browser search engine, platform badges and tile previews." },
-      { "d": "Sep 2026", "b": "Charts inside hubs.", "t": "One chart renderer shared by the editor, the export and the hub; a section switcher in the heading." },
-      { "d": "Oct 2026", "b": "Tables and documents.", "t": "Table sections, collapsible blocks, documents on links, blocks and groups." },
-      { "d": "Nov 12", "b": "Catalog and selective import.", "t": "A catalog view and subsections for search, copying the module between hubs, importing only chosen blocks." }
+      {
+        "d": "May 2026",
+        "b": "OrgChart editor.",
+        "t": "A canvas editor for team structures with a dashboard and a read-only viewer."
+      },
+      {
+        "d": "Aug 14",
+        "b": "Hubs and the Studio name.",
+        "t": "A hub page builder joins Charts as a peer product, with HTML import and a per-hub library."
+      },
+      {
+        "d": "Aug 14–17",
+        "b": "Local-first.",
+        "t": "The hosted database is dropped for browser storage and file exchange; all personal and company data stripped from examples."
+      },
+      {
+        "d": "Aug 19–28",
+        "b": "Chats, search, badges.",
+        "t": "Chat sections, the in-browser search engine, platform badges and tile previews."
+      },
+      {
+        "d": "Sep 2026",
+        "b": "Charts inside hubs.",
+        "t": "One chart renderer shared by the editor, the export and the hub; a section switcher in the heading."
+      },
+      {
+        "d": "Oct 2026",
+        "b": "Tables and documents.",
+        "t": "Table sections, collapsible blocks, documents on links, blocks and groups."
+      },
+      {
+        "d": "Nov 12",
+        "b": "Catalog and selective import.",
+        "t": "A catalog view and subsections for search, copying the module between hubs, importing only chosen blocks."
+      }
     ],
     "next": "Next: the trainee programme"
+  },
+  "ai": {
+    "title": "Built with AI — Egor Dziuban",
+    "description": "Side projects: a gym coach, an offline phrasebook and a cleaning habit app, designed and shipped with AI as a pair programmer.",
+    "h1": "Built with AI",
+    "lead": "Side projects. Each one is a learning or habit system I designed and shipped with AI as a pair programmer.",
+    "open": "Open the app",
+    "stack": "Stack",
+    "projects": [
+      {
+        "id": "coach",
+        "title": "Pocket Coach",
+        "what": "A personal trainer in a PWA. It builds a weekly gym programme for the chosen days, runs the workout and shows on a body figure which muscles were really trained.",
+        "h3": "AI does not count the weights",
+        "text": "Progression follows fixed rules: double progression, a heavier weight only after two successful sessions in a row, a 10% deload after two failures at RPE 9+. After the model answers, an engine balances weekly volume across 14 muscle groups to 90–115% of target and fits the session into its time limit.",
+        "ticks": [
+          "Knows the machines in my gym; staple exercises stay in every session.",
+          "Works without a network in the gym: sets wait in a queue and sync when the connection is back.",
+          "The model is called once a week to pick exercises and split the week, about 3–4k tokens."
+        ],
+        "nums": [
+          {
+            "n": "1×",
+            "t": "AI call a week"
+          },
+          {
+            "n": "14",
+            "t": "muscle groups balanced"
+          },
+          {
+            "n": "90–115%",
+            "t": "of the weekly target"
+          }
+        ],
+        "stack": "Cloudflare Workers, Workers AI, TypeScript, Vite, D1 migrations, tests",
+        "note": "Invite-only, so the screenshots show demo data.",
+        "shots": [
+          {
+            "name": "coach-muscles",
+            "alt": "Progress screen: front and back body figures with the muscles trained this week filled in green, 9 of 16 groups"
+          },
+          {
+            "name": "coach-today",
+            "alt": "Workout in progress: seated leg press, three sets of 120 kg ticked off, with last session’s numbers above"
+          },
+          {
+            "name": "coach-plan",
+            "alt": "Weekly programme: the engine’s note on balanced volume and the sets per muscle group"
+          },
+          {
+            "name": "coach-library",
+            "alt": "Exercise library with muscle filters and machine photos"
+          }
+        ]
+      },
+      {
+        "id": "phrasebook",
+        "title": "Phrasebook",
+        "what": "An offline PWA for a trip through Thailand, Vietnam and Malaysia: 167 phrases in each of the three languages, with Russian transcription, plus the route with places, hours and maps.",
+        "h3": "Show the screen, not your accent",
+        "text": "Tap a phrase and it fills the screen in the local script, so the other person can read it even when the pronunciation fails. Each country has its own colour.",
+        "ticks": [
+          "Phrases that are not in the book go to an AI translator on Cloudflare Workers AI (Llama 4 Scout). It returns the translation and a Russian transcription, with one automatic correction pass.",
+          "The free tier covers about 1,400 requests a day; saved translations work offline.",
+          "Ships as a hosted app and as one standalone HTML file."
+        ],
+        "nums": [
+          {
+            "n": "167 × 3",
+            "t": "phrases and languages"
+          },
+          {
+            "n": "~1,400",
+            "t": "free AI translations a day"
+          }
+        ],
+        "stack": "PWA, Cloudflare Workers, Workers AI",
+        "url": "https://razgovornik.zak-sama.workers.dev/",
+        "shots": [
+          {
+            "name": "phrasebook-list",
+            "alt": "Thai phrase list: Russian meaning, Thai script and a transcription with stress marks"
+          },
+          {
+            "name": "phrasebook-show",
+            "alt": "A Thai phrase for “good morning” shown full screen on a vermilion background, with transcription"
+          },
+          {
+            "name": "phrasebook-ai",
+            "alt": "AI translation of a phrase that is not in the book, with transcription and buttons to show, play and save"
+          }
+        ]
+      },
+      {
+        "id": "chisto",
+        "title": "Chisto",
+        "what": "A cleaning habit for one apartment. It starts with a couple of minutes a day, and once that sticks, the daily norm grows by a step.",
+        "h3": "The apartment is the interface",
+        "text": "The flat is drawn as an SVG floor plan from measurements and photos. Each task lights up its room and furniture, and the brighter a room on the plan, the more recently it was cleaned.",
+        "ticks": [
+          "Every day it picks the tasks that have gone longest undone.",
+          "The norm climbs in 10 steps, from 2 minutes to 75, the whole flat. When life gets busy it steps down, with no penalty.",
+          "A supplies list: tap what is running out and get a shopping list."
+        ],
+        "nums": [
+          {
+            "n": "10",
+            "t": "steps of the daily norm"
+          },
+          {
+            "n": "2 → 75",
+            "t": "minutes a day"
+          }
+        ],
+        "stack": "PWA, Cloudflare Workers, SVG",
+        "url": "https://chisto.zak-sama.workers.dev/",
+        "shots": [
+          {
+            "name": "chisto-today",
+            "alt": "Today screen: five minutes after dinner, the bedroom and hallway highlighted on the floor plan"
+          },
+          {
+            "name": "chisto-flat",
+            "alt": "The whole apartment as a floor plan with furniture, rooms shaded by how recently they were cleaned"
+          },
+          {
+            "name": "chisto-rhythm",
+            "alt": "Rhythm screen: the daily norm as ten rising steps, currently five minutes"
+          }
+        ]
+      }
+    ],
+    "scripts": {
+      "id": "scripts",
+      "title": "Site redesign userscripts",
+      "text": "Tampermonkey scripts that fully redesign two old websites, a subtitles site and a torrent tracker forum: a sticky search header, light and dark themes, cleaner results, ads hidden."
+    }
   }
 }

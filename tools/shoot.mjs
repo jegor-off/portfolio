@@ -36,7 +36,10 @@ const once = ev => new Promise(fn => waiters.push({ ev, fn }));
 
 await send('Page.enable');
 for (const url of urls) {
-  const slug = new URL(url).pathname.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'en';
+  const u = new URL(url);
+  const path = u.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '_');
+  const local = /^(localhost|127\.0\.0\.1)$/.test(u.hostname);
+  const slug = local ? (path || 'en') : [u.hostname.split('.')[0], path].filter(Boolean).join('_');
   for (const theme of ['light', 'dark']) {
     for (const [w, mobile] of [[375, true], [1440, false]]) {
       await send('Emulation.setDeviceMetricsOverride', { width: w, height: mobile ? 812 : 900, deviceScaleFactor: 1, mobile });
@@ -56,6 +59,18 @@ for (const url of urls) {
       const f = join(outDir, `${slug}-${w}-${theme}.png`);
       writeFileSync(f, Buffer.from(shot.result.data, 'base64'));
       console.log(f, sh + 'px');
+      // BANDS=1: also one viewport frame per [data-pj] band, after its palette has faded in
+      if (process.env.BANDS) {
+        const n = (await send('Runtime.evaluate', { expression: 'document.querySelectorAll("main [data-pj]").length', returnByValue: true })).result.result.value;
+        await send('Emulation.setDeviceMetricsOverride', { width: w, height: mobile ? 812 : 900, deviceScaleFactor: 1, mobile });
+        await send('Runtime.evaluate', { expression: 'window.scrollTo(0, 0)' }); await sleep(400);
+        for (let b = 0; b < n; b++) {
+          await send('Runtime.evaluate', { expression: `document.querySelectorAll("main [data-pj]")[${b}].scrollIntoView({block: ${b ? '"start"' : '"center"'}}); window.scrollBy(0, ${b ? -24 : 0})` });
+          await sleep(1500);
+          const v = await send('Page.captureScreenshot', { format: 'png' });
+          writeFileSync(join(outDir, `${slug}-${w}-${theme}-band${b}.png`), Buffer.from(v.result.data, 'base64'));
+        }
+      }
     }
   }
 }

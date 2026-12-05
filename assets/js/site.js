@@ -30,12 +30,29 @@
     document.querySelectorAll('button.shot').forEach(b => b.addEventListener('click', () => {
       const shown = [...b.querySelectorAll('img')].find(i => i.offsetParent !== null) || b.querySelector('img');
       const src = shown.currentSrc || shown.src;
-      img.src = src.replace(/-1200\.(avif|webp)$/, '-2400.$1');
+      img.src = shown.dataset.full + (src.match(/\.(avif|webp)$/) || ['.webp'])[0];
       img.alt = shown.alt;
       if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
     }));
     lb.addEventListener('click', close);
     lb.addEventListener('close', () => { img.removeAttribute('src'); });
+  }
+
+  // Side projects: the band crossing the middle of the viewport lends the page its palette (CSS does the fade)
+  const bands = [...document.querySelectorAll('main [data-pj], .ft')];
+  if (bands.length > 1) {
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const mid = innerHeight / 2;
+      let cur = bands[0];
+      for (const b of bands) if (b.getBoundingClientRect().top <= mid) cur = b;
+      const pj = cur.dataset.pj || 'base'; // the footer hands the page back to the site's own palette
+      if (document.body.dataset.pj !== pj) document.body.dataset.pj = pj;
+    };
+    addEventListener('scroll', () => { raf = raf || requestAnimationFrame(pick); }, { passive: true });
+    addEventListener('resize', pick);
+    pick();
   }
 
   // Gallery

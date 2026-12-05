@@ -1,0 +1,128 @@
+{
+ "coach-muscles": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "dark"
+  ]
+ },
+ "coach-today": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "dark"
+  ]
+ },
+ "coach-plan": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "dark"
+  ]
+ },
+ "coach-library": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "dark"
+  ]
+ },
+ "phrasebook-show": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
+ },
+ "phrasebook-list": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
+ },
+ "phrasebook-ai": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
+ },
+ "chisto-today": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
+ },
+ "chisto-flat": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
+ },
+ "chisto-rhythm": {
+  "w": 780,
+  "h": 1688,
+  "dir": "apps",
+  "ws": [
+   390,
+   780
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ]
+ }
+}

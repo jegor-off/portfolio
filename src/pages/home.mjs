@@ -13,7 +13,8 @@ export function render(ctx) {
     return `<li class="case"><h3>${title}</h3><p>${esc(c.text)}</p><span class="case-f">${esc(c.fact)}</span></li>`;
   }).join('');
 
-  const ai = h.ai.map(a => `<li><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></li>`).join('');
+  const aiHref = ctx.has('ai') ? ctx.href(lang, ctx.slugOf('ai')) : null;
+  const ai = h.ai.map(a => `<li><h3>${aiHref ? `<a href="${aiHref}#${a.id}">${esc(a.title)}${arrow}</a>` : esc(a.title)}</h3><p>${esc(a.text)}</p></li>`).join('');
 
   const body = `
 <section class="hero wrap">
@@ -49,6 +50,7 @@ export function render(ctx) {
 <section class="ai wrap" id="ai" aria-labelledby="ai-h">
   <div class="sh"><h2 id="ai-h">${esc(h.aiTitle)}</h2><p>${esc(h.aiIntro)}</p></div>
   <ul class="ai-l">${ai}</ul>
+  ${aiHref ? `<a class="more ai-more" href="${aiHref}">${esc(h.aiLink)}${arrow}</a>` : ''}
 </section>
 
 <section class="about wrap" id="about" aria-labelledby="about-h">

@@ -22,7 +22,9 @@
     "examples": "Примеры поиска",
     "readCase": "Читать кейс",
     "home": "Главная",
-    "top": "Наверх"
+    "top": "Наверх",
+    "cv": "Скачать резюме",
+    "cvFile": "Egor-Dziuban-CV-RU.pdf"
   },
   "footer": {
     "contact": "Написать мне",

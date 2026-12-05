@@ -479,3 +479,25 @@ body[data-pj="night"] { --paper: #121110; --paper-2: #1D1C1A; --ink: #F2EFE8; --
 }
 .apr .sh h2 { grid-column: 1 / 7; }
 @media (max-width: 900px) { .apr .sh h2 { grid-column: 1 / 13; } }
+
+/* CV download: a quiet pill in the header, a solid one under the e-mail */
+.cv-h, .cv-f { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border-radius: 999px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: border-color .2s, background-color .2s, color .2s; }
+.cv-h svg, .cv-f svg { width: 18px; height: 18px; flex: none; }
+.cv-h { padding: 0 16px 0 12px; border: 1px solid var(--line-2); font-size: 14px; }
+.cv-h:hover { border-color: var(--ink); }
+.cv-f { grid-column: 1 / 13; justify-self: start; margin-top: 28px; min-height: 52px; padding: 0 24px 0 18px; background: var(--ink); color: var(--paper); font-size: 16px; }
+.cv-f:hover { background: var(--red); color: #fff; }
+.cv-f:focus-visible { outline-offset: 4px; }
+@media (max-width: 640px) {
+  .cv-h { width: 44px; padding: 0; justify-content: center; }
+  .cv-h span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nm { grid-column: 1 / 6; }
+  .ctl { grid-column: 6 / 13; }
+}
+/* tablet: name and controls on one line, the menu on its own line below */
+@media (max-width: 1100px) and (min-width: 641px) {
+  .hd { grid-template-columns: minmax(0, 1fr) auto; padding-top: 8px; }
+  .nm { grid-column: 1; grid-row: 1; }
+  .ctl { grid-column: 2; grid-row: 1; }
+  .nav { grid-column: 1 / -1; grid-row: 2; margin-left: -12px; }
+}

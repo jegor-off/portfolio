@@ -23,6 +23,11 @@ export function shot(ctx, name, alt, { sizes = '(min-width: 1024px) 66vw, 100vw'
 
 const themeIcon = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>`;
 
+const dlIcon = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9M6 9l4 4 4-4M4.5 16.5h11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+
+// The CV in the page's language, downloaded under a readable name.
+const cvLink = (ctx, cls) => `<a class="${cls}" href="${ctx.rel}cv/cv-${ctx.lang}.pdf" download="${ctx.t.ui.cvFile}" type="application/pdf">${dlIcon}<span>${esc(ctx.t.ui.cv)}</span></a>`;
+
 export function layout(ctx, { title, description, body, main = '' }) {
   const { lang, t, page, LANGS } = ctx;
   const alt = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ctx.abs(l, page.slug)}">`).join('\n') +
@@ -71,6 +76,7 @@ if(l==='ru'||(!l&&/^ru\\b/i.test((navigator.languages&&navigator.languages[0])||
     <a href="${homeHref}#about">${esc(t.ui.nav.about)}</a>
   </nav>
   <div class="ctl">
+    ${cvLink(ctx, 'cv-h')}
     <nav class="seg" aria-label="${esc(t.ui.lang)}" data-active="${lang}">${langLinks}</nav>
     <button class="tg" type="button" aria-pressed="false" data-theme-toggle><span class="vh">${esc(t.ui.theme)}</span>${themeIcon}</button>
   </div>
@@ -91,6 +97,7 @@ function footer(ctx) {
   <h2 class="ft-h">${esc(t.footer.contact)}</h2>
   <p class="ft-l">${esc(t.footer.line)}</p>
   <a class="ft-mail" href="mailto:${CONTACTS.email}">${CONTACTS.email}</a>
+  ${cvLink(ctx, 'cv-f')}
   <ul class="ft-links">
     <li><a href="https://t.me/${CONTACTS.telegram}">${esc(t.footer.telegram)} <span>@${CONTACTS.telegram}</span></a></li>
     <li><a href="https://www.linkedin.com/in/${CONTACTS.linkedin}">${esc(t.footer.linkedin)} <span>in/${CONTACTS.linkedin}</span></a></li>

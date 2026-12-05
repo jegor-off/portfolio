@@ -22,7 +22,9 @@
     "examples": "Search examples",
     "readCase": "Read the case",
     "home": "Home",
-    "top": "Back to top"
+    "top": "Back to top",
+    "cv": "Download CV",
+    "cvFile": "Egor-Dziuban-CV-EN.pdf"
   },
   "footer": {
     "contact": "Get in touch",

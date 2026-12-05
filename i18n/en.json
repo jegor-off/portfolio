@@ -8,9 +8,10 @@
   "ui": {
     "nav": {
       "label": "Main",
-      "work": "Work",
+      "work": "At work",
       "ai": "Built with AI",
-      "about": "About"
+      "about": "About",
+      "studio": "Studio"
     },
     "lang": "Language",
     "theme": "Dark theme",
@@ -69,12 +70,17 @@
         "t": "browser extensions shipped for support agents"
       }
     ],
-    "workTitle": "Work",
-    "workIntro": "Training programmes, a knowledge base, tools for agents and one product of my own. Each began with a problem I saw on the support floor.",
+    "workTitle": "At my job",
+    "workIntro": "Training programmes, a knowledge base and tools for support agents. Each began with a problem I saw on the support floor.",
     "studio": {
       "title": "Studio: internal docs people actually open",
       "text": "A free, open-source app with two visual editors, for knowledge-base hubs and for org charts. Its hub pages carry a search engine that runs in the reader's browser.",
-      "meta": "May – November 2026 · idea, product and UX decisions"
+      "meta": "May – November 2026 · idea, product and UX decisions",
+      "kick": "My own product · open source",
+      "name": "Studio",
+      "tagline": "Internal docs people actually open",
+      "caseLink": "Read the Studio case",
+      "code": "Source on GitHub"
     },
     "cases": [
       {
@@ -103,33 +109,32 @@
       }
     ],
     "aiTitle": "Built with AI",
-    "aiIntro": "Side projects. Each one is a learning or habit system I designed and shipped with AI as a pair programmer.",
+    "aiIntro": "Side projects where AI takes routine off my hands: the gym programme, translation on a trip, deciding what to clean today. Rules do everything that can be counted; AI gets only what rules can’t do.",
     "ai": [
       {
         "id": "coach",
         "title": "Pocket Coach",
-        "text": "A personal trainer in a PWA: the gym programme follows fixed rules, AI only picks exercises once a week."
+        "text": "A personal trainer: rules set the weights and balance the week, AI picks exercises once a week.",
+        "shot": "coach-muscles"
       },
       {
         "id": "phrasebook",
         "title": "Phrasebook",
-        "text": "Offline phrasebook for Thailand, Vietnam and Malaysia with Russian transcription."
+        "text": "An offline phrasebook and trip guide; AI translates what isn’t in the book.",
+        "shot": "phrasebook-show"
       },
       {
         "id": "chisto",
         "title": "Chisto",
-        "text": "A cleaning habit that starts at two minutes a day, with the apartment drawn as an SVG floor plan."
-      },
-      {
-        "id": "scripts",
-        "title": "Site redesign userscripts",
-        "text": "Full redesigns of two old websites with a sticky search and light and dark themes."
+        "text": "A cleaning habit from two minutes a day: the app decides what is due today.",
+        "shot": "chisto-flat"
       }
     ],
     "aboutTitle": "About",
     "about": "I've been teaching people since 2018: first wine, now payment support. I make the product and UX calls and build working tools with AI as a pair programmer.",
     "aboutLink": "My path from wine educator to L&D",
-    "aiLink": "All side projects"
+    "aiLink": "All side projects",
+    "aiMore": "Also: Tampermonkey scripts that fully redesign two old websites."
   },
   "studio": {
     "title": "Studio: internal docs people actually open — Egor Dziuban",
@@ -372,14 +377,24 @@
         "t": "A catalog view and subsections for search, copying the module between hubs, importing only chosen blocks."
       }
     ],
-    "next": "Next: the trainee programme"
+    "next": "Next: the trainee programme",
+    "kick": "Open source · AGPL-3.0",
+    "code": "Source on GitHub",
+    "kicks": {
+      "origin": "Origin",
+      "editors": "Charts and Hubs",
+      "search": "Smart search",
+      "charts": "Charts in hubs",
+      "decisions": "Decisions",
+      "arch": "Architecture",
+      "timeline": "Timeline"
+    }
   },
   "ai": {
     "title": "Built with AI — Egor Dziuban",
-    "description": "Side projects: a gym coach, an offline phrasebook and a cleaning habit app, designed and shipped with AI as a pair programmer.",
+    "description": "Side projects where AI takes routine off my hands: a gym trainer, an offline phrasebook with a trip guide, and a cleaning habit app. Designed and built with AI.",
     "h1": "Built with AI",
-    "lead": "Side projects. Each one is a learning or habit system I designed and shipped with AI as a pair programmer.",
-    "open": "Open the app",
+    "lead": "Side projects where AI takes routine off my hands: the gym programme, translation on a trip, deciding what to clean today. Each is a working app I use, designed by me and built with AI as a pair programmer.",
     "stack": "Stack",
     "projects": [
       {
@@ -412,19 +427,56 @@
         "shots": [
           {
             "name": "coach-muscles",
+            "cap": "What the week really trained",
             "alt": "Progress screen: front and back body figures with the muscles trained this week filled in green, 9 of 16 groups"
           },
           {
             "name": "coach-today",
+            "cap": "The workout, set by set",
             "alt": "Workout in progress: seated leg press, three sets of 120 kg ticked off, with last session’s numbers above"
           },
           {
             "name": "coach-plan",
+            "cap": "The week, after the engine balanced it",
             "alt": "Weekly programme: the engine’s note on balanced volume and the sets per muscle group"
           },
           {
+            "name": "coach-trend",
+            "cap": "Volume per muscle group against target",
+            "alt": "Progress screen: weekly volume for each muscle group as a bar against its target, with lagging groups in red, and the total lifted this week"
+          },
+          {
+            "name": "coach-gym",
+            "cap": "Training days, session length and my gym",
+            "alt": "Profile: training days, 60 minutes per session, machines only, and the list of machines in my gym"
+          },
+          {
             "name": "coach-library",
+            "cap": "Exercise library",
             "alt": "Exercise library with muscle filters and machine photos"
+          }
+        ],
+        "flow": [
+          {
+            "b": "Log",
+            "s": "The last six workouts and a volume summary"
+          },
+          {
+            "b": "Model",
+            "s": "Picks exercises and splits the week, answering in a JSON schema",
+            "ai": true
+          },
+          {
+            "b": "Check",
+            "s": "The server drops unavailable machines and fits days to the schedule"
+          },
+          {
+            "b": "Balance",
+            "s": "The engine brings all 14 groups to 90–115% of target within the time limit"
+          },
+          {
+            "b": "Weights",
+            "s": "Double progression sets weight and reps for every set"
           }
         ]
       },
@@ -450,19 +502,55 @@
           }
         ],
         "stack": "PWA, Cloudflare Workers, Workers AI",
-        "url": "https://razgovornik.zak-sama.workers.dev/",
         "shots": [
           {
             "name": "phrasebook-list",
+            "cap": "Phrase, script, transcription",
             "alt": "Thai phrase list: Russian meaning, Thai script and a transcription with stress marks"
           },
           {
             "name": "phrasebook-show",
+            "cap": "One tap: full screen for the other person",
             "alt": "A Thai phrase for “good morning” shown full screen on a vermilion background, with transcription"
           },
           {
             "name": "phrasebook-ai",
+            "cap": "Not in the book: AI translation",
             "alt": "AI translation of a phrase that is not in the book, with transcription and buttons to show, play and save"
+          },
+          {
+            "name": "phrasebook-vi",
+            "cap": "Vietnamese, food and drink",
+            "alt": "Vietnamese phrase list, food and drink section: Russian meaning, Vietnamese text and Russian transcription"
+          },
+          {
+            "name": "phrasebook-ms",
+            "cap": "Each country has its own colour",
+            "alt": "A Malay phrase for “thank you” shown full screen on a blue background, with transcription"
+          },
+          {
+            "name": "phrasebook-trip",
+            "cap": "The trip guide: day by day",
+            "alt": "Trip guide, day 4 in Da Nang: a pagoda, a scenic road and a peak, with times, tags and map buttons"
+          }
+        ],
+        "flow": [
+          {
+            "b": "In the book",
+            "s": "167 phrases per language, offline"
+          },
+          {
+            "b": "Not in the book",
+            "s": "Llama 4 Scout returns a translation and a Russian transcription",
+            "ai": true
+          },
+          {
+            "b": "Check",
+            "s": "Latin letters or capitals instead of a stress mark trigger one automatic retry"
+          },
+          {
+            "b": "Save",
+            "s": "The translation is kept and works offline from then on"
           }
         ]
       },
@@ -488,27 +576,89 @@
           }
         ],
         "stack": "PWA, Cloudflare Workers, SVG",
-        "url": "https://chisto.zak-sama.workers.dev/",
         "shots": [
           {
             "name": "chisto-today",
+            "cap": "Today: what to do and where",
             "alt": "Today screen: five minutes after dinner, the bedroom and hallway highlighted on the floor plan"
           },
           {
+            "name": "chisto-task",
+            "cap": "A task shows its room on the plan",
+            "alt": "Task card: open the window to air the bedroom, with the bedroom highlighted on the plan and buttons to do it now or mark it done"
+          },
+          {
+            "name": "chisto-run",
+            "cap": "Timer mode, task by task",
+            "alt": "Timer mode: the current task with its room on the plan, a countdown and a done button"
+          },
+          {
             "name": "chisto-flat",
+            "cap": "The flat, shaded by freshness",
             "alt": "The whole apartment as a floor plan with furniture, rooms shaded by how recently they were cleaned"
           },
           {
             "name": "chisto-rhythm",
+            "cap": "The norm: ten steps",
             "alt": "Rhythm screen: the daily norm as ten rising steps, currently five minutes"
+          },
+          {
+            "name": "chisto-kit",
+            "cap": "Tap what runs out, get a shopping list",
+            "alt": "Supplies screen: two cleaning products marked to buy and a shopping list ready to copy"
           }
-        ]
+        ],
+        "flow": [
+          {
+            "b": "History",
+            "s": "When each task was last done"
+          },
+          {
+            "b": "Pick",
+            "s": "Today gets the tasks that have waited longest, within the daily norm"
+          },
+          {
+            "b": "Plan",
+            "s": "Each task lights up its room and furniture"
+          },
+          {
+            "b": "Step",
+            "s": "The habit holds, the norm goes up; a bad week, one step down, no penalty"
+          }
+        ],
+        "note": "No model inside: rules are enough to decide what to clean today. AI was my pair programmer."
       }
     ],
     "scripts": {
       "id": "scripts",
       "title": "Site redesign userscripts",
       "text": "Tampermonkey scripts that fully redesign two old websites, a subtitles site and a torrent tracker forum: a sticky search header, light and dark themes, cleaner results, ads hidden."
+    },
+    "flowLabel": "How it works",
+    "aiTag": "AI",
+    "approach": {
+      "title": "How I put AI to work",
+      "intro": "The same four rules run through all three apps, and they carry over to work tools.",
+      "items": [
+        {
+          "b": "AI only where rules fail.",
+          "t": "Weights, volume and the cleaning queue are counted by code. The model gets what is hard to formalise: choosing exercises, translating a phrase nobody wrote down."
+        },
+        {
+          "b": "Every answer is checked by code.",
+          "t": "Pocket Coach takes the model’s answer only in a JSON schema and validates it. The phrasebook retries once when the transcription comes back wrong."
+        },
+        {
+          "b": "The cost is known in advance.",
+          "t": "One model call a week, about 3–4k tokens. The free tier covers about 1,400 translations a day. A trainer chat and image recognition were removed because they cost tokens."
+        },
+        {
+          "b": "It works without AI and without a network.",
+          "t": "Sets wait in a queue until the gym has signal, saved translations work offline, and the phrasebook also ships as one HTML file with no translator at all."
+        }
+      ],
+      "studio": "Studio, my documentation editor, was built the same way: Claude Code wrote the code, the product and UX calls were mine.",
+      "studioLink": "Read the Studio case"
     }
   }
 }

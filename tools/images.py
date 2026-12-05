@@ -16,9 +16,9 @@ SETS = {
         "search-typo", "search-layout", "search-synonym", "search-prefix", "search-editor",
     ]),
     "apps": (ROOT / "screenshots" / "apps", (390, 780), [
-        "coach-muscles", "coach-today", "coach-plan", "coach-library",
-        "phrasebook-show", "phrasebook-list", "phrasebook-ai",
-        "chisto-today", "chisto-flat", "chisto-rhythm",
+        "coach-muscles", "coach-today", "coach-plan", "coach-library", "coach-gym", "coach-trend",
+        "phrasebook-show", "phrasebook-list", "phrasebook-ai", "phrasebook-vi", "phrasebook-ms", "phrasebook-trip",
+        "chisto-today", "chisto-flat", "chisto-rhythm", "chisto-task", "chisto-run", "chisto-kit",
     ]),
 }
 

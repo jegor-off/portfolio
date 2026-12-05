@@ -56,7 +56,7 @@ if(l==='ru'||(!l&&/^ru\\b/i.test((navigator.languages&&navigator.languages[0])||
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600${page.id === 'home' || page.id === 'studio' ? '&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500' : ''}&display=swap">
 <link rel="stylesheet" href="${ctx.rel}assets/css/site.css">
 <script src="${ctx.rel}assets/js/site.js" defer></script>
 </head>
@@ -65,8 +65,9 @@ if(l==='ru'||(!l&&/^ru\\b/i.test((navigator.languages&&navigator.languages[0])||
 <header class="hd wrap">
   <a class="nm" href="${homeHref}"${page.slug === '' ? ' aria-current="page"' : ''}>${esc(t.meta.name)}</a>
   <nav class="nav" aria-label="${esc(t.ui.nav.label)}">
+    <a href="${ctx.href(lang, ctx.slugOf('studio'))}"${page.id === 'studio' ? ' aria-current="page"' : ''}>${esc(t.ui.nav.studio)}</a>
+    <a href="${ctx.has('ai') ? ctx.href(lang, ctx.slugOf('ai')) : homeHref + '#ai'}"${page.id === 'ai' ? ' aria-current="page"' : ''}>${esc(t.ui.nav.ai)}</a>
     <a href="${homeHref}#work">${esc(t.ui.nav.work)}</a>
-    <a href="${ctx.has('ai') ? ctx.href(lang, ctx.slugOf('ai')) : homeHref + '#ai'}">${esc(t.ui.nav.ai)}</a>
     <a href="${homeHref}#about">${esc(t.ui.nav.about)}</a>
   </nav>
   <div class="ctl">

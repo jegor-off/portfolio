@@ -10,11 +10,20 @@ const CH = 'https://chisto.zak-sama.workers.dev/';
 const RZ = 'https://razgovornik.zak-sama.workers.dev/';
 // each step is JS run in the page; click(text) presses the first button/tab whose text starts with it
 const onboard = [`click('Дальше')`, `click('После ужина')`, `click('5 минут')`];
+const danang = [`click('Поездка')`, `[...document.querySelectorAll('button')].filter(b => /маршрут/i.test(b.textContent))[1].click()`, `wait(600)`,
+  `[...document.querySelectorAll('.day-title')].find(e => /Сон Тра/.test(e.textContent)).closest('.day').scrollIntoView({ block: 'start' })`, `wait(600)`];
 const SHOTS = [
   { name: 'chisto-intro', url: CH, steps: [] },
   { name: 'chisto-today', url: CH, steps: onboard },
   { name: 'chisto-rhythm', url: CH, steps: [...onboard, `click('Ритм')`] },
   { name: 'chisto-flat', url: CH, steps: [...onboard, `click('Квартира')`] },
+  { name: 'chisto-task', url: CH, steps: [...onboard, `clickSel('.task-open')`] },
+  { name: 'chisto-run', url: CH, steps: [...onboard, `click('Начать')`, `wait(1500)`] },
+  { name: 'chisto-kit', url: CH, steps: [...onboard, `click('Набор')`, `clickSel('.kit-row')`, `[...document.querySelectorAll('.kit-row')][3].click()`, `scrollTo(0, 0)`] },
+  { name: 'phrasebook-vi', url: RZ, steps: [`click('Вьетнам')`, `click('Еда и напитки')`] },
+  { name: 'phrasebook-ms', url: RZ, steps: [`click('Малайзия')`, `click('Спасибо')`] },
+  // the trip guide: only the Da Nang Son Tra day (no hotels, no bars); the city overview shows the hotel, so it is skipped
+  { name: 'phrasebook-trip', url: RZ, steps: danang },
   { name: 'phrasebook-list', url: RZ, steps: [] },
   { name: 'phrasebook-show', url: RZ, steps: [`click('Доброе утро')`] },
   { name: 'phrasebook-ai', url: RZ, steps: [`type('Можно столик у окна?')`, `click('Перевести')`, `wait(9000)`] },
@@ -27,6 +36,8 @@ if (process.env.PC_URL) {
     { name: 'coach-plan', url: PC, pre: login, steps: [`tab('План')`] },
     { name: 'coach-muscles', url: PC, pre: login, steps: [`tab('Прогресс')`] },
     { name: 'coach-library', url: PC, pre: login, steps: [`tab('База')`, `wait(2500)`] },
+    { name: 'coach-gym', url: PC, pre: login, steps: [`tab('Профиль')`, `wait(1200)`] },
+    { name: 'coach-trend', url: PC, pre: login, steps: [`tab('Прогресс')`, `wait(1200)`, `scrollTo(0, 820)`] },
   );
 }
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;

@@ -14,3 +14,6 @@ export const CONTACTS = {
   telegram: 'jegor_off',
   linkedin: 'egor-dziuban',
 };
+
+// Studio's public source code.
+export const STUDIO_REPO = 'https://github.com/DzyubanE/studio';

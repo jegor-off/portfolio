@@ -1,4 +1,6 @@
 import { layout, shot, esc, arrow } from '../layout.mjs';
+import { STUDIO_REPO } from '../config.mjs';
+import { studioMark, ext } from './home.mjs';
 
 const list = items => `<ul class="ticks">${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
@@ -11,21 +13,25 @@ export function render(ctx) {
   const body = `
 <article>
 <header class="ch wrap">
+  <p class="st-kick">${studioMark}<span>${esc(s.kick)}</span></p>
   <h1>${esc(s.h1)}</h1>
-  <p class="lead">${esc(s.lead)}</p>
+  <div class="ch-l">
+    <p class="lead">${esc(s.lead)}</p>
+    <div class="st-act"><a class="st-btn sec" href="${STUDIO_REPO}" rel="noopener">${esc(s.code)}${ext}</a></div>
+  </div>
   <dl class="facts">${s.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl>
-  <figure class="ch-s">
+  <figure class="ch-s dots">
     <div class="frame">${shot(ctx, 'hub-page', s.heroCap, { sizes: '(min-width: 1440px) 1312px, 100vw' })}</div>
     <figcaption>${esc(s.heroCap)}</figcaption>
   </figure>
 </header>
 
 <section class="sec wrap" aria-labelledby="origin">
-  <div class="sh"><h2 id="origin">${esc(s.originTitle)}</h2><p>${esc(s.origin)}</p></div>
+  <div class="sh"><div class="sh-h"><p class="kick">${esc(s.kicks.origin)}</p><h2 id="origin">${esc(s.originTitle)}</h2></div><p>${esc(s.origin)}</p></div>
 </section>
 
 <section class="sec wrap" aria-labelledby="editors">
-  <div class="sh"><h2 id="editors">${esc(s.editorsTitle)}</h2><p>${esc(s.editorsIntro)}</p></div>
+  <div class="sh"><div class="sh-h"><p class="kick">${esc(s.kicks.editors)}</p><h2 id="editors">${esc(s.editorsTitle)}</h2></div><p>${esc(s.editorsIntro)}</p></div>
   <div class="two">
     ${['hubs', 'charts'].map((k, i) => `<div class="col">
       <h3>${esc(s[k].title)}</h3>
@@ -37,7 +43,7 @@ export function render(ctx) {
 </section>
 
 <section class="sec wrap" aria-labelledby="search">
-  <div class="sh"><h2 id="search">${esc(s.searchTitle)}</h2><div><p class="before">${esc(s.searchBefore)}</p><p>${esc(s.searchIntro)}</p></div></div>
+  <div class="sh"><div class="sh-h"><p class="kick">${esc(s.kicks.search)}</p><h2 id="search">${esc(s.searchTitle)}</h2></div><div><p class="before">${esc(s.searchBefore)}</p><p>${esc(s.searchIntro)}</p></div></div>
   <div class="field">
     <p class="field-n" aria-hidden="true">${esc(s.field.n)}</p>
     <p class="field-t"><span class="vh">${esc(s.field.n)} </span>${esc(s.field.t)}</p>
@@ -65,7 +71,7 @@ export function render(ctx) {
 </section>
 
 <section class="sec wrap" aria-labelledby="charts">
-  <div class="sh"><h2 id="charts">${esc(s.chartsTitle)}</h2><p>${esc(s.chartsIntro)}</p></div>
+  <div class="sh"><div class="sh-h"><p class="kick">${esc(s.kicks.charts)}</p><h2 id="charts">${esc(s.chartsTitle)}</h2></div><p>${esc(s.chartsIntro)}</p></div>
   <div class="two">
     <figure><div class="frame">${shot(ctx, 'charts-selected', s.chartsSelected.alt, { sizes: half })}</div><figcaption>${esc(s.chartsSelected.cap)}</figcaption></figure>
     <figure><div class="frame">${shot(ctx, 'hub-chart-card', s.chartsCard.alt, { sizes: half })}</div><figcaption>${esc(s.chartsCard.cap)}</figcaption></figure>
@@ -73,12 +79,12 @@ export function render(ctx) {
 </section>
 
 <section class="sec wrap" aria-labelledby="decisions">
-  <div class="sh"><h2 id="decisions">${esc(s.decisionsTitle)}</h2><p>${esc(s.decisionsIntro)}</p></div>
+  <div class="sh"><div class="sh-h"><p class="kick">${esc(s.kicks.decisions)}</p><h2 id="decisions">${esc(s.decisionsTitle)}</h2></div><p>${esc(s.decisionsIntro)}</p></div>
   <ul class="dec">${s.decisions.map(d => `<li><b>${esc(d.b)}</b> ${esc(d.t)}</li>`).join('')}</ul>
 </section>
 
 <section class="sec wrap" aria-labelledby="arch">
-  <div class="sh"><h2 id="arch">${esc(s.archTitle)}</h2><p>${esc(s.archIntro)}</p></div>
+  <div class="sh"><div class="sh-h"><p class="kick">${esc(s.kicks.arch)}</p><h2 id="arch">${esc(s.archTitle)}</h2></div><p>${esc(s.archIntro)}</p></div>
   <div class="two txt">
     <div class="col"><h3>${esc(s.dataTitle)}</h3>${list(s.data)}</div>
     <div class="col"><h3>${esc(s.handTitle)}</h3>${list(s.hand)}</div>
@@ -87,7 +93,7 @@ export function render(ctx) {
 </section>
 
 <section class="sec wrap" aria-labelledby="timeline">
-  <div class="sh"><h2 id="timeline">${esc(s.timelineTitle)}</h2></div>
+  <div class="sh"><div class="sh-h"><p class="kick">${esc(s.kicks.timeline)}</p><h2 id="timeline">${esc(s.timelineTitle)}</h2></div></div>
   <ol class="tl">${s.timeline.map(i => `<li><span class="tl-d">${esc(i.d)}</span><p><b>${esc(i.b)}</b> ${esc(i.t)}</p></li>`).join('')}</ol>
 </section>
 

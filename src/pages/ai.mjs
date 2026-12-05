@@ -7,8 +7,8 @@ export function render(ctx) {
   const { t, lang } = ctx;
   const a = t.ai;
 
-  const phone = (s, k) => `<li class="ph${k === 0 ? ' ph-1' : ''}"><figure>${shot(ctx, s.name, s.alt, { sizes: k === 0 ? '(min-width: 900px) 340px, 72vw' : '(min-width: 900px) 260px, 72vw' })}<figcaption>${esc(s.cap)}</figcaption></figure></li>`;
-  const row = (list, cls, label, off = 0) => `<ul class="pj-ph ${cls}" aria-label="${esc(label)}">${list.map((s, k) => phone(s, k + off)).join('')}</ul>`;
+  const phone = s => `<li class="ph"><figure>${shot(ctx, s.name, s.alt, { sizes: '(min-width: 900px) 300px, 72vw' })}<figcaption>${esc(s.cap)}</figcaption></figure></li>`;
+  const row = (list, cls, label) => `<ul class="pj-ph ${cls}" aria-label="${esc(label)}">${list.map(phone).join('')}</ul>`;
 
   const project = p => {
     const nums = p.nums.map(n => `<div><dt>${esc(n.n)}</dt><dd>${esc(n.t)}</dd></div>`).join('');
@@ -38,7 +38,7 @@ export function render(ctx) {
         ${p.note ? `<p class="pj-note">${esc(p.note)}</p>` : ''}
       </div>
     </div>
-    ${row(p.shots.slice(3), 'r2', p.title, 3)}
+    ${row(p.shots.slice(3), 'r2', p.title)}
   </div>
 </section>`;
   };
@@ -59,11 +59,7 @@ export function render(ctx) {
     `<li><a href="#${p.id}">${esc(p.title)}</a></li>`).join('')}<li><a href="#approach">${esc(ap.title)}</a></li></ol></nav>
 </header>
 ${a.projects.map(project).join('')}
-${approach}
-<section class="pj pj-last wrap" id="${a.scripts.id}" data-pj="base" aria-labelledby="scripts-h">
-  <h2 id="scripts-h">${esc(a.scripts.title)}</h2>
-  <p>${esc(a.scripts.text)}</p>
-</section>`;
+${approach}`;
 
   return layout(ctx, { title: a.title, description: a.description, body });
 }

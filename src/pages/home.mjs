@@ -65,7 +65,6 @@ export function render(ctx) {
     <ul class="aib-l">${apps}</ul>
     <div class="aib-f">
       <a class="more" href="${aiHref}">${esc(h.aiLink)}${arrow}</a>
-      <p>${esc(h.aiMore)}</p>
     </div>
   </div>
 </section>

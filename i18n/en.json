@@ -133,8 +133,7 @@
     "aboutTitle": "About",
     "about": "I've been teaching people since 2018: first wine, now payment support. I make the product and UX calls and build working tools with AI as a pair programmer.",
     "aboutLink": "My path from wine educator to L&D",
-    "aiLink": "All side projects",
-    "aiMore": "Also: Tampermonkey scripts that fully redesign two old websites."
+    "aiLink": "All side projects"
   },
   "studio": {
     "title": "Studio: internal docs people actually open — Egor Dziuban",
@@ -629,11 +628,6 @@
         "note": "No model inside: rules are enough to decide what to clean today. AI was my pair programmer."
       }
     ],
-    "scripts": {
-      "id": "scripts",
-      "title": "Site redesign userscripts",
-      "text": "Tampermonkey scripts that fully redesign two old websites, a subtitles site and a torrent tracker forum: a sticky search header, light and dark themes, cleaner results, ads hidden."
-    },
     "flowLabel": "How it works",
     "aiTag": "AI",
     "approach": {

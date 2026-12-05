@@ -1,0 +1,96 @@
+import { CONTACTS } from './config.mjs';
+
+export const esc = s => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export const arrow = `<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+
+// A Studio screenshot: one <picture> per theme, the inactive one is hidden by CSS (and, being lazy, never fetched).
+export function shot(ctx, name, alt, { sizes = '(min-width: 1024px) 66vw, 100vw', cls = '' } = {}) {
+  const m = ctx.shots[name];
+  const w1 = Math.min(1200, m.w), w2 = Math.min(2400, m.w);
+  const h1 = Math.round(m.h * w1 / m.w);
+  const base = `${ctx.rel}assets/img/studio/${name}`;
+  const pic = th => `<picture class="th-${th}">` +
+    `<source type="image/avif" srcset="${base}-${th}-${w1}.avif ${w1}w, ${base}-${th}-${w2}.avif ${w2}w" sizes="${sizes}">` +
+    `<source type="image/webp" srcset="${base}-${th}-${w1}.webp ${w1}w, ${base}-${th}-${w2}.webp ${w2}w" sizes="${sizes}">` +
+    `<img src="${base}-${th}-${w1}.webp" width="${w1}" height="${h1}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
+  return `<button class="shot ${cls}" type="button" aria-label="${esc(ctx.t.ui.openShot)}: ${esc(alt)}">${pic('light')}${pic('dark')}</button>`;
+}
+
+const themeIcon = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>`;
+
+export function layout(ctx, { title, description, body, main = '' }) {
+  const { lang, t, page, LANGS } = ctx;
+  const alt = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ctx.abs(l, page.slug)}">`).join('\n') +
+    `\n<link rel="alternate" hreflang="x-default" href="${ctx.abs('en', page.slug)}">`;
+  const isRoot = lang === 'en' && page.slug === '';
+  const homeHref = ctx.href(lang, '');
+  const langLinks = LANGS.map(l => `<a href="${ctx.href(l, page.slug)}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}<span class="vh"> — ${l === 'en' ? 'English' : 'Русский'}</span></a>`).join('');
+
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${ctx.abs(lang, page.slug)}">
+${alt}
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${ctx.abs(lang, page.slug)}">
+<meta property="og:locale" content="${lang === 'ru' ? 'ru_RU' : 'en_US'}">
+<meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="${ctx.rel}assets/favicon.svg" type="image/svg+xml">
+<script>
+(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('theme')}catch(e){}
+d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');${isRoot ? `
+var l=null;try{l=localStorage.getItem('lang')}catch(e){}
+if(l==='ru'||(!l&&/^ru\\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')))location.replace('ru/'+location.search+location.hash);` : ''}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="${ctx.rel}assets/css/site.css">
+<script src="${ctx.rel}assets/js/site.js" defer></script>
+</head>
+<body class="${page.id}">
+<a class="skip" href="#main">${esc(t.meta.skip)}</a>
+<header class="hd wrap">
+  <a class="nm" href="${homeHref}"${page.slug === '' ? ' aria-current="page"' : ''}>${esc(t.meta.name)}</a>
+  <nav class="nav" aria-label="${esc(t.ui.nav.label)}">
+    <a href="${homeHref}#work">${esc(t.ui.nav.work)}</a>
+    <a href="${homeHref}#ai">${esc(t.ui.nav.ai)}</a>
+    <a href="${homeHref}#about">${esc(t.ui.nav.about)}</a>
+  </nav>
+  <div class="ctl">
+    <nav class="seg" aria-label="${esc(t.ui.lang)}" data-active="${lang}">${langLinks}</nav>
+    <button class="tg" type="button" aria-pressed="false" data-theme-toggle><span class="vh">${esc(t.ui.theme)}</span>${themeIcon}</button>
+  </div>
+</header>
+<main id="main" tabindex="-1"${main ? ` class="${main}"` : ''}>
+${body}
+</main>
+${footer(ctx)}
+<dialog class="lb" aria-label="${esc(t.ui.openShot)}"><img alt=""><button class="lb-x" type="button">${esc(t.ui.close)}</button></dialog>
+</body>
+</html>
+`;
+}
+
+function footer(ctx) {
+  const { t } = ctx;
+  return `<footer class="ft wrap" id="contact">
+  <h2 class="ft-h">${esc(t.footer.contact)}</h2>
+  <p class="ft-l">${esc(t.footer.line)}</p>
+  <a class="ft-mail" href="mailto:${CONTACTS.email}">${CONTACTS.email}</a>
+  <ul class="ft-links">
+    <li><a href="https://t.me/${CONTACTS.telegram}">${esc(t.footer.telegram)} <span>@${CONTACTS.telegram}</span></a></li>
+    <li><a href="https://www.linkedin.com/in/${CONTACTS.linkedin}">${esc(t.footer.linkedin)} <span>in/${CONTACTS.linkedin}</span></a></li>
+  </ul>
+  <p class="ft-n"><span>© ${new Date().getFullYear()} ${esc(t.meta.name)}</span><span>${esc(t.footer.note)}</span></p>
+</footer>`;
+}

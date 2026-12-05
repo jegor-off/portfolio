@@ -1,0 +1,42 @@
+{
+ "hub-page": {
+  "w": 2880,
+  "h": 1800
+ },
+ "hub-constructor": {
+  "w": 2880,
+  "h": 1800
+ },
+ "charts-editor": {
+  "w": 2880,
+  "h": 1800
+ },
+ "charts-selected": {
+  "w": 2880,
+  "h": 1800
+ },
+ "hub-chart-card": {
+  "w": 2880,
+  "h": 1440
+ },
+ "search-typo": {
+  "w": 2480,
+  "h": 1320
+ },
+ "search-layout": {
+  "w": 2480,
+  "h": 1320
+ },
+ "search-synonym": {
+  "w": 2480,
+  "h": 1320
+ },
+ "search-prefix": {
+  "w": 2480,
+  "h": 1320
+ },
+ "search-editor": {
+  "w": 2880,
+  "h": 1800
+ }
+}

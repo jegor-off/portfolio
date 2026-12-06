@@ -64,7 +64,7 @@
         "t": "teams on one documentation design system"
       },
       {
-        "n": "7",
+        "n": "6",
         "t": "browser extensions shipped for support agents"
       }
     ],
@@ -89,7 +89,7 @@
       {
         "id": "writing",
         "title": "Writing standard & internal comms",
-        "text": "A 12-rule writing standard, a channel map by audience and regular formats: digests and a “Top cases” post.",
+        "text": "A 12-rule writing standard built into a model that checks and edits texts as my editor, a channel map by audience and regular formats.",
         "fact": "12 rules"
       },
       {
@@ -101,8 +101,8 @@
       {
         "id": "tools",
         "title": "Tools for support agents",
-        "text": "Seven browser extensions, a Q&A logging bot for work chats, wiki widgets and a template generator.",
-        "fact": "7 extensions"
+        "text": "Six browser extensions, a Q&A logging bot for work chats, wiki widgets and a template generator.",
+        "fact": "6 extensions"
       },
       {
         "id": "kpi",
@@ -798,7 +798,7 @@
           },
           {
             "b": "A design code",
-            "t": "I designed a shared landing page. A restructure stopped the launch, but its style became the design code for every hub and article."
+            "t": "I designed a shared landing page; its style became the design code for every hub and article."
           },
           {
             "b": "One CSS for the article and the page",
@@ -810,7 +810,7 @@
           },
           {
             "b": "The busiest page",
-            "t": "Restructured navigation and tables on one of the most visited pages, the manual-method limits."
+            "t": "Rebuilt navigation and tables on one of the most visited pages, the manual-method limits."
           }
         ],
         "dgTitle": "Before and after",
@@ -895,20 +895,16 @@
       },
       "tools": {
         "title": "Tools for support agents — Egor Dziuban",
-        "description": "Seven browser extensions that remove manual steps inside the ticket, a Q&A logging bot for work chats with no server, wiki widgets and a template generator.",
+        "description": "Six browser extensions that remove manual steps inside the ticket, a Q&A logging bot for work chats with no server, wiki widgets and a template generator.",
         "h1": "Tools for support agents",
-        "lead": "Seven browser extensions that remove manual steps inside the ticket, a bot that logs questions in work chats, and small tools around them.",
+        "lead": "Six browser extensions that remove manual steps inside the ticket, a bot that logs questions in work chats, and small tools around them.",
         "problem": "Inside every ticket agents did small steps by hand: typing dates in the right format, looking up a payment method’s limits, finding out which colleague an admin login belongs to, opening attachments one by one.",
-        "didIntro": "Each extension takes one manual step out of the ticket. The numbers on the sketch match the list.",
-        "extTitle": "Seven browser extensions",
+        "didIntro": "Each extension takes one manual step out of the ticket. The numbers on the sketch follow the list.",
+        "extTitle": "Six browser extensions",
         "ext": [
           {
             "b": "Auto Datepicker",
             "t": "Fills dates in the right format when filter templates are restored."
-          },
-          {
-            "b": "Duplicate Highlighter",
-            "t": "Exact matches get colours that never repeat; numbers that differ by 1–4 digits are underlined."
           },
           {
             "b": "Edit Helper",
@@ -943,7 +939,7 @@
           }
         ],
         "dg": {
-          "label": "A sketch of a ticket page with seven numbered places where the extensions work: filters, ticket text, close and comment buttons, the back office, ticket history, the page theme and attachments.",
+          "label": "A sketch of a ticket page with six numbered places where the extensions work: filters, ticket text, close and comment buttons, the back office, ticket history, the page theme and attachments.",
           "filters": "Filters",
           "ticket": "Ticket",
           "files": "Attachments",
@@ -958,7 +954,7 @@
         },
         "nums": [
           {
-            "n": "7",
+            "n": "6",
             "t": "browser extensions shipped for support agents"
           }
         ],
@@ -967,8 +963,6 @@
             "kick": "Extensions",
             "title": "How the extensions work",
             "list": [
-              "Exact matches are highlighted with golden-angle colours, so no two groups share a colour.",
-              "Partial matches — numbers that differ by 1–4 digits — are underlined, within a row and across the table.",
               "Copy on any cell, file preview on hover.",
               "A separate extension reads the date and time from a screenshot and converts calendar and time zone.",
               "Data never leaves the page: no outside requests, no storage."
@@ -1052,9 +1046,9 @@
       },
       "writing": {
         "title": "Writing standard & internal comms — Egor Dziuban",
-        "description": "A 12-rule writing standard for support instructions and announcements, a channel map by audience and regular internal formats.",
+        "description": "A 12-rule writing standard built into a model that checks and edits texts, a channel map by audience and regular internal formats.",
         "h1": "Writing standard & internal comms",
-        "lead": "One set of writing rules for every author, and a system of channels and regular formats around it.",
+        "lead": "A writing standard built into a model that checks and edits texts as my editor, and a system of channels and regular formats around it.",
         "facts": [
           {
             "k": "Type",
@@ -1062,13 +1056,13 @@
           },
           {
             "k": "Role",
-            "v": "Standard, editing, content strategy"
+            "v": "Building the standard into an AI editor, editing, content strategy"
           }
         ],
         "problem": "Instructions and announcements were written in many styles. Specialists got the inner workings of articles instead of actions, and one thing had three names.",
-        "didIntro": "A standard first, then the channels and formats it is used in.",
+        "didIntro": "I didn’t write the standard. I built it into a model that checks and edits texts and works as my editor.",
         "list": [
-          "A 12-rule writing standard: genre test, verbs over nouns, condition before action, one object — one term, a pre-send check.",
+          "A 12-rule writing standard built into a model that checks and edits texts: genre test, verbs over nouns, condition before action, one object — one term, a pre-send check.",
           "A channel map by audience: specialists get what changed and where to read; the team gets digests and case reviews.",
           "Regular formats: weekly and monthly digests, a “Top cases” post, a duty rota and publishing deadlines.",
           "Editing of announcements, hub lead texts, section naming and employee assessment criteria."

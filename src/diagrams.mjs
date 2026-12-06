@@ -134,7 +134,7 @@ export function kbBeforeAfter(d) {
   return both(wide, narrow);
 }
 
-// ---------- Tools: a sketch of a ticket page with the seven places marked ----------
+// ---------- Tools: a sketch of a ticket page with the six places marked ----------
 export function ticketSketch(d) {
   const mark = (x, y, n) => `<g class="mk"><circle cx="${x}" cy="${y}" r="13" class="acc"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="mkn">${n}</text></g>`;
   const bar = (x, y, w, cls = 'ln') => `<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" class="${cls}"/>`;
@@ -143,9 +143,9 @@ export function ticketSketch(d) {
   s += `<rect x="1" y="1" width="478" height="518" rx="10" class="pap sk"/>`;
   s += `<path d="M1 11a10 10 0 0 1 10-10h458a10 10 0 0 1 10 10v27H1z" class="f2"/><path d="M1 38H479" class="sk" fill="none"/>`;
   [16, 32, 48].forEach(x => { s += `<circle cx="${x}" cy="19" r="4.5" class="ln"/>`; });
-  // 6: the page theme
+  // 5: the page theme
   s += `<circle cx="412" cy="19" r="8" class="sk" fill="none"/><path d="M412 11a8 8 0 0 1 0 16z" class="ink"/>`;
-  s += mark(446, 19, 6);
+  s += mark(446, 19, 5);
   // 1: filters with dates
   s += `<text x="16" y="66" class="ts">${esc(d.filters)}</text>`;
   s += `<rect x="16" y="76" width="112" height="28" rx="4" class="pap sk"/><text x="26" y="95" class="mono">01.10.2026</text>`;
@@ -154,33 +154,31 @@ export function ticketSketch(d) {
   // left column: the ticket
   s += `<text x="16" y="134" class="ts">${esc(d.ticket)}</text>`;
   s += `<rect x="16" y="142" width="268" height="92" rx="4" class="pap sk"/>`;
-  s += bar(28, 156, 220) + `<rect x="26" y="168" width="200" height="12" rx="2" class="hl"/>` + bar(28, 171, 196) + bar(28, 188, 236) + `<rect x="26" y="200" width="160" height="12" rx="2" class="hl"/>` + bar(28, 203, 156);
-  s += `<text x="276" y="226" text-anchor="end" class="mono mut">142</text>`;
-  s += mark(296, 156, 2);
-  // 7: attachments
+  s += bar(28, 156, 220) + bar(28, 171, 196) + bar(28, 188, 236) + bar(28, 203, 156);
+  // 6: attachments
   s += `<text x="16" y="262" class="ts">${esc(d.files)}</text>`;
   [16, 72, 128].forEach((x, i) => { s += `<rect x="${x}" y="270" width="48" height="40" rx="4" class="${i === 1 ? 'f2 ska' : 'f2'}"/>`; });
   s += `<circle cx="96" cy="288" r="7" class="sk" fill="none"/><path d="M101 293l6 6" class="sk" fill="none"/>`;
-  s += mark(196, 290, 7);
-  // 5: history with an admin login and the name on hover
+  s += mark(196, 290, 6);
+  // 4: history with an admin login and the name on hover
   s += `<text x="16" y="338" class="ts">${esc(d.history)}</text>`;
   [346, 370, 394].forEach((y, i) => {
     s += `<rect x="16" y="${y}" width="268" height="20" rx="3" class="${i === 1 ? 'f2' : 'pap'}"/>`;
     s += `<text x="24" y="${y + 14}" class="mono${i === 1 ? '' : ' mut'}">${esc(d.admin)}_${[12, 47, 9][i]}</text>` + (i === 1 ? '' : bar(150, y + 7, 110 - i * 20));
   });
   s += `<rect x="150" y="371" width="104" height="18" rx="3" class="ink"/><text x="160" y="384" class="mono inv">${esc(d.name)}</text>`;
-  s += mark(296, 380, 5);
-  // 3: close and template comment
+  s += mark(296, 380, 4);
+  // 2: close and template comment
   s += `<rect x="16" y="436" width="100" height="34" rx="6" class="pap sk"/><text x="30" y="458" class="ts">${esc(d.template)}</text>`;
   s += `<rect x="126" y="436" width="96" height="34" rx="6" class="ink"/><text x="140" y="458" class="ts inv">${esc(d.close)}</text>`;
-  s += mark(240, 453, 3);
-  // 4: back office panel with limits
+  s += mark(240, 453, 2);
+  // 3: back office panel with limits
   s += `<rect x="316" y="128" width="148" height="342" rx="6" class="f2"/>`;
   s += `<text x="326" y="150" class="ts">${esc(d.office)}</text>`;
   [168, 186, 204].forEach(y => { s += bar(326, y, 110); });
   s += `<rect x="322" y="222" width="136" height="22" rx="3" class="hl"/><text x="328" y="237" class="mono">${esc(d.method)}</text>`;
   s += `<rect x="322" y="252" width="136" height="58" rx="4" class="pap ska"/><text x="330" y="270" class="ts">${esc(d.limits)}</text>` + bar(330, 280, 60) + bar(330, 294, 44);
   [330, 348, 366].forEach(y => { s += bar(326, y, 100); });
-  s += mark(446, 146, 4);
+  s += mark(446, 146, 3);
   return svg(480, 520, s, 'dg-t', d.label);
 }

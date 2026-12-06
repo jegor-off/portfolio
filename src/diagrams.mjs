@@ -28,7 +28,7 @@ const arrowHead = (x, y, dir = 'r') => {
 // ---------- Trainee path: five stages on one line, the numbers on a bracket over it ----------
 export function traineePath(d) {
   const steps = d.steps;
-  const head = (x, y, anchorEnd) => `<text x="${x}" y="${y}" class="lbl"${anchorEnd ? ' text-anchor="end"' : ''}><tspan class="big">22</tspan><tspan dx="10">${esc(d.flows)}</tspan><tspan dx="28" class="big">77</tspan><tspan dx="10">${esc(d.trained)}</tspan></text>`;
+  const head = (x, y, anchorEnd) => `<text x="${x}" y="${y}" class="lbl"${anchorEnd ? ' text-anchor="end"' : ''}><tspan class="big">${esc(d.flowsN)}</tspan><tspan dx="10">${esc(d.flows)}</tspan><tspan dx="28" class="big">${esc(d.trainedN)}</tspan><tspan dx="10">${esc(d.trained)}</tspan></text>`;
   const node = (cx, cy, i) => {
     const gate = i === 3, last = i === steps.length - 1;
     return `<circle cx="${cx}" cy="${cy}" r="${gate ? 13 : 10}" class="${gate ? 'acc' : last ? 'ink' : 'pap sk'}"/>` +
@@ -50,8 +50,8 @@ export function traineePath(d) {
   const wide = svg(W, 300, w, 'dg-w', d.label);
 
   // narrow: 360 wide, a vertical line
-  let n = `<text x="0" y="34" class="lbl"><tspan class="big">22</tspan><tspan dx="8">${esc(d.flows)}</tspan></text>`;
-  n += `<text x="0" y="78" class="lbl"><tspan class="big">77</tspan><tspan dx="8">${esc(d.trained)}</tspan></text>`;
+  let n = `<text x="0" y="34" class="lbl"><tspan class="big">${esc(d.flowsN)}</tspan><tspan dx="8">${esc(d.flows)}</tspan></text>`;
+  n += `<text x="0" y="78" class="lbl"><tspan class="big">${esc(d.trainedN)}</tspan><tspan dx="8">${esc(d.trained)}</tspan></text>`;
   const top = 128, step = 100;
   n += `<path d="M14 ${top}V${top + step * (steps.length - 1) + 30}" class="sk2" fill="none"/>${arrowHead(14, top + step * (steps.length - 1) + 34, 'd')}`;
   steps.forEach((s, i) => {
@@ -183,51 +183,4 @@ export function ticketSketch(d) {
   [330, 348, 366].forEach(y => { s += bar(326, y, 100); });
   s += mark(446, 146, 4);
   return svg(480, 520, s, 'dg-t', d.label);
-}
-
-// ---------- KPI: blocks of points → a level scale → a bonus table ----------
-function kpiBlocks(d, x0, y0, w) {
-  let s = tx(x0, y0, d.blocks, 'tt', 40);
-  const bw = (w - 36) / 4;
-  for (let b = 0; b < 4; b++) {
-    const bx = x0 + b * (bw + 12);
-    s += `<rect x="${bx}" y="${y0 + 22}" width="${bw}" height="${bw}" rx="6" class="pap sk"/>`;
-    s += `<text x="${bx + 10}" y="${y0 + 42}" class="num">${b + 1}</text>`;
-    const r = Math.min(7, bw / 14);
-    for (let p = 0; p < 5; p++) s += `<circle cx="${bx + bw * (p + 1) / 6}" cy="${y0 + 22 + bw * .62}" r="${r}" class="${b === 0 ? 'acc' : 'ink'}"/>`;
-  }
-  return s;
-}
-function kpiScale(d, x0, y0, w, h) {
-  let s = tx(x0, y0, d.scale, 'tt', 40);
-  s += `<path d="M${x0} ${y0 + 22 + h}L${x0 + w} ${y0 + 22}V${y0 + 22 + h}z" class="f2"/>`;
-  s += `<path d="M${x0} ${y0 + 22 + h}L${x0 + w} ${y0 + 22}" class="ska" fill="none"/>`;
-  s += `<path d="M${x0} ${y0 + 22 + h}H${x0 + w}" class="sk" fill="none"/>`;
-  s += `<text x="${x0}" y="${y0 + 44 + h}" class="ts mut">${esc(d.low)}</text><text x="${x0 + w}" y="${y0 + 44 + h}" text-anchor="end" class="ts mut">${esc(d.high)}</text>`;
-  return s;
-}
-function kpiBonus(d, x0, y0, w, h) {
-  let s = tx(x0, y0, d.bonus, 'tt', 40);
-  const rows = 5, rh = h / rows;
-  s += `<rect x="${x0}" y="${y0 + 22}" width="${w}" height="${h}" rx="6" class="pap sk"/>`;
-  s += `<path d="M${x0 + 1} ${y0 + 28}a5 5 0 0 1 5 -5h${w - 12}a5 5 0 0 1 5 5v${rh - 7}H${x0 + 1}z" class="ink"/>`;
-  for (let r = 2; r < rows; r++) s += `<path d="M${x0} ${y0 + 22 + r * rh}H${x0 + w}" class="sk" fill="none"/>`;
-  s += `<path d="M${x0 + w * .42} ${y0 + 22 + rh}V${y0 + 22 + h}" class="sk" fill="none"/>`;
-  for (let r = 1; r < rows; r++) s += `<rect x="${x0 + 10}" y="${y0 + 22 + r * rh + rh / 2 - 3}" width="${w * .42 - 24}" height="6" rx="3" class="ln"/><rect x="${x0 + w * .42 + 10}" y="${y0 + 22 + r * rh + rh / 2 - 3}" width="${(w * .58 - 24) * (.4 + r * .15)}" height="6" rx="3" class="${r === rows - 1 ? 'acc' : 'ln'}"/>`;
-  return s;
-}
-export function kpiFlow(d) {
-  const wide = svg(1200, 230,
-    kpiBlocks(d, 0, 24, 440) +
-    `<path d="M466 130H530" class="sk2" fill="none"/>${arrowHead(532, 130)}` +
-    kpiScale(d, 560, 24, 260, 140) +
-    `<path d="M846 130H910" class="sk2" fill="none"/>${arrowHead(912, 130)}` +
-    kpiBonus(d, 940, 24, 260, 140), 'dg-w', d.label);
-  const narrow = svg(360, 640,
-    kpiBlocks(d, 0, 24, 360) +
-    `<path d="M180 150V196" class="sk2" fill="none"/>${arrowHead(180, 198, 'd')}` +
-    kpiScale(d, 0, 236, 360, 120) +
-    `<path d="M180 418V454" class="sk2" fill="none"/>${arrowHead(180, 456, 'd')}` +
-    kpiBonus(d, 0, 486, 360, 130), 'dg-n', d.label);
-  return both(wide, narrow);
 }

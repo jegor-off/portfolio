@@ -1,5 +1,4 @@
 import { layout, shot, esc, arrow } from '../layout.mjs';
-import { STUDIO_REPO } from '../config.mjs';
 
 // A screenshot inside a link: the same <picture>s, without the lightbox button.
 const still = (ctx, name, alt, sizes) =>
@@ -8,7 +7,6 @@ const still = (ctx, name, alt, sizes) =>
 // Studio's own mark (from its favicon): blocks of an org chart on an indigo tile.
 export const studioMark = `<svg class="st-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#3730a3"/><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"><path d="M13.5 8.5H17M9.5 11.5v2M22.5 18.5v2M15 23.5h3.5"/></g><rect x="17" y="6" width="9" height="5" rx="1.6" fill="#fff"/><rect x="6" y="6" width="7.5" height="5" rx="1.6" fill="#fff" opacity=".92"/><rect x="6" y="13.5" width="20" height="5" rx="1.6" fill="#fff" opacity=".85"/><rect x="18.5" y="21" width="7.5" height="5" rx="1.6" fill="#fff" opacity=".92"/><rect x="6" y="21" width="9" height="5" rx="1.6" fill="#fff" opacity=".78"/></svg>`;
 
-export const ext = `<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
 
 export function render(ctx) {
   const { t, lang } = ctx;
@@ -49,7 +47,6 @@ export function render(ctx) {
       <p class="stb-m">${esc(st.meta)}</p>
       <div class="st-act">
         <a class="st-btn pri" href="${studioHref}">${esc(st.caseLink)}${arrow}</a>
-        <a class="st-btn sec" href="${STUDIO_REPO}" rel="noopener">${esc(st.code)}${ext}</a>
       </div>
     </div>
     <a class="stb-i dots" href="${studioHref}" tabindex="-1" aria-hidden="true">

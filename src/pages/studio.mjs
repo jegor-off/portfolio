@@ -1,6 +1,5 @@
 import { layout, shot, esc, arrow } from '../layout.mjs';
-import { STUDIO_REPO } from '../config.mjs';
-import { studioMark, ext } from './home.mjs';
+import { studioMark } from './home.mjs';
 
 const list = items => `<ul class="ticks">${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
@@ -17,7 +16,6 @@ export function render(ctx) {
   <h1>${esc(s.h1)}</h1>
   <div class="ch-l">
     <p class="lead">${esc(s.lead)}</p>
-    <div class="st-act"><a class="st-btn sec" href="${STUDIO_REPO}" rel="noopener">${esc(s.code)}${ext}</a></div>
   </div>
   <dl class="facts">${s.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl>
   <figure class="ch-s dots">
@@ -27,7 +25,8 @@ export function render(ctx) {
 </header>
 
 <section class="sec wrap" aria-labelledby="origin">
-  <div class="sh"><div class="sh-h"><p class="kick">${esc(s.kicks.origin)}</p><h2 id="origin">${esc(s.originTitle)}</h2></div><p>${esc(s.origin)}</p></div>
+  <div class="sh"><div class="sh-h"><p class="kick">${esc(s.kicks.origin)}</p><h2 id="origin">${esc(s.originTitle)}</h2></div><div><p>${esc(s.origin)}</p><p>${esc(s.originMore)}</p></div></div>
+  <div class="two">${s.originShots.map(o => `<figure><div class="frame">${shot(ctx, o.name, o.alt, { sizes: half })}</div><figcaption>${esc(t.work.rebuild)}</figcaption></figure>`).join('')}</div>
 </section>
 
 <section class="sec wrap" aria-labelledby="editors">

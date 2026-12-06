@@ -32,7 +32,7 @@
     "email": "Email",
     "telegram": "Telegram",
     "linkedin": "LinkedIn",
-    "note": "Screenshots show Studio with fictional sample content."
+    "note": "Screenshots: Studio with fictional sample content, and interface rebuilds with sample data."
   },
   "home": {
     "title": "Egor Dziuban — training, documentation and internal tools for support teams",
@@ -44,24 +44,20 @@
     "numsCaption": "October 2025 – October 2026, 13 months",
     "nums": [
       {
-        "n": "110",
+        "n": "100+",
         "t": "knowledge-base pages written from scratch"
       },
       {
-        "n": "2,841",
-        "t": "edits across 181 Confluence pages"
+        "n": "150+",
+        "t": "Confluence pages edited, thousands of edits"
       },
       {
-        "n": "22",
+        "n": "20+",
         "t": "trainee training flows supervised"
       },
       {
-        "n": "77",
+        "n": "70+",
         "t": "trainees trained"
-      },
-      {
-        "n": "6",
-        "t": "specialists reporting to me"
       },
       {
         "n": "3",
@@ -76,38 +72,49 @@
     "workIntro": "Training programmes, a knowledge base and tools for support agents. Each began with a problem I saw on the support floor.",
     "studio": {
       "title": "Studio: internal docs people actually open",
-      "text": "A free, open-source app with two visual editors, for knowledge-base hubs and for org charts. Its hub pages carry a search engine that runs in the reader's browser.",
+      "text": "My own product for internal documentation: two visual editors, for knowledge-base hubs and for org charts. Its hub pages carry a search engine that runs in the reader’s browser.",
       "meta": "May – November 2026 · idea, product and UX decisions",
-      "kick": "My own product · open source",
+      "kick": "My own product",
       "name": "Studio",
       "tagline": "Internal docs people actually open",
-      "caseLink": "Read the Studio case",
-      "code": "Source on GitHub"
+      "caseLink": "Read the Studio case"
     },
     "cases": [
       {
         "id": "trainee",
         "title": "Trainee programme",
         "text": "One Moodle course trainees are assessed on before probation, an onboarding deck and a training space for remote trainees.",
-        "fact": "77 trained · 22 flows"
+        "fact": "70+ trained · 20+ flows"
+      },
+      {
+        "id": "writing",
+        "title": "Writing standard & internal comms",
+        "text": "A 12-rule writing standard, a channel map by audience and regular formats: digests and a “Top cases” post.",
+        "fact": "12 rules"
       },
       {
         "id": "kb",
         "title": "Knowledge base and documentation design system",
         "text": "Moved the knowledge base to Confluence, then gave three teams one look and one content logic.",
-        "fact": "110 pages · 3 teams"
+        "fact": "100+ pages · 3 teams"
       },
       {
         "id": "tools",
         "title": "Tools for support agents",
-        "text": "Seven browser extensions that remove manual steps inside the ticket, plus a template generator and a one-to-one page.",
+        "text": "Seven browser extensions, a Q&A logging bot for work chats, wiki widgets and a template generator.",
         "fact": "7 extensions"
       },
       {
         "id": "kpi",
-        "title": "KPI and bonus regulation",
-        "text": "The KPI and bonus rules merged into one article with interactive calculators.",
+        "title": "Interactive KPI policy",
+        "text": "The bonus policy became a page with calculators. Every number is a parameter: one edit updates the whole document.",
         "fact": "17 sections · 7 calculators"
+      },
+      {
+        "id": "pulse",
+        "title": "1:1 calls (Pulse)",
+        "text": "A 1:1 call in one window: KPI grade, six parameters against last month, call history and two feedback fields.",
+        "fact": "HR tool"
       }
     ],
     "aiTitle": "Built with AI",
@@ -146,7 +153,7 @@
     "facts": [
       {
         "k": "Product",
-        "v": "Static web app, free and open source"
+        "v": "Internal product, a static web app"
       },
       {
         "k": "Timeline",
@@ -380,8 +387,7 @@
       }
     ],
     "next": "Next: the trainee programme",
-    "kick": "Open source · AGPL-3.0",
-    "code": "Source on GitHub",
+    "kick": "My own product",
     "kicks": {
       "origin": "Origin",
       "editors": "Charts and Hubs",
@@ -390,7 +396,18 @@
       "decisions": "Decisions",
       "arch": "Architecture",
       "timeline": "Timeline"
-    }
+    },
+    "originMore": "The product went from prototype to a cloud version with sign-in, then to fully local storage with no server. After a short demo, people from other teams edit and create their own hubs in a few minutes.",
+    "originShots": [
+      {
+        "name": "work-charts",
+        "alt": "Org chart editor: an infinite canvas with role cards and groups, an employee card panel on the right"
+      },
+      {
+        "name": "work-hubs",
+        "alt": "Hub builder: page blocks on the left, a hub with search that fixed a wrong keyboard layout"
+      }
+    ]
   },
   "ai": {
     "title": "Built with AI — Egor Dziuban",
@@ -660,7 +677,7 @@
     "ruNote": "Interface in Russian"
   },
   "work": {
-    "of": "Case {n} of 5 · At my job",
+    "of": "Case {n} of {total} · At my job",
     "problem": "Problem",
     "did": "What I did",
     "result": "Result",
@@ -670,7 +687,7 @@
     "cases": {
       "trainee": {
         "title": "Trainee programme — Egor Dziuban",
-        "description": "A Moodle course trainees are assessed on before probation, an onboarding deck and a training space for remote trainees. 22 training flows, 77 trainees trained.",
+        "description": "A Moodle course trainees are assessed on before probation, an onboarding deck, a training space for remote trainees, and Dispatch and Relay inside the spreadsheets. 20+ training flows, 70+ trainees trained.",
         "h1": "Trainee programme",
         "lead": "A Moodle course trainees are assessed on before probation, an onboarding deck and a separate training space for remote trainees.",
         "problem": "New Level 2 specialists learned from scattered pages and verbal explanations.",
@@ -695,7 +712,7 @@
         ],
         "dgTitle": "The trainee path",
         "dg": {
-          "label": "The trainee path: onboarding, the Moodle course, practice, exam, probation. 22 training flows, 77 trainees trained.",
+          "label": "The trainee path: onboarding, the Moodle course, practice, exam, probation. 20+ training flows, 70+ trainees trained.",
           "flows": "training flows",
           "trained": "trainees trained",
           "steps": [
@@ -719,26 +736,53 @@
               "b": "Probation",
               "s": "Starts after the assessment"
             }
-          ]
+          ],
+          "flowsN": "20+",
+          "trainedN": "70+"
         },
         "nums": [
           {
-            "n": "77",
+            "n": "70+",
             "t": "trainees trained"
           },
           {
-            "n": "22",
+            "n": "20+",
             "t": "training flows supervised"
           },
           {
             "n": "1",
             "t": "course trainees are assessed on before probation"
           }
+        ],
+        "blocks": [
+          {
+            "kick": "Dispatch · Relay",
+            "title": "Tools inside spreadsheets",
+            "facts": [
+              [
+                "Workflow tools"
+              ],
+              [
+                "UX, copy, build"
+              ]
+            ],
+            "problem": "The daily plan of trainings and calls was assembled by hand from several tabs, and questions were logged with errors.",
+            "list": [
+              "Dispatch is a sidebar that turns trainings and calls for a chosen date into chat-ready text, with unit labels and one running number.",
+              "Relay is a question-logging form: people lists from a directory, remembered last choice, writes to several spreadsheets, action log.",
+              "Sync scripts: team schedules from six sources into one sheet, and a list of trainees moving to probation."
+            ],
+            "result": "The daily plan goes to the chat with one button; logs are filled through a form, not by typing into cells.",
+            "shot": {
+              "name": "work-dispatch",
+              "alt": "Dispatch sidebar next to a training plan sheet: trainings and calls for the chosen date, and the ready text for the chat"
+            }
+          }
         ]
       },
       "kb": {
         "title": "Knowledge base and documentation design system — Egor Dziuban",
-        "description": "Moved a support knowledge base to Confluence and gave three teams one look and one content logic: 110 pages from scratch, 2,841 edits across 181 pages.",
+        "description": "Moved a support knowledge base to Confluence and gave three teams one design system: 100+ pages from scratch, thousands of edits across 150+ pages.",
         "h1": "Knowledge base and documentation design system",
         "lead": "Moved the team knowledge base to Confluence, then gave three teams one look and one content logic.",
         "problem": "The team knowledge base was still partly in Bookstack, and the hubs of three teams were separate pages, each in its own look.",
@@ -765,10 +809,6 @@
             "t": "The department’s main hubs were rebuilt in one style and one content logic, so teams, tracks and shared materials are found the same way from any entry point."
           },
           {
-            "b": "“Path to goal”",
-            "t": "An interactive block showing OKR progress and the clearing of stuck tickets by day and track."
-          },
-          {
             "b": "The busiest page",
             "t": "Restructured navigation and tables on one of the most visited pages, the manual-method limits."
           }
@@ -789,28 +829,75 @@
         },
         "nums": [
           {
-            "n": "110",
+            "n": "100+",
             "t": "pages written from scratch"
           },
           {
-            "n": "2,841",
-            "t": "edits"
-          },
-          {
-            "n": "181",
-            "t": "Confluence pages edited"
+            "n": "150+",
+            "t": "Confluence pages edited, thousands of edits"
           },
           {
             "n": "3",
             "t": "teams on one design system"
           }
+        ],
+        "blocks": [
+          {
+            "kick": "Design system",
+            "title": "Hub pages on one design system",
+            "facts": [
+              [
+                "Design system"
+              ],
+              [
+                "Design system, information architecture, front end"
+              ]
+            ],
+            "problem": "Team pages in the wiki all looked different: their own fonts, spacing and badges. Dark mode broke colours, and tables stretched unpredictably.",
+            "list": [
+              "Hub page design system: colour tokens for light and dark themes, a font pair, tile anatomy, a contacts block and a page checklist.",
+              "Content-type badges with one rule — one meaning, one colour: article, sheet, hub, course, in progress.",
+              "Content stylesheet for the wiki: equal-width table columns with no manual classes, undistorted images, restyled header and sidebar.",
+              "Pages take theme and height from the host page, so there is no inner scrollbar or white background in dark mode.",
+              "Portal home redesign: the department and its teams in one open block, neighbouring units as separate cards."
+            ],
+            "result": "New hub pages are built from one reference. All department hubs look and behave the same.",
+            "shot": {
+              "name": "work-design-system",
+              "alt": "Design system sheet: type, colour tokens and content-type badges in the light and the dark theme, a tile and a content table"
+            }
+          },
+          {
+            "kick": "Visual communication",
+            "title": "Quarterly and annual report templates",
+            "facts": [
+              [
+                "Presentations"
+              ],
+              [
+                "Structure, slide design, copy"
+              ]
+            ],
+            "problem": "Reports were stitched together from each unit’s slides: mixed styles, no storyline, and edits in the online editor broke the layout.",
+            "list": [
+              "Quarterly report: 9 chapters with divider slides, plus an appendix block library that leads use to build new slides.",
+              "Everything edits in an online slide editor: native tables instead of shape stacks, a 24/7 load heatmap built as a table.",
+              "A restrained palette; the bright accent is reserved for the top-performer slides.",
+              "Monthly unit slides in a “done / in progress / next” format."
+            ],
+            "result": "The report reads as one story; with the block library, leads build new slides without a designer.",
+            "shot": {
+              "name": "work-report",
+              "alt": "Two report slides: a weekly load heatmap built as a native table, and the block library for new slides"
+            }
+          }
         ]
       },
       "tools": {
         "title": "Tools for support agents — Egor Dziuban",
-        "description": "Seven browser extensions that remove manual steps inside the ticket, plus a template generator, a one-to-one page, a chat hub and a time-difference reference.",
+        "description": "Seven browser extensions that remove manual steps inside the ticket, a Q&A logging bot for work chats with no server, wiki widgets and a template generator.",
         "h1": "Tools for support agents",
-        "lead": "Seven browser extensions that remove manual steps inside the ticket, and four more tools around it.",
+        "lead": "Seven browser extensions that remove manual steps inside the ticket, a bot that logs questions in work chats, and small tools around them.",
         "problem": "Inside every ticket agents did small steps by hand: typing dates in the right format, looking up a payment method’s limits, finding out which colleague an admin login belongs to, opening attachments one by one.",
         "didIntro": "Each extension takes one manual step out of the ticket. The numbers on the sketch match the list.",
         "extTitle": "Seven browser extensions",
@@ -821,7 +908,7 @@
           },
           {
             "b": "Duplicate Highlighter",
-            "t": "Highlights duplicates, counts characters, previews attachments in place."
+            "t": "Exact matches get colours that never repeat; numbers that differ by 1–4 digits are underlined."
           },
           {
             "b": "Edit Helper",
@@ -851,16 +938,8 @@
             "t": "For payment-provider requests: paste a table, get a ready message. Requested by the API track lead."
           },
           {
-            "b": "Pulse",
-            "t": "One page for monthly one-to-ones: the agent’s monthly metrics, the call script and a feedback form."
-          },
-          {
             "b": "Communication hub",
             "t": "Every work chat of the tracks on one page, with what each is for."
-          },
-          {
-            "b": "Time-difference reference",
-            "t": "Every operating region, including the exact range needed to trace an agent’s error."
           }
         ],
         "dg": {
@@ -881,58 +960,86 @@
           {
             "n": "7",
             "t": "browser extensions shipped for support agents"
+          }
+        ],
+        "blocks": [
+          {
+            "kick": "Extensions",
+            "title": "How the extensions work",
+            "list": [
+              "Exact matches are highlighted with golden-angle colours, so no two groups share a colour.",
+              "Partial matches — numbers that differ by 1–4 digits — are underlined, within a row and across the table.",
+              "Copy on any cell, file preview on hover.",
+              "A separate extension reads the date and time from a screenshot and converts calendar and time zone.",
+              "Data never leaves the page: no outside requests, no storage."
+            ]
           },
           {
-            "n": "4",
-            "t": "more tools: a generator, two pages and a reference"
+            "kick": "Widgets",
+            "title": "Wiki micro-tools",
+            "list": [
+              "Time zones across operating regions, with live search and daylight saving time.",
+              "A processing-window calculator in local time.",
+              "Every widget adapts its height and theme to the wiki page."
+            ],
+            "result": "The reference sits on the process page itself, with no trips to outside sites."
+          },
+          {
+            "kick": "Chat bot",
+            "title": "Q&A logging bot for work chats",
+            "facts": [
+              [
+                "Chat bot"
+              ],
+              [
+                "Flows, copy, architecture, build"
+              ]
+            ],
+            "problem": "Specialists’ questions in chats were logged by hand, night-time answers got lost, and nobody tracked repeat questions about the same transaction.",
+            "list": [
+              "The bot logs hashtagged questions to a sheet: date, author, topic, who answered and when, with the answer text in a cell note.",
+              "It suggests a tag when one is missing and flags a repeat transaction number within the same chat.",
+              "It answers from an FAQ base and asks for a thumbs up or down; the rating decides whether the answer counts.",
+              "By day it reminds senior staff after 20 minutes without an answer. At night it links an article, sends a morning list of open questions and a Monday digest for leads.",
+              "No server: webhook → relay script → spreadsheet. Every bot message is editable in a cell."
+            ],
+            "result": "Question logging runs on its own. The stats feed reports and weekly reviews.",
+            "shot": {
+              "name": "work-bot",
+              "alt": "A work chat with the Q&A bot, the question log sheet it fills, and its serverless architecture: messenger webhook, relay script, sheet script, tabs by tag"
+            }
           }
         ]
       },
       "kpi": {
-        "title": "KPI and bonus regulation — Egor Dziuban",
-        "description": "The KPI and bonus rules merged into one article: 4 blocks of 5 points, one level scale, a bonus table, 17 sections and 7 interactive calculators.",
-        "h1": "KPI and bonus regulation",
-        "lead": "The KPI and bonus rules merged into one article with seven interactive calculators.",
-        "problem": "The KPI rules and the bonus rules were two separate sets of rules, written by colleagues.",
-        "didIntro": "I built on colleagues’ work.",
-        "did": [
+        "title": "Interactive KPI policy — Egor Dziuban",
+        "description": "The bonus policy became a page with calculators: every number is a parameter, an edit mode with a wiki export, level criteria as checkable actions. 17 sections, 7 calculators.",
+        "h1": "Interactive KPI policy",
+        "lead": "The bonus policy with its scales and thresholds became a page that employees calculate on and editors change in one edit.",
+        "facts": [
           {
-            "b": "One article",
-            "t": "I merged the KPI and bonus rules into one article: 4 blocks of 5 points, one level scale and a bonus table."
+            "k": "Type",
+            "v": "Interactive document"
           },
           {
-            "b": "17 sections, 7 calculators",
-            "t": "The article has 17 sections and 7 interactive calculators, listed below."
-          },
-          {
-            "b": "An editing tool",
-            "t": "A separate tool lets the article be edited quickly, without manual layout."
+            "k": "Role",
+            "v": "UX, content, page build"
           }
         ],
-        "dgTitle": "From points to a bonus",
-        "dg": {
-          "label": "Four blocks of five points each lead to one level scale, and the level leads to the bonus table.",
-          "blocks": "4 blocks × 5 points",
-          "scale": "One level scale",
-          "bonus": "Bonus table",
-          "low": "lower",
-          "high": "higher"
-        },
-        "calcTitle": "Seven calculators",
-        "calc": [
-          "Level A",
-          "Productivity",
-          "Quality",
-          "Time split between tracks",
-          "Norm adjusted for absence",
-          "Block C score combinations",
-          "Bonus streak"
+        "problem": "The bonus policy with its scales and thresholds was plain text. Employees could not work out their level, and changing one number meant hunting for it across the document.",
+        "didIntro": "I built on colleagues’ work.",
+        "list": [
+          "The policy became a page with a calculator for each block and bonus scales.",
+          "Every number is a parameter. On edit, a panel lists every place it is used and recalculates dependent values.",
+          "An edit mode with change highlighting and a wiki code export that checks platform limits.",
+          "Level criteria were rewritten as checkable actions: each level states only what it adds to the previous one."
         ],
+        "shot": {
+          "name": "work-kpi",
+          "alt": "KPI policy in edit mode: a block calculator, the quality scale, and a panel showing the four places a changed threshold is used"
+        },
+        "result": "Employees calculate their own level; changing a threshold updates the whole document in one edit.",
         "nums": [
-          {
-            "n": "1",
-            "t": "article instead of separate KPI and bonus rules"
-          },
           {
             "n": "17",
             "t": "sections"
@@ -942,8 +1049,76 @@
             "t": "interactive calculators"
           }
         ]
+      },
+      "writing": {
+        "title": "Writing standard & internal comms — Egor Dziuban",
+        "description": "A 12-rule writing standard for support instructions and announcements, a channel map by audience and regular internal formats.",
+        "h1": "Writing standard & internal comms",
+        "lead": "One set of writing rules for every author, and a system of channels and regular formats around it.",
+        "facts": [
+          {
+            "k": "Type",
+            "v": "UX writing and content strategy"
+          },
+          {
+            "k": "Role",
+            "v": "Standard, editing, content strategy"
+          }
+        ],
+        "problem": "Instructions and announcements were written in many styles. Specialists got the inner workings of articles instead of actions, and one thing had three names.",
+        "didIntro": "A standard first, then the channels and formats it is used in.",
+        "list": [
+          "A 12-rule writing standard: genre test, verbs over nouns, condition before action, one object — one term, a pre-send check.",
+          "A channel map by audience: specialists get what changed and where to read; the team gets digests and case reviews.",
+          "Regular formats: weekly and monthly digests, a “Top cases” post, a duty rota and publishing deadlines.",
+          "Editing of announcements, hub lead texts, section naming and employee assessment criteria."
+        ],
+        "shot": {
+          "name": "work-writing",
+          "alt": "A process change announcement before and after the standard, the eight writing rules, and the weekly and monthly formats"
+        },
+        "result": "Every author follows the same rules: an announcement ends with an action, and each object has one term.",
+        "nums": [
+          {
+            "n": "12",
+            "t": "rules in the writing standard"
+          }
+        ]
+      },
+      "pulse": {
+        "title": "1:1 calls (Pulse) — Egor Dziuban",
+        "description": "Pulse: a 1:1 call form over the spreadsheet. KPI grade on a six-level scale, six parameters against last month, call history and two feedback fields.",
+        "h1": "1:1 calls (Pulse)",
+        "lead": "A regular 1:1 call in one window, with the employee’s trend visible without switching tabs.",
+        "facts": [
+          {
+            "k": "Type",
+            "v": "HR tool"
+          },
+          {
+            "k": "Role",
+            "v": "UX/UI, interface and logic"
+          }
+        ],
+        "problem": "Managers ran 1:1 calls with several spreadsheet tabs open: KPI, history and feedback lived in different places.",
+        "didIntro": "Everything a call needs, in one modal over the spreadsheet.",
+        "list": [
+          "A modal over the spreadsheet: KPI grade on a six-level scale with a smooth colour transition.",
+          "Six parameters, each with a bar for this month and last month, so the trend is visible without maths.",
+          "Call history in three formats and two feedback fields: one for the employee, one for senior staff.",
+          "Last month’s notes in a single card at the bottom, so periods never mix.",
+          "Type: Instrument Serif for the name, Fraunces for accents, Manrope for the UI. A warm palette instead of a cold one."
+        ],
+        "shot": {
+          "name": "work-pulse",
+          "alt": "Pulse call window: the month’s KPI on a colour scale, six parameters against last month, feedback fields and call history"
+        },
+        "result": "A call happens in one window, and the manager sees the employee’s trend without switching tabs."
       }
-    }
+    },
+    "rebuild": "Interface rebuild, sample data",
+    "type": "Type",
+    "role": "Role"
   },
   "about": {
     "title": "About — Egor Dziuban",
@@ -1019,7 +1194,7 @@
       {
         "d": "2026",
         "p": "Training and knowledge base · Studio",
-        "t": "Training and knowledge management lead with six reports. Studio."
+        "t": "Training and knowledge management lead with a team of specialists. Studio."
       }
     ],
     "langTitle": "Languages",

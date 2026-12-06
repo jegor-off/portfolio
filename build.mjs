@@ -9,7 +9,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
 const dict = Object.fromEntries(LANGS.map(l => [l, JSON.parse(readFileSync(join(root, 'i18n', `${l}.json`), 'utf8'))]));
 const readShots = d => JSON.parse(readFileSync(join(root, `assets/img/${d}/manifest.json`), 'utf8'));
-const shots = { ...readShots('studio'), ...readShots('apps') };
+const shots = { ...readShots('studio'), ...readShots('apps'), ...readShots('work') };
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

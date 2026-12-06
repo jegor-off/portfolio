@@ -14,8 +14,9 @@ export function shot(ctx, name, alt, { sizes = '(min-width: 1024px) 66vw, 100vw'
   const h1 = Math.round(m.h * w1 / m.w);
   const base = `${ctx.rel}assets/img/${m.dir || 'studio'}/${name}`;
   const themes = m.themes || ['light', 'dark'];
+  const avif = !m.fmt || m.fmt.includes('avif');
   const pic = th => `<picture${themes.length > 1 ? ` class="th-${th}"` : ''}>` +
-    `<source type="image/avif" srcset="${base}-${th}-${w1}.avif ${w1}w, ${base}-${th}-${w2}.avif ${w2}w" sizes="${sizes}">` +
+    (avif ? `<source type="image/avif" srcset="${base}-${th}-${w1}.avif ${w1}w, ${base}-${th}-${w2}.avif ${w2}w" sizes="${sizes}">` : '') +
     `<source type="image/webp" srcset="${base}-${th}-${w1}.webp ${w1}w, ${base}-${th}-${w2}.webp ${w2}w" sizes="${sizes}">` +
     `<img src="${base}-${th}-${w1}.webp" width="${w1}" height="${h1}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" data-full="${base}-${th}-${w2}"></picture>`;
   return `<button class="shot ${cls}" type="button" aria-label="${esc(ctx.t.ui.openShot)}: ${esc(alt)}">${themes.map(pic).join('')}</button>`;

@@ -21,7 +21,7 @@ export function render(ctx) {
   const cases = h.cases.map(c => {
     const linked = ctx.has(c.id);
     const title = linked ? `<a href="${ctx.href(lang, ctx.slugOf(c.id))}">${esc(c.title)}${arrow}</a>` : esc(c.title);
-    return `<li class="case"><h3>${title}</h3><p>${esc(c.text)}</p><span class="case-f">${esc(c.fact)}</span></li>`;
+    return `<li class="case${linked ? ' is-l' : ''}"><h3>${title}</h3><p>${esc(c.text)}</p><span class="case-f">${esc(c.fact)}</span></li>`;
   }).join('');
 
   const apps = h.ai.map(a => {
@@ -65,6 +65,7 @@ export function render(ctx) {
     <ul class="aib-l">${apps}</ul>
     <div class="aib-f">
       <a class="more" href="${aiHref}">${esc(h.aiLink)}${arrow}</a>
+      <p>${esc(h.ruNote)}</p>
     </div>
   </div>
 </section>

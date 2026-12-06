@@ -20,7 +20,7 @@ const urlFor = (lang, slug) => (lang === 'en' ? '' : `${lang}/`) + slug;
 const sitemap = [];
 
 for (const page of PAGES) {
-  const { render } = await import(`./src/pages/${page.id}.mjs`);
+  const { render } = await import(`./src/pages/${page.tpl || page.id}.mjs`);
   for (const lang of LANGS) {
     const path = urlFor(lang, page.slug);
     const depth = path.split('/').filter(Boolean).length;

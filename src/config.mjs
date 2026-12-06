@@ -7,7 +7,15 @@ export const PAGES = [
   { id: 'home', slug: '' },
   { id: 'studio', slug: 'studio/' },
   { id: 'ai', slug: 'ai/' },
+  // Work cases share one template; their order here is the reading order (each links to the next).
+  { id: 'trainee', slug: 'trainee-programme/', tpl: 'case' },
+  { id: 'kb', slug: 'knowledge-base/', tpl: 'case' },
+  { id: 'tools', slug: 'support-tools/', tpl: 'case' },
+  { id: 'kpi', slug: 'kpi/', tpl: 'case' },
+  { id: 'about', slug: 'about/' },
 ];
+
+export const CASES = ['trainee', 'kb', 'tools', 'kpi'];
 
 export const CONTACTS = {
   email: 'your.own.egor@gmail.com',

@@ -22,6 +22,7 @@ export function render(ctx) {
       <p class="pj-what">${esc(p.what)}</p>
     </header>
     ${row(p.shots.slice(0, 3), 'r1', p.title)}
+    <p class="ph-ru">${esc(a.ruNote)}</p>
     <div class="pj-flow">
       <h3 class="pj-fl">${esc(a.flowLabel)}</h3>
       <ol>${flow}</ol>

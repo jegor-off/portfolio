@@ -57,7 +57,7 @@
       },
       {
         "n": "77",
-        "t": "trainees trained, 33 cleared for probation"
+        "t": "trainees trained"
       },
       {
         "n": "6",
@@ -89,7 +89,7 @@
         "id": "trainee",
         "title": "Trainee programme",
         "text": "One Moodle course trainees are assessed on before probation, an onboarding deck and a training space for remote trainees.",
-        "fact": "77 trained · 33 cleared"
+        "fact": "77 trained · 22 flows"
       },
       {
         "id": "kb",
@@ -135,7 +135,8 @@
     "aboutTitle": "About",
     "about": "I've been teaching people since 2018: first wine, now payment support. I make the product and UX calls and build working tools with AI as a pair programmer.",
     "aboutLink": "My path from wine educator to L&D",
-    "aiLink": "All side projects"
+    "aiLink": "All side projects",
+    "ruNote": "Interfaces in Russian"
   },
   "studio": {
     "title": "Studio: internal docs people actually open — Egor Dziuban",
@@ -655,6 +656,389 @@
       ],
       "studio": "Studio, my documentation editor, was built the same way: Claude Code wrote the code, the product and UX calls were mine.",
       "studioLink": "Read the Studio case"
+    },
+    "ruNote": "Interface in Russian"
+  },
+  "work": {
+    "of": "Case {n} of 5 · At my job",
+    "problem": "Problem",
+    "did": "What I did",
+    "result": "Result",
+    "back": "All work cases",
+    "nextTo": "Next case",
+    "period": "October 2025 – October 2026, 13 months",
+    "cases": {
+      "trainee": {
+        "title": "Trainee programme — Egor Dziuban",
+        "description": "A Moodle course trainees are assessed on before probation, an onboarding deck and a training space for remote trainees. 22 training flows, 77 trainees trained.",
+        "h1": "Trainee programme",
+        "lead": "A Moodle course trainees are assessed on before probation, an onboarding deck and a separate training space for remote trainees.",
+        "problem": "New Level 2 specialists learned from scattered pages and verbal explanations.",
+        "didIntro": "One path from the first day to probation, with every step written down.",
+        "did": [
+          {
+            "b": "One course in Moodle",
+            "t": "I built the full desktop-channel course: structure, lesson pages, slides. Colleagues wrote the theory, practice tests and exams; I turned them into one course. Trainees are assessed on it before probation."
+          },
+          {
+            "b": "An onboarding deck",
+            "t": "For people starting probation: what the team is, how work is organised, who to ask. Before, this was told verbally."
+          },
+          {
+            "b": "A training space for remote trainees",
+            "t": "An isolated space: I adapted some articles and rewrote others to meet information security requirements."
+          },
+          {
+            "b": "The workflow as visual flows",
+            "t": "I mapped the agent workflow by ticket status as visual flows in Miro."
+          }
+        ],
+        "dgTitle": "The trainee path",
+        "dg": {
+          "label": "The trainee path: onboarding, the Moodle course, practice, exam, probation. 22 training flows, 77 trainees trained.",
+          "flows": "training flows",
+          "trained": "trainees trained",
+          "steps": [
+            {
+              "b": "Onboarding",
+              "s": "A deck: the team, how work is organised, who to ask"
+            },
+            {
+              "b": "Moodle course",
+              "s": "Structure, lesson pages, slides, theory"
+            },
+            {
+              "b": "Practice",
+              "s": "Practice tests written by colleagues"
+            },
+            {
+              "b": "Exam",
+              "s": "The course exam trainees are assessed on"
+            },
+            {
+              "b": "Probation",
+              "s": "Starts after the assessment"
+            }
+          ]
+        },
+        "nums": [
+          {
+            "n": "77",
+            "t": "trainees trained"
+          },
+          {
+            "n": "22",
+            "t": "training flows supervised"
+          },
+          {
+            "n": "1",
+            "t": "course trainees are assessed on before probation"
+          }
+        ]
+      },
+      "kb": {
+        "title": "Knowledge base and documentation design system — Egor Dziuban",
+        "description": "Moved a support knowledge base to Confluence and gave three teams one look and one content logic: 110 pages from scratch, 2,841 edits across 181 pages.",
+        "h1": "Knowledge base and documentation design system",
+        "lead": "Moved the team knowledge base to Confluence, then gave three teams one look and one content logic.",
+        "problem": "The team knowledge base was still partly in Bookstack, and the hubs of three teams were separate pages, each in its own look.",
+        "didIntro": "Old pages are brought to the common look; new ones are assembled from ready blocks.",
+        "did": [
+          {
+            "b": "Finished the move",
+            "t": "Moved the team knowledge base from Bookstack to Confluence and started reusable styles and blocks."
+          },
+          {
+            "b": "Contents pages and a dark theme",
+            "t": "Redesigned contents pages and rolled out a dark theme across all team materials."
+          },
+          {
+            "b": "A design code",
+            "t": "I designed a shared landing page. A restructure stopped the launch, but its style became the design code for every hub and article."
+          },
+          {
+            "b": "One CSS for the article and the page",
+            "t": "One style restyles both the article and the whole Confluence page around it. It is documented in an article of its own."
+          },
+          {
+            "b": "Three teams, one system",
+            "t": "The department’s main hubs were rebuilt in one style and one content logic, so teams, tracks and shared materials are found the same way from any entry point."
+          },
+          {
+            "b": "“Path to goal”",
+            "t": "An interactive block showing OKR progress and the clearing of stuck tickets by day and track."
+          },
+          {
+            "b": "The busiest page",
+            "t": "Restructured navigation and tables on one of the most visited pages, the manual-method limits."
+          }
+        ],
+        "dgTitle": "Before and after",
+        "dg": {
+          "label": "Before: separate pages of three teams, each in its own look, part of them in Bookstack. After: one design system of hubs and articles on a shared CSS, built from ready blocks.",
+          "before": "Before",
+          "after": "After",
+          "beforeT": "Separate pages of three teams",
+          "afterT": "One design system",
+          "team": "Team",
+          "move": "Bookstack → Confluence",
+          "hubs": "Hubs",
+          "articles": "Articles",
+          "css": "Shared CSS · light and dark theme",
+          "blocks": "Ready blocks"
+        },
+        "nums": [
+          {
+            "n": "110",
+            "t": "pages written from scratch"
+          },
+          {
+            "n": "2,841",
+            "t": "edits"
+          },
+          {
+            "n": "181",
+            "t": "Confluence pages edited"
+          },
+          {
+            "n": "3",
+            "t": "teams on one design system"
+          }
+        ]
+      },
+      "tools": {
+        "title": "Tools for support agents — Egor Dziuban",
+        "description": "Seven browser extensions that remove manual steps inside the ticket, plus a template generator, a one-to-one page, a chat hub and a time-difference reference.",
+        "h1": "Tools for support agents",
+        "lead": "Seven browser extensions that remove manual steps inside the ticket, and four more tools around it.",
+        "problem": "Inside every ticket agents did small steps by hand: typing dates in the right format, looking up a payment method’s limits, finding out which colleague an admin login belongs to, opening attachments one by one.",
+        "didIntro": "Each extension takes one manual step out of the ticket. The numbers on the sketch match the list.",
+        "extTitle": "Seven browser extensions",
+        "ext": [
+          {
+            "b": "Auto Datepicker",
+            "t": "Fills dates in the right format when filter templates are restored."
+          },
+          {
+            "b": "Duplicate Highlighter",
+            "t": "Highlights duplicates, counts characters, previews attachments in place."
+          },
+          {
+            "b": "Edit Helper",
+            "t": "An extra confirmation when closing, and a button for template comments."
+          },
+          {
+            "b": "Limits Finder",
+            "t": "Select a payment method name to see its limits right in the back office."
+          },
+          {
+            "b": "Admin Username Finder",
+            "t": "Hover an admin in the ticket history to see the colleague’s name."
+          },
+          {
+            "b": "Dark Theme Recolor",
+            "t": "A calmer palette and fixed contrast for the dark theme."
+          },
+          {
+            "b": "File Preview",
+            "t": "Hover preview and a full-screen viewer with paging, rotate and zoom."
+          }
+        ],
+        "moreTitle": "Around the ticket",
+        "more": [
+          {
+            "b": "Template generator",
+            "t": "For payment-provider requests: paste a table, get a ready message. Requested by the API track lead."
+          },
+          {
+            "b": "Pulse",
+            "t": "One page for monthly one-to-ones: the agent’s monthly metrics, the call script and a feedback form."
+          },
+          {
+            "b": "Communication hub",
+            "t": "Every work chat of the tracks on one page, with what each is for."
+          },
+          {
+            "b": "Time-difference reference",
+            "t": "Every operating region, including the exact range needed to trace an agent’s error."
+          }
+        ],
+        "dg": {
+          "label": "A sketch of a ticket page with seven numbered places where the extensions work: filters, ticket text, close and comment buttons, the back office, ticket history, the page theme and attachments.",
+          "filters": "Filters",
+          "ticket": "Ticket",
+          "files": "Attachments",
+          "history": "History",
+          "template": "Template",
+          "close": "Close",
+          "office": "Back office",
+          "method": "Payment method",
+          "limits": "Limits",
+          "admin": "admin",
+          "name": "Name"
+        },
+        "nums": [
+          {
+            "n": "7",
+            "t": "browser extensions shipped for support agents"
+          },
+          {
+            "n": "4",
+            "t": "more tools: a generator, two pages and a reference"
+          }
+        ]
+      },
+      "kpi": {
+        "title": "KPI and bonus regulation — Egor Dziuban",
+        "description": "The KPI and bonus rules merged into one article: 4 blocks of 5 points, one level scale, a bonus table, 17 sections and 7 interactive calculators.",
+        "h1": "KPI and bonus regulation",
+        "lead": "The KPI and bonus rules merged into one article with seven interactive calculators.",
+        "problem": "The KPI rules and the bonus rules were two separate sets of rules, written by colleagues.",
+        "didIntro": "I built on colleagues’ work.",
+        "did": [
+          {
+            "b": "One article",
+            "t": "I merged the KPI and bonus rules into one article: 4 blocks of 5 points, one level scale and a bonus table."
+          },
+          {
+            "b": "17 sections, 7 calculators",
+            "t": "The article has 17 sections and 7 interactive calculators, listed below."
+          },
+          {
+            "b": "An editing tool",
+            "t": "A separate tool lets the article be edited quickly, without manual layout."
+          }
+        ],
+        "dgTitle": "From points to a bonus",
+        "dg": {
+          "label": "Four blocks of five points each lead to one level scale, and the level leads to the bonus table.",
+          "blocks": "4 blocks × 5 points",
+          "scale": "One level scale",
+          "bonus": "Bonus table",
+          "low": "lower",
+          "high": "higher"
+        },
+        "calcTitle": "Seven calculators",
+        "calc": [
+          "Level A",
+          "Productivity",
+          "Quality",
+          "Time split between tracks",
+          "Norm adjusted for absence",
+          "Block C score combinations",
+          "Bonus streak"
+        ],
+        "nums": [
+          {
+            "n": "1",
+            "t": "article instead of separate KPI and bonus rules"
+          },
+          {
+            "n": "17",
+            "t": "sections"
+          },
+          {
+            "n": "7",
+            "t": "interactive calculators"
+          }
+        ]
+      }
     }
+  },
+  "about": {
+    "title": "About — Egor Dziuban",
+    "description": "From wine educator to training and knowledge management lead: wine, teaching, payment support, training and the knowledge base, Studio.",
+    "h1": "From wine to L&D",
+    "lead": "I’ve been teaching people since 2018: first wine, now payment support. I started on the support floor handling escalated payment cases, so my materials come from real cases. Today I’m Training & Knowledge Management Lead for a Level 2 payment support department in Belgrade.",
+    "pathTitle": "Path",
+    "pathIntro": "2015 to 2026: wine, teaching, payment support, training and the knowledge base, Studio.",
+    "phasesLabel": "Years by stage",
+    "phases": [
+      {
+        "b": "Wine",
+        "d": "2015–2023",
+        "s": 2015,
+        "e": 2023
+      },
+      {
+        "b": "Teaching",
+        "d": "2018–2019",
+        "s": 2018,
+        "e": 2019
+      },
+      {
+        "b": "Payment support",
+        "d": "2024",
+        "s": 2024,
+        "e": 2024
+      },
+      {
+        "b": "Training and knowledge base",
+        "d": "2025–2026",
+        "s": 2025,
+        "e": 2026
+      },
+      {
+        "b": "Studio",
+        "d": "2026",
+        "s": 2026,
+        "e": 2026
+      }
+    ],
+    "timeline": [
+      {
+        "d": "2015–2016",
+        "p": "Wine",
+        "t": "Started in wine retail in Vladivostok; promoted from assistant to cavist."
+      },
+      {
+        "d": "2017–2019",
+        "p": "Wine",
+        "t": "Sommelier at a wine boutique and gastro bar. Built a wine list that won Russian Wine Awards 2018: 3 stars, the top rating, in two categories."
+      },
+      {
+        "d": "2018–2019",
+        "p": "Teaching",
+        "t": "Wine educator at the first wine school in the Russian Far East: co-developed the curriculum, taught three full courses, graduated three groups of 8–10."
+      },
+      {
+        "d": "2019–2023",
+        "p": "Wine",
+        "t": "Moscow: regional sales, including product training for partners and training cards. Opened a wine boutique from scratch, built a range of 2,000+ SKUs and an online store on Tilda."
+      },
+      {
+        "d": "2024",
+        "p": "Payment support",
+        "t": "Moved to Serbia. Level 2 payment support specialist."
+      },
+      {
+        "d": "2025",
+        "p": "Training and knowledge base",
+        "t": "Support trainer, then instructional designer and technical writer."
+      },
+      {
+        "d": "2026",
+        "p": "Training and knowledge base · Studio",
+        "t": "Training and knowledge management lead with six reports. Studio."
+      }
+    ],
+    "langTitle": "Languages",
+    "langs": [
+      {
+        "k": "Russian",
+        "v": "native"
+      },
+      {
+        "k": "English",
+        "v": "professional working proficiency"
+      },
+      {
+        "k": "French",
+        "v": "basic"
+      }
+    ],
+    "eduTitle": "Education",
+    "edu": "Studied journalism at Far Eastern Federal University.",
+    "cvText": "The same path on two pages, with contacts."
   }
 }

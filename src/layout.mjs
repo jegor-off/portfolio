@@ -26,7 +26,7 @@ const themeIcon = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" c
 const dlIcon = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9M6 9l4 4 4-4M4.5 16.5h11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
 
 // The CV in the page's language, downloaded under a readable name.
-const cvLink = (ctx, cls) => `<a class="${cls}" href="${ctx.rel}cv/cv-${ctx.lang}.pdf" download="${ctx.t.ui.cvFile}" type="application/pdf">${dlIcon}<span>${esc(ctx.t.ui.cv)}</span></a>`;
+export const cvLink = (ctx, cls) => `<a class="${cls}" href="${ctx.rel}cv/cv-${ctx.lang}.pdf" download="${ctx.t.ui.cvFile}" type="application/pdf">${dlIcon}<span>${esc(ctx.t.ui.cv)}</span></a>`;
 
 export function layout(ctx, { title, description, body, main = '' }) {
   const { lang, t, page, LANGS } = ctx;
@@ -72,8 +72,8 @@ if(l==='ru'||(!l&&/^ru\\b/i.test((navigator.languages&&navigator.languages[0])||
   <nav class="nav" aria-label="${esc(t.ui.nav.label)}">
     <a href="${ctx.href(lang, ctx.slugOf('studio'))}"${page.id === 'studio' ? ' aria-current="page"' : ''}>${esc(t.ui.nav.studio)}</a>
     <a href="${ctx.has('ai') ? ctx.href(lang, ctx.slugOf('ai')) : homeHref + '#ai'}"${page.id === 'ai' ? ' aria-current="page"' : ''}>${esc(t.ui.nav.ai)}</a>
-    <a href="${homeHref}#work">${esc(t.ui.nav.work)}</a>
-    <a href="${homeHref}#about">${esc(t.ui.nav.about)}</a>
+    <a href="${homeHref}#work"${page.tpl === 'case' ? ' aria-current="true"' : ''}>${esc(t.ui.nav.work)}</a>
+    <a href="${ctx.has('about') ? ctx.href(lang, ctx.slugOf('about')) : homeHref + '#about'}"${page.id === 'about' ? ' aria-current="page"' : ''}>${esc(t.ui.nav.about)}</a>
   </nav>
   <div class="ctl">
     ${cvLink(ctx, 'cv-h')}

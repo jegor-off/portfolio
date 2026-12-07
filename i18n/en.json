@@ -1003,7 +1003,161 @@
               "alt": "A work chat with the Q&A bot, the question log sheet it fills, and its serverless architecture: messenger webhook, relay script, sheet script, tabs by tag"
             }
           }
-        ]
+        ],
+        "demo": {
+          "kick": "Hands-on",
+          "title": "Try the extensions",
+          "intro": "Six rebuilds on sample data. Switch an extension off to see the manual step it takes away.",
+          "sw": "Extension",
+          "on": "On",
+          "off": "Off",
+          "date": {
+            "hint": "Apply the saved filter. Turn on “My tickets” for today’s range.",
+            "filter": "Saved filter",
+            "filterV": "Pending tickets",
+            "mine": "My tickets",
+            "field": "Date",
+            "empty": "Not set",
+            "apply": "Apply",
+            "msg": {
+              "on": "The range is set: the last 12 months, in the format the filter needs.",
+              "mine": "My tickets: today’s range, or from yesterday if it is before 9:00.",
+              "off": "The date stays empty. Type both dates by hand, in the right format."
+            }
+          },
+          "edit": {
+            "hint": "Close the ticket, or copy its data.",
+            "ticket": "Ticket",
+            "amount": "Amount",
+            "statusK": "Status",
+            "copy": "Copy data",
+            "close": "Close",
+            "ask": "Close ticket 10482?",
+            "pick": "Template comment",
+            "tpl": [
+              [
+                "Amount corrected",
+                "Please check the amount. It has been corrected."
+              ],
+              [
+                "Date corrected",
+                "Please check the date and time. They have been corrected."
+              ],
+              [
+                "No comment",
+                ""
+              ]
+            ],
+            "final": "Final comment",
+            "confirm": "Confirm",
+            "cancel": "Cancel",
+            "toast": "Saved",
+            "msg": {
+              "open": "Open",
+              "closed": "Closed",
+              "copied": "Copied",
+              "copyB": "Copy data",
+              "close": "Close",
+              "reopen": "Reopen",
+              "none": "No comment",
+              "done": "Closed with the comment. The success window closed by itself.",
+              "cancel": "Nothing changed.",
+              "off": "Closed at once: no second check, no comment.",
+              "copy": "The ticket number and amount are in the clipboard."
+            }
+          },
+          "limits": {
+            "hint": "Select the payment method name, or click it.",
+            "office": "Back office",
+            "methodK": "Payment method",
+            "method": "Method A",
+            "amountK": "Amount",
+            "src": "Wiki · limits table",
+            "section": "Cards: Method A",
+            "rows": [
+              [
+                "Minimum",
+                "10.00"
+              ],
+              [
+                "Maximum",
+                "2,000.00"
+              ],
+              [
+                "Per day",
+                "5,000.00"
+              ]
+            ],
+            "old": [
+              "Maximum",
+              "1,500.00"
+            ],
+            "oldNote": "struck out in the wiki",
+            "x": "Close",
+            "msg": {
+              "on": "The limits came from the wiki table, with its section heading. Struck-out rows stay marked.",
+              "off": "Nothing happens. Open the wiki and look for the table yourself."
+            }
+          },
+          "admin": {
+            "hint": "Hover or focus a login in the ticket history.",
+            "history": "Ticket history",
+            "rows": [
+              [
+                "10:42",
+                "admin_12",
+                "Mila R.",
+                "Status: in progress"
+              ],
+              [
+                "11:05",
+                "admin_47",
+                "Ivan P.",
+                "Comment added"
+              ],
+              [
+                "11:30",
+                "admin_08",
+                "Sara K.",
+                "Amount corrected"
+              ]
+            ],
+            "msg": {
+              "on": "Login {l}: {n}",
+              "off": "Only a login. Ask in the chat whose it is."
+            }
+          },
+          "theme": {
+            "hint": "Switch the extension off and on to compare.",
+            "page": [
+              "Ticket 10482",
+              "Pending",
+              "Amount 120.00",
+              "History",
+              "Attachments"
+            ],
+            "msg": {
+              "sw1": "Recoloured: a darker background and readable contrast.",
+              "sw0": "The site’s own dark theme: grey text on grey."
+            }
+          },
+          "files": {
+            "hint": "Hover a file for a preview. Click it to open the viewer.",
+            "list": "Attachments",
+            "receipt": "Receipt",
+            "prev": "Previous file",
+            "next": "Next file",
+            "rot": "Rotate 90°",
+            "zin": "Zoom in",
+            "zout": "Zoom out",
+            "xv": "Close the viewer",
+            "help": "Wheel to zoom, drag to move",
+            "msg": {
+              "open": "The viewer: page through the files, rotate, zoom with the wheel, drag.",
+              "off": "The file downloads. Open it in another app, one at a time."
+            }
+          }
+        }
       },
       "kpi": {
         "title": "Interactive KPI policy — Egor Dziuban",

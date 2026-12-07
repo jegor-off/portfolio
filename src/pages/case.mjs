@@ -1,6 +1,7 @@
 import { layout, shot, esc, arrow } from '../layout.mjs';
 import { CASES } from '../config.mjs';
 import { traineePath, kbBeforeAfter, ticketSketch } from '../diagrams.mjs';
+import { demos } from '../demos.mjs';
 
 // A work case: problem → what I did → result. Studio is case 1, these follow it; the last one hands over to Studio.
 // Optional parts of a case (i18n work.cases.<id>): facts (type, role), did (headed items) or list (plain items),
@@ -70,6 +71,8 @@ export function render(ctx) {
   <div class="sh"><div class="sh-h"><p class="kick">02</p><h2 id="did">${esc(w.did)}</h2></div><p>${esc(c.didIntro)}</p></div>
   ${work}
 </section>
+${c.demo ? demos(c, w) + `
+<script src="${ctx.rel}assets/js/demos.js" defer></script>` : ''}
 ${blocks}
 <section class="sec wrap" aria-labelledby="result">
   <div class="sh"><div class="sh-h"><p class="kick">03</p><h2 id="result">${esc(w.result)}</h2></div>${c.result ? `<p class="prob">${esc(c.result)}</p>` : page.id === 'trainee' || page.id === 'kb' ? `<p>${esc(w.period)}</p>` : ''}</div>

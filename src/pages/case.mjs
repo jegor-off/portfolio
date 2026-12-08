@@ -2,6 +2,7 @@ import { layout, shot, esc, arrow } from '../layout.mjs';
 import { CASES } from '../config.mjs';
 import { traineePath, kbBeforeAfter, ticketSketch } from '../diagrams.mjs';
 import { demos } from '../demos.mjs';
+import { hasRebuild, rebuild, dsGlyphs } from '../rebuilds.mjs';
 
 // A work case: problem → what I did → result. Studio is case 1, these follow it; the last one hands over to Studio.
 // Optional parts of a case (i18n work.cases.<id>): facts (type, role), did (headed items) or list (plain items),
@@ -20,7 +21,11 @@ export function render(ctx) {
     ? `<li><span>${esc(d)}</span></li>`
     : `<li><b>${esc(d.b)}</b><span>${esc(d.t)}</span></li>`).join('')}</ol>`;
   const figure = (svg, cap) => `<figure class="dgf">${cap ? `<figcaption class="dgc">${esc(cap)}</figcaption>` : ''}${svg}</figure>`;
-  const picture = s => `<figure class="wshot"><div class="frame">${shot(ctx, s.name, s.alt, { sizes: wide })}</div><figcaption>${esc(w.rebuild)}</figcaption></figure>`;
+  // Rebuilds are drawn in HTML in the page's language; anything else stays a screenshot
+  const used = new Set();
+  const picture = s => hasRebuild(s.name)
+    ? (used.add(s.name), `<figure class="wshot"><div class="rb" role="group" aria-label="${esc(s.alt)}">${rebuild(s.name, lang)}</div><figcaption>${esc(w.rebuild)}</figcaption></figure>`)
+    : `<figure class="wshot"><div class="frame">${shot(ctx, s.name, s.alt, { sizes: wide })}</div><figcaption>${esc(w.rebuild)}</figcaption></figure>`;
   const facts = f => f ? `<dl class="facts">${f.map(x => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>` : '';
 
   let work = '';
@@ -85,5 +90,11 @@ ${blocks}
 </nav>
 </article>`;
 
-  return layout(ctx, { title: c.title, description: c.description, body });
+  // The design system rebuild shows its own typefaces: load only the glyphs it uses
+  const extra = (used.has('work-design-system')
+    ? `
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Manrope:wght@400&display=swap&text=${encodeURIComponent([...new Set(dsGlyphs(lang))].join(''))}">` : '')
+    + (used.has('work-kpi') ? `
+<script src="${ctx.rel}assets/js/rebuilds.js" defer></script>` : '');
+  return layout(ctx, { title: c.title, description: c.description, body: body + extra });
 }

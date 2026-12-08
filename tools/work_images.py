@@ -1,4 +1,4 @@
-"""Work screenshots from kit/ (interface rebuilds with sample data) -> assets/img/work/ as WebP.
+"""Studio rebuild screenshots from kit/ (interface rebuilds with sample data) -> assets/img/work/ as WebP.
 
 kit/ is not committed. Output has no metadata: images are re-encoded from pixels only.
 Usage: python tools/work_images.py
@@ -14,15 +14,8 @@ WIDTHS = (1200, 2400)
 SHOTS = {
     "work-charts": ("s01-studio-charts.png", None),
     "work-hubs": ("s02-studio-hubs.png", None),
-    "work-design-system": ("s04-design-system.png", None),
-    "work-pulse": ("s05-pulse.png", None),
-    "work-kpi": ("s08-kpi.png", None),
-    "work-bot": ("s09-bot.png", None),
-    "work-dispatch": ("s10-dispatch.png", None),
-    # only the bottom row of slides: the load heatmap and the block library
-    "work-report": ("s13-report.png", (0, 820, 2880, 1700)),
-    "work-writing": ("s14-writing.png", None),
 }
+# The other rebuilds (Dispatch, design system, report, bot, KPI, writing, Pulse) are drawn in HTML: src/rebuilds.mjs
 
 OUT.mkdir(parents=True, exist_ok=True)
 for f in OUT.glob("*"):

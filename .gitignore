@@ -8,3 +8,7 @@ drafts/
 shots/
 
 kit/
+
+# Source material with NDA rules and raw screenshots: kept local
+content.md
+screenshots/

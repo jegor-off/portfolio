@@ -33,7 +33,12 @@ export function layout(ctx, { title, description, body, main = '' }) {
   const { lang, t, page, LANGS } = ctx;
   const alt = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ctx.abs(l, page.slug)}">`).join('\n') +
     `\n<link rel="alternate" hreflang="x-default" href="${ctx.abs('en', page.slug)}">`;
-  const isRoot = lang === 'en' && page.slug === '';
+  const isRoot = lang === 'en' && page.slug === '' && !page.noindex;
+  const og = `${ctx.SITE}/assets/og/og-${lang}.png`;
+  // The 404 page is served at any depth, so it has no canonical address of its own.
+  const seo = page.noindex
+    ? '<meta name="robots" content="noindex">'
+    : `<link rel="canonical" href="${ctx.abs(lang, page.slug)}">\n${alt}\n<meta property="og:url" content="${ctx.abs(lang, page.slug)}">`;
   const homeHref = ctx.href(lang, '');
   const langLinks = LANGS.map(l => `<a href="${ctx.href(l, page.slug)}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}<span class="vh"> — ${l === 'en' ? 'English' : 'Русский'}</span></a>`).join('');
 
@@ -44,12 +49,16 @@ export function layout(ctx, { title, description, body, main = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${ctx.abs(lang, page.slug)}">
-${alt}
+${seo}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${ctx.abs(lang, page.slug)}">
+<meta property="og:site_name" content="${esc(t.meta.name)}">
+<meta property="og:image" content="${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(t.meta.ogAlt)}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="${lang === 'ru' ? 'ru_RU' : 'en_US'}">
 <meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">

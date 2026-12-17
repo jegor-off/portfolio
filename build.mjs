@@ -39,6 +39,24 @@ for (const page of PAGES) {
   }
 }
 
+// 404: one page per language, outside the sitemap. GitHub Pages serves it at any depth,
+// so its links are absolute (from the site's base path).
+{
+  const base = new URL(SITE).pathname.replace(/\/?$/, '/');
+  const { render } = await import('./src/pages/notfound.mjs');
+  const page = { id: 'notfound', slug: '', noindex: true };
+  for (const lang of LANGS) {
+    const ctx = {
+      lang, t: dict[lang], page, path: '', shots, SITE, LANGS, base, rel: base,
+      href: (l, slug) => base + urlFor(l, slug),
+      abs: (l, slug) => `${SITE}/${urlFor(l, slug)}`,
+      has: id => PAGES.some(p => p.id === id),
+      slugOf: id => PAGES.find(p => p.id === id)?.slug,
+    };
+    writeFileSync(join(out, urlFor(lang, '404.html')), render(ctx));
+  }
+}
+
 writeFileSync(join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

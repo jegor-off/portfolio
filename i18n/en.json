@@ -3,7 +3,8 @@
     "name": "Egor Dziuban",
     "role": "Training & Knowledge Management Lead",
     "langName": "English",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "ogAlt": "Egor Dziuban, Training & Knowledge Management Lead: I build the training, documentation and internal tools that help support teams work faster."
   },
   "ui": {
     "nav": {
@@ -1363,5 +1364,12 @@
     "eduTitle": "Education",
     "edu": "Studied journalism at Far Eastern Federal University.",
     "cvText": "The same path on two pages, with contacts."
+  },
+  "notFound": {
+    "title": "Page not found — Egor Dziuban",
+    "description": "This page does not exist.",
+    "h1": "Page not found",
+    "lead": "This address does not exist or has moved. The cases and everything else are on the home page.",
+    "home": "Go to the home page"
   }
 }

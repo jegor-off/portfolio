@@ -116,6 +116,12 @@
         "title": "1:1 calls (Pulse)",
         "text": "A 1:1 call in one window: KPI grade, six parameters against last month, call history and two feedback fields.",
         "fact": "HR tool"
+      },
+      {
+        "id": "mvp",
+        "title": "MVP: the holiday issue",
+        "text": "The annual team awards as the holiday issue of a glossy magazine. The concept, art direction and images are mine, and I made it with my content team.",
+        "fact": "12 spreads"
       }
     ],
     "aiTitle": "Built with AI",
@@ -144,7 +150,13 @@
     "about": "I've been teaching people since 2018: first wine, now payment support. I make the product and UX calls and build working tools with AI as a pair programmer.",
     "aboutLink": "My path from wine educator to L&D",
     "aiLink": "All side projects",
-    "ruNote": "Interfaces in Russian"
+    "ruNote": "Interfaces in Russian",
+    "mvp": {
+      "title": "MVP: the holiday issue",
+      "text": "Our annual team awards, made as a glossy magazine. The concept, art direction and all the images are mine, and I made it with my content team.",
+      "meta": "Made at my job, 12 pages. Fictional cast: the original stays inside the company",
+      "read": "Flip through the magazine"
+    }
   },
   "studio": {
     "title": "Studio: internal docs people actually open — Egor Dziuban",
@@ -1263,6 +1275,9 @@
           "alt": "Pulse call window: the month’s KPI on a colour scale, six parameters against last month, feedback fields and call history"
         },
         "result": "A call happens in one window, and the manager sees the employee’s trend without switching tabs."
+      },
+      "mvp": {
+        "h1": "MVP: The Holiday Issue"
       }
     },
     "rebuild": "Interface rebuild, sample data",
@@ -1371,5 +1386,449 @@
     "h1": "Page not found",
     "lead": "This address does not exist or has moved. The cases and everything else are on the home page.",
     "home": "Go to the home page"
+  },
+  "mvp": {
+    "title": "MVP: The Holiday Issue — Egor Dziuban",
+    "description": "An annual team awards presentation designed as the holiday issue of a glossy magazine. Twelve spreads with a fictional cast.",
+    "ogAlt": "Cover of the MVP holiday issue: Vesper, a drawn heroine in an emerald coat, in front of silver tinsel",
+    "h1": "MVP: The Holiday Issue",
+    "lead": "Every year we name the best people on the team. For 2026 I proposed turning the awards presentation into the holiday issue of a glossy magazine.",
+    "facts": [
+      {
+        "k": "Type",
+        "v": "Annual awards presentation"
+      },
+      {
+        "k": "Role",
+        "v": "Concept, art direction, all images"
+      },
+      {
+        "k": "Team",
+        "v": "My content team, under my lead"
+      },
+      {
+        "k": "This version",
+        "v": "Fictional cast, quotes and figures"
+      }
+    ],
+    "bar": {
+      "label": "Pages of the issue",
+      "prev": "Previous page",
+      "next": "Next page",
+      "toc": "Contents",
+      "read": "Flip through the magazine",
+      "flip": "Flip",
+      "close": "Close"
+    },
+    "run": "MVP 2026 — THE HOLIDAY ISSUE",
+    "seeyou": "SEE YOU IN 2027",
+    "cover": {
+      "name": "Cover",
+      "top": [
+        "THE HOLIDAY ISSUE",
+        "ANNUAL TEAM RECOGNITION",
+        "Nº 02 · DECEMBER 2026"
+      ],
+      "head": [
+        "Beyond",
+        "the Numbers"
+      ],
+      "sub": "PEOPLE BEHIND THE PROGRESS",
+      "alt": "Vesper, the drawn cover star: silver bob, emerald faux-fur coat, ivory shirt and black trousers with a gold star buckle",
+      "lines": [
+        {
+          "to": "story",
+          "b": "MEET VESPER",
+          "t": "The face of the holiday"
+        },
+        {
+          "to": "expedition",
+          "b": "BELOW THE SURFACE",
+          "t": "An expedition, a crew, an octopus"
+        },
+        {
+          "to": "portraits",
+          "b": "STRAIGHT UP",
+          "t": "Four portraits, four titles"
+        }
+      ]
+    },
+    "contents": {
+      "name": "Contents",
+      "rh": "CONTENTS",
+      "h": "Contents",
+      "kick": "THE HOLIDAY ISSUE · Nº 02 · 2026",
+      "text": "An annual team recognition deck, designed as the holiday issue of a glossy magazine. One colour per chapter, one cast of characters throughout.",
+      "onCover": "ON THE COVER",
+      "coverLine": "Beyond the Numbers",
+      "coverAlt": "Cover of the issue: Vesper in front of silver tinsel",
+      "items": [
+        [
+          "CHAMPAGNE",
+          "Cover Story",
+          "The girl behind the numbers"
+        ],
+        [
+          "SUGAR PLUM",
+          "By the Numbers",
+          "One year, three figures"
+        ],
+        [
+          "FROST",
+          "Our Transformation",
+          "Different teams, one system"
+        ],
+        [
+          "EVERGREEN",
+          "In Conversation",
+          "Setting the pace"
+        ],
+        [
+          "CRANBERRY",
+          "Straight Up",
+          "Portraits and the finalist"
+        ],
+        [
+          "MIDNIGHT",
+          "Below the Surface",
+          "From the expedition log"
+        ],
+        [
+          "BLACK & GOLD",
+          "The Gift Guide",
+          "Six things worth wrapping"
+        ]
+      ],
+      "p": "p.",
+      "coloH": "COLOPHON",
+      "colo": [
+        [
+          "Concept, layout, art direction",
+          "portfolio edition"
+        ],
+        [
+          "Cast, quotes and figures",
+          "entirely fictional"
+        ]
+      ]
+    },
+    "story": {
+      "name": "Cover Story",
+      "kick": [
+        "COVER STORY",
+        "MEET VESPER"
+      ],
+      "h": [
+        "The Girl",
+        "Behind the Numbers."
+      ],
+      "lead": "She turned up on the cover without an introduction. Vesper is the face of this issue, and of everyone who spent the year turning figures into stories.",
+      "alt": "Vesper in the emerald coat sits on an antique adding machine, paper tape curling around her",
+      "q": "MVP:",
+      "a": "VESPER:",
+      "qa": [
+        [
+          "Who are you, exactly?",
+          "A composite. A little of everyone who took the late shift and found the answer before anyone had written it down."
+        ],
+        [
+          "Why the fur and the gold?",
+          "After a year like this? I think we’ve all earned a little shine."
+        ],
+        [
+          "Word of the year?",
+          "“Together.” The numbers are the result. People are the reason."
+        ]
+      ],
+      "foot": "VESPER WEARS EMERALD FAUX FUR AND IVORY SILK"
+    },
+    "numbers": {
+      "name": "By the Numbers",
+      "rh": "BY THE NUMBERS",
+      "nums": [
+        [
+          "1,250,000",
+          "REQUESTS RESOLVED"
+        ],
+        [
+          "180",
+          "PEOPLE TRAINED"
+        ],
+        [
+          "40+",
+          "IDEAS SHIPPED"
+        ]
+      ],
+      "btn": "Run the figures again",
+      "h": [
+        "…and yet the year",
+        "was never about them."
+      ],
+      "red": "It was about the people behind them.",
+      "foot": "FIGURES ARE ILLUSTRATIVE",
+      "alt": "Brass adding machine in the snow, its paper tape looping around a champagne coupe"
+    },
+    "frost": {
+      "name": "Our Transformation",
+      "kick": "CHAPTER 03 · FROST",
+      "no": "Nº 03",
+      "h": [
+        "Our trans-",
+        "formation"
+      ],
+      "was": "What we were,",
+      "now": "and what we became",
+      "btn25": "Turn back to 2025",
+      "btn26": "Return to 2026",
+      "side": "THE HOLIDAY ISSUE — MVP 2026 — BEFORE · AFTER"
+    },
+    "system": {
+      "name": "One system",
+      "rh": "OUR TRANSFORMATION",
+      "h": [
+        "Different teams.",
+        "One stronger system."
+      ],
+      "sw": [
+        "Before",
+        "After"
+      ],
+      "swLabel": "The team before and after",
+      "teams": [
+        [
+          "Studio",
+          "One visual language from brief to release"
+        ],
+        [
+          "Product",
+          "Shared standards, fewer handovers"
+        ],
+        [
+          "Academy",
+          "A single path from first day to expert"
+        ],
+        [
+          "Quality",
+          "One report everybody reads"
+        ],
+        [
+          "Signal",
+          "Common tools, and one source of truth"
+        ]
+      ],
+      "big": "Stronger together.",
+      "quote": "“We learned how to make each other better.”"
+    },
+    "talk": {
+      "name": "In Conversation",
+      "on": "ON AIR",
+      "off": "OFF AIR",
+      "airLabel": "Studio lights",
+      "kick": "IN CONVERSATION — THE CONTROL ROOM",
+      "h": [
+        "The people who",
+        "set the pace."
+      ],
+      "lead": "Three hosts on momentum, pressure and the buttons nobody labelled.",
+      "q": "MVP:",
+      "a": "THE HOSTS:",
+      "qa": [
+        [
+          "What changed this year?",
+          "We got a control room halfway through it. In summer we were still learning what the buttons did. By December we were flying a fleet, and had written half the manual mid-flight."
+        ],
+        [
+          "And your secret under pressure?",
+          "Dull but true: a system everyone understands, and colleagues who say “I’ve got this one”."
+        ]
+      ],
+      "x2": "That’s how much faster the team worked than a year ago. The champagne was in the budget.",
+      "foot": "IN THE WINDOW: AMBROSE, IRIS AND FELIX",
+      "alt": "Three drawn hosts in a festive shop window: a heron in a waistcoat with a teacup, a woman with black curls on hat boxes, a bearded man in a long black coat"
+    },
+    "portraits": {
+      "name": "Straight Up",
+      "rh": "STRAIGHT UP",
+      "h": [
+        "Every day. Every task.",
+        "Every victory."
+      ],
+      "kick": "THE MOMENT OF GLORY — FOUR TITLES OF THE YEAR",
+      "hint": "Tap a note to lift it off the photo.",
+      "p": [
+        {
+          "id": "augusta",
+          "n": "Augusta",
+          "r": "Turbo Mode",
+          "t": "Leaves the engine running. Finishes before the brief is cold.",
+          "alt": "Silver-haired woman in a midnight velvet tuxedo leaning on a green limousine in the snow"
+        },
+        {
+          "id": "lionel",
+          "n": "Lionel",
+          "r": "Perfectionist of the Year",
+          "t": "Checks the stripes on a candy cane. Then checks them again.",
+          "alt": "Drawn fox in an ivory tuxedo inspecting a candy cane through a magnifying glass"
+        },
+        {
+          "id": "bruno",
+          "n": "Bruno",
+          "r": "Guardian of Stability",
+          "t": "One tower, one paw, no drama. Nothing falls on his watch.",
+          "alt": "Drawn bear in a tuxedo steadying a tall tower of gold gifts"
+        },
+        {
+          "id": "plum",
+          "n": "Plum",
+          "r": "Rising Star",
+          "t": "Checked in this spring. Already has the best view in the lobby.",
+          "alt": "Drawn plum-coloured owl in pearls on a hotel trolley stacked with suitcases"
+        }
+      ]
+    },
+    "finalist": {
+      "name": "The Finalist",
+      "top": [
+        "THE MVP FINALIST",
+        "WINTER 2026"
+      ],
+      "h": "Mr. Mirror",
+      "text": "Some people light up a room. This one simply reflects it: every good idea, every colleague, every late save comes back brighter. Doesn’t hold the bar. Sets it.",
+      "btn": "Spin the mirror ball",
+      "tag": "THE MVP AWARD",
+      "alt": "The finalist: a guest with a mirror ball for a head, in a black velvet tuxedo, seated in a gondola at night"
+    },
+    "expedition": {
+      "name": "Below the Surface",
+      "rh": "BELOW THE SURFACE",
+      "kick": "TITLES OF THE YEAR · FROM THE EXPEDITION LOG",
+      "h": [
+        "Below the Surface",
+        "with the crew."
+      ],
+      "depth": "DEPTH",
+      "m": "m",
+      "p": [
+        {
+          "id": "linus",
+          "r": "THE PIONEER",
+          "n": "Linus",
+          "t": "Show him a blank spot on the map and he’s already packed. This year he sailed first into every new format, came back smiling, and left the kettle on for the rest of us.",
+          "alt": "Drawn red-haired sailor in a mustard coat laughing on a ship deck with a steaming mug"
+        },
+        {
+          "id": "odette",
+          "r": "THE INVENTOR",
+          "n": "Odette",
+          "t": "Every “wouldn’t it be nice if…” vanished into her workshop and came out working. Eight arms help. So does never once saying it can’t be done.",
+          "alt": "Drawn coral octopus in spectacles building a teal toy submersible in an engine room"
+        },
+        {
+          "id": "marlowe",
+          "r": "THE SCHOLAR",
+          "n": "Dr. Marlowe",
+          "t": "Desert or deep sea, she has read the footnotes. We took the harder routes this year because somebody on board always knew the way back.",
+          "alt": "White-haired scholar in glasses and a red neckerchief talking in a ship library"
+        }
+      ]
+    },
+    "gifts": {
+      "name": "The Gift Guide",
+      "rh": "THE GIFT GUIDE",
+      "h": [
+        "What we’re giving",
+        "each other",
+        "in 2027"
+      ],
+      "price": "PRICE:",
+      "open": "Unwrap",
+      "all": "Unwrap everything",
+      "again": "Wrap them again",
+      "g": [
+        {
+          "id": "automation",
+          "n": "Automation",
+          "t": "Fewer routine clicks, more room to think.",
+          "p": "1 SCRIPT, 3 SLEEPLESS NIGHTS",
+          "alt": "Wind-up tin bird tugging the bow of a green gift box"
+        },
+        {
+          "id": "knowledge",
+          "n": "Shared knowledge",
+          "t": "Passed on by hand, not buried in a folder.",
+          "p": "40 OPEN TABS",
+          "alt": "Gloved hands passing on old books tied with a red ribbon"
+        },
+        {
+          "id": "culture",
+          "n": "Culture",
+          "t": "Plain rules, kind words, clear ways to grow.",
+          "p": "1,000 THANK-YOUS",
+          "alt": "Several hands holding sparklers together"
+        },
+        {
+          "id": "reflexes",
+          "n": "Quick reflexes",
+          "t": "Spot it, fix it, tell everyone. No blame.",
+          "p": "1 COLD COFFEE",
+          "alt": "Ginger kitten catching a red bauble in mid-air"
+        },
+        {
+          "id": "balance",
+          "n": "A fair balance",
+          "t": "Even shifts, and help before you ask.",
+          "p": "1 “I’VE GOT THIS”",
+          "alt": "Brass scales with equal piles of small gifts"
+        },
+        {
+          "id": "pause",
+          "n": "The right to pause",
+          "t": "Rest without guilt. The team has you covered.",
+          "p": "PRICELESS",
+          "alt": "Greyhound asleep in a burgundy armchair, wearing a satin mask"
+        }
+      ],
+      "end": [
+        "The best ones never fit",
+        "under a tree."
+      ]
+    },
+    "finale": {
+      "name": "Back cover",
+      "top": "THE HOLIDAY ISSUE · Nº 02",
+      "h": "MVP 2026",
+      "sub": "Beyond the numbers.",
+      "lines": [
+        "DIFFERENT TEAMS. ONE STRONGER SYSTEM.",
+        "PEOPLE BEHIND THE PROGRESS."
+      ],
+      "back": "Back to the cover"
+    },
+    "made": {
+      "h": "How the issue was made",
+      "intro": "The original was made for my colleagues and stays inside the company under its information security rules. For the portfolio I rebuilt it with invented people and characters.",
+      "items": [
+        {
+          "b": "The idea",
+          "t": "I proposed building the awards presentation as a holiday magazine, with a cover star, interviews, portraits and a gift guide. The leads, the other seniors and my team backed it."
+        },
+        {
+          "b": "The visual code",
+          "t": "The whole issue is set in two typefaces, a serif and a typewriter face. Tinsel runs through the backgrounds, and each chapter has its own colour."
+        },
+        {
+          "b": "The images",
+          "t": "I generated every image. The style is the same throughout: drawn characters in photographic sets."
+        },
+        {
+          "b": "The team",
+          "t": "My content team produced the presentation. I led the work and took a large part in it myself."
+        },
+        {
+          "b": "This page",
+          "t": "I turned the slides into a web page in two languages. It has its own layout for phones, and almost every spread has something to press or move. On a big screen you can flip through it like a printed magazine."
+        }
+      ]
+    }
   }
 }

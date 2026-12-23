@@ -29,12 +29,12 @@ const dlIcon = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9M6
 // The CV in the page's language, downloaded under a readable name.
 export const cvLink = (ctx, cls) => `<a class="${cls}" href="${ctx.rel}cv/cv-${ctx.lang}.pdf" download="${ctx.t.ui.cvFile}" type="application/pdf">${dlIcon}<span>${esc(ctx.t.ui.cv)}</span></a>`;
 
-export function layout(ctx, { title, description, body, main = '' }) {
+export function layout(ctx, { title, description, body, main = '', head = '', og: ogp = null }) {
   const { lang, t, page, LANGS } = ctx;
   const alt = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ctx.abs(l, page.slug)}">`).join('\n') +
     `\n<link rel="alternate" hreflang="x-default" href="${ctx.abs('en', page.slug)}">`;
   const isRoot = lang === 'en' && page.slug === '' && !page.noindex;
-  const og = `${ctx.SITE}/assets/og/og-${lang}.png`;
+  const og = `${ctx.SITE}/assets/og/${ogp ? ogp.file : `og-${lang}.png`}`;
   // The 404 page is served at any depth, so it has no canonical address of its own.
   const seo = page.noindex
     ? '<meta name="robots" content="noindex">'
@@ -57,7 +57,7 @@ ${seo}
 <meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(t.meta.ogAlt)}">
+<meta property="og:image:alt" content="${esc(ogp ? ogp.alt : t.meta.ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="${lang === 'ru' ? 'ru_RU' : 'en_US'}">
 <meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
@@ -73,7 +73,7 @@ if(l==='ru'||(!l&&/^ru\\b/i.test((navigator.languages&&navigator.languages[0])||
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600${page.id === 'home' || page.id === 'studio' ? '&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500' : ''}&display=swap">
 <link rel="stylesheet" href="${ctx.rel}assets/css/site.css">
-<script src="${ctx.rel}assets/js/site.js" defer></script>
+<script src="${ctx.rel}assets/js/site.js" defer></script>${head}
 </head>
 <body class="${page.id}">
 <a class="skip" href="#main">${esc(t.meta.skip)}</a>
@@ -82,7 +82,7 @@ if(l==='ru'||(!l&&/^ru\\b/i.test((navigator.languages&&navigator.languages[0])||
   <nav class="nav" aria-label="${esc(t.ui.nav.label)}">
     <a href="${ctx.href(lang, ctx.slugOf('studio'))}"${page.id === 'studio' ? ' aria-current="page"' : ''}>${esc(t.ui.nav.studio)}</a>
     <a href="${ctx.has('ai') ? ctx.href(lang, ctx.slugOf('ai')) : homeHref + '#ai'}"${page.id === 'ai' ? ' aria-current="page"' : ''}>${esc(t.ui.nav.ai)}</a>
-    <a href="${homeHref}#work"${page.tpl === 'case' ? ' aria-current="true"' : ''}>${esc(t.ui.nav.work)}</a>
+    <a href="${homeHref}#work"${page.tpl === 'case' || page.id === 'mvp' ? ' aria-current="true"' : ''}>${esc(t.ui.nav.work)}</a>
     <a href="${ctx.has('about') ? ctx.href(lang, ctx.slugOf('about')) : homeHref + '#about'}"${page.id === 'about' ? ' aria-current="page"' : ''}>${esc(t.ui.nav.about)}</a>
   </nav>
   <div class="ctl">

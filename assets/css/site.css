@@ -307,7 +307,7 @@ figcaption { font-size: 14px; color: var(--ink-3); margin-top: 12px; max-width: 
 @property --pj-on   { syntax: "<color>"; inherits: true; initial-value: #F2EFE8; }
 
 :root { --pj-f: var(--ink); --pj-on: var(--paper); }
-body { transition: --paper .9s var(--ease), --paper-2 .9s var(--ease), --ink .9s var(--ease), --ink-2 .9s var(--ease), --ink-3 .9s var(--ease), --line .9s var(--ease), --line-2 .9s var(--ease), --red .9s var(--ease), --pj-f .9s var(--ease), --pj-on .9s var(--ease); }
+body { transition: --paper 1s cubic-bezier(.45, 0, .25, 1), --paper-2 1s cubic-bezier(.45, 0, .25, 1), --ink 1s cubic-bezier(.45, 0, .25, 1), --ink-2 1s cubic-bezier(.45, 0, .25, 1), --ink-3 1s cubic-bezier(.45, 0, .25, 1), --line 1s cubic-bezier(.45, 0, .25, 1), --line-2 1s cubic-bezier(.45, 0, .25, 1), --red 1s cubic-bezier(.45, 0, .25, 1), --pj-f 1s cubic-bezier(.45, 0, .25, 1), --pj-on 1s cubic-bezier(.45, 0, .25, 1); }
 
 /* Pocket Coach: the app is dark only, so its band is black with gym green in both themes */
 body[data-pj="coach"] { --paper: #0A0B0A; --paper-2: #161717; --ink: #F4F4F5; --ink-2: #A9A9B1; --ink-3: #8D8D95; --line: rgba(244, 244, 245, .12); --line-2: rgba(244, 244, 245, .28); --red: #4ADE80; --pj-f: #4ADE80; --pj-on: #04210F; }
@@ -453,6 +453,67 @@ body.studio .tl-d { font-family: var(--mono); font-size: 14px; }
 /* the home page: side projects band, night */
 body[data-pj="night"] { --paper: #121110; --paper-2: #1D1C1A; --ink: #F2EFE8; --ink-2: #B9B4AA; --ink-3: #9D978C; --line: rgba(242, 239, 232, .12); --line-2: rgba(242, 239, 232, .28); --red: #F04A3E; }
 [data-theme="dark"] body[data-pj="night"] { --paper: #000000; --paper-2: #0E0E0D; }
+/* the MVP holiday issue: the magazine's masthead and cover star in front of its tinsel curtain.
+   The curtain is cut from the page's own two colours, ink strands by day and paper strands by night (tools/mvp_images.py),
+   and dissolves into the page above and below. Three letters keep the magazine's typeface, as Studio's name keeps its own. */
+.mvf { --w: min(100vw, 1600px); --red: #E23428; overflow: clip; padding-bottom: clamp(72px, 8vw, 128px); }
+[data-theme="dark"] .mvf { --red: #F04A3E; } /* the site's red from the first glimpse, while the page still wears Studio's indigo */
+.mvf-s { position: relative; padding-top: clamp(72px, 8vw, 128px); }
+.mvf-s::before, .mvf-s::after { content: ""; position: absolute; inset: 0 -3%; background: url(../img/mvp/tinsel-day.webp) 50% 0 / max(100%, 1100px) 150%; opacity: .72; -webkit-mask: linear-gradient(transparent, #000 34%, #000 60%, transparent 98%); mask: linear-gradient(transparent, #000 34%, #000 60%, transparent 98%); }
+.mvf-s::after { scale: -1 1; opacity: .3; }
+[data-theme="dark"] .mvf-s::before, [data-theme="dark"] .mvf-s::after { background-image: url(../img/mvp/tinsel-night.webp); }
+[data-theme="dark"] .mvf-s::before { opacity: .9; }
+.mvf-i { position: relative; z-index: 1; display: block; height: calc(var(--w) * .52); overflow: clip; border-bottom: 1px solid var(--ink); text-decoration: none; }
+.mvf-i b { position: absolute; left: 0; right: 0; top: 0; text-align: center; font: 700 calc((var(--w) - 2 * var(--pad)) * .412)/.86 "Old Standard TT", Georgia, serif; color: var(--red); white-space: nowrap; view-transition-name: mvp-masthead; }
+.mvf-i img { position: absolute; left: 50%; top: calc(var(--w) * .035); width: calc(var(--w) * .355); max-width: none; height: auto; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform .7s var(--ease); view-transition-name: mvp-vesper; }
+.mvf-i:hover img { transform: translateX(-50%) scale(1.02); }
+.mvf-t { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-top: 28px; }
+.mvf h2 { grid-column: 1 / 7; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.04; letter-spacing: -.035em; }
+.mvf h2 a { text-decoration: none; }
+.mvf h2 .ar { display: inline-block; width: .6em; height: .6em; margin-left: .3em; }
+.mvf-t > div { grid-column: 7 / 13; color: var(--ink-2); font-size: 18px; }
+.mvf-t > div p { max-width: 56ch; }
+.mvf-m.mvf-m { margin-top: 10px; font-size: 14px; color: var(--ink-3); }
+.mvf-r { margin-top: 14px; color: var(--ink); font-size: 17px; }
+/* flipping needs a wide screen, see mvp.css */
+@media (max-width: 1099px), (max-height: 519px) { .mvf-r { display: none; } }
+@media (max-width: 900px) {
+  .mvf-i { height: 108vw; }
+  .mvf-i img { top: 7vw; width: 74vw; }
+  .mvf-t { row-gap: 14px; padding-top: 20px; }
+  .mvf h2, .mvf-t > div { grid-column: 1 / 13; }
+  .mvf-t > div { font-size: 17px; }
+}
+
+/* ---------- home: how one section hands over to the next ----------
+   The page changes palette in the gap between two sections. The one that leaves dims before the change and
+   the next one comes up after it, so nothing is ever seen in a neighbour's colours. Tied to the scroll, not to a timer. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes hand-in { from { opacity: 0; } }
+    @keyframes hand-out { to { opacity: 0; } }
+    @keyframes rise { from { translate: 0 var(--from, 80px); } }
+    .hero { animation: hand-out linear both; animation-timeline: view(); animation-range: exit 30% exit 72%; }
+    .stb-in, .mvf-in, .aib > .wrap { animation: hand-in linear both, hand-out linear both; animation-timeline: view(), view(); animation-range: entry 24% entry 70%, exit 46% exit 82%; }
+    .aib > .wrap { animation-range: entry 26% entry 52%, exit 46% exit 82%; }
+    .work > .sh { animation: hand-in linear both; animation-timeline: view(); animation-range: cover 22% cover 38%; }
+    /* the object of every section arrives the same way: it comes up from below, the nearer parts travel further */
+    .w1, .w2, .aib-l li, .mvf-i img, .mvf-i b { animation: rise cubic-bezier(.2, .6, .3, 1) both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
+    .w1 { --from: 70px; } .w2 { --from: 190px; }
+    .stb-i { view-timeline: --stb; } .w1, .w2 { animation-timeline: --stb; }
+    .aib-l { view-timeline: --aib; } .aib-l li { animation-timeline: --aib; animation-range: entry 0% cover 40%; }
+    .aib-l li:nth-child(1) { --from: 50px; } .aib-l li:nth-child(2) { --from: 130px; } .aib-l li:nth-child(3) { --from: 210px; }
+    .mvf-i { view-timeline: --mvf; } .mvf-i img, .mvf-i b { animation-timeline: --mvf; }
+    .mvf-i b { --from: 24%; } .mvf-i img { --from: 40%; }
+    /* the two layers of foil slide past each other, which is what makes tinsel glitter */
+    @keyframes foil { from { translate: -1.4% 0; } to { translate: 1.4% 0; } }
+    .mvf-s { view-timeline: --foil; } .mvf-s::before, .mvf-s::after { animation: foil linear both; animation-timeline: --foil; } .mvf-s::after { animation-direction: reverse; }
+  }
+  /* between pages: a short cross-fade; the cover star walks from the home page onto the cover */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+  ::view-transition-group(mvp-vesper), ::view-transition-group(mvp-masthead) { animation-duration: .7s; animation-timing-function: var(--ease); }
+}
 .aib { padding-block: clamp(96px, 11vw, 168px); }
 .aib-l { margin-top: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
 .aib-l a { display: block; text-decoration: none; }

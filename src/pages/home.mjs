@@ -15,6 +15,9 @@ export function render(ctx) {
   const studioHref = ctx.href(lang, ctx.slugOf('studio'));
   const aiHref = ctx.href(lang, ctx.slugOf('ai'));
 
+  const mvpHref = ctx.href(lang, ctx.slugOf('mvp'));
+  const vesper = f => [430, 860].map(x => `${ctx.rel}assets/img/mvp/vesper-full-${x}.${f} ${x}w`).join(', ');
+
   const nums = h.nums.map(n => `<div><dt>${esc(n.n)}</dt><dd>${esc(n.t)}</dd></div>`).join('');
   const cases = h.cases.map(c => {
     const linked = ctx.has(c.id);
@@ -56,6 +59,19 @@ export function render(ctx) {
   </div>
 </section>
 
+<section class="mvf" id="mvp" data-pj="base" aria-labelledby="mvf-h">
+  <div class="mvf-in">
+    <div class="mvf-s"><div class="wrap">
+      <a class="mvf-i" href="${mvpHref}" tabindex="-1" aria-hidden="true"><b>MVP</b><picture><source type="image/avif" srcset="${vesper('avif')}" sizes="(min-width: 900px) 38vw, 80vw"><img src="${ctx.rel}assets/img/mvp/vesper-full-860.webp" srcset="${vesper('webp')}" sizes="(min-width: 900px) 38vw, 80vw" width="860" height="1330" alt="" loading="lazy" decoding="async"></picture></a>
+    </div></div>
+    <div class="wrap"><div class="mvf-t">
+      <h2 id="mvf-h"><a href="${mvpHref}">${esc(h.mvp.title)}${arrow}</a></h2>
+      <div><p>${esc(h.mvp.text)}</p><p class="mvf-m">${esc(h.mvp.meta)}</p>
+      <a class="more mvf-r" href="${mvpHref}#read">${esc(h.mvp.read)}${arrow}</a></div>
+    </div></div>
+  </div>
+</section>
+
 <section class="aib" id="ai" data-pj="night" aria-labelledby="ai-h">
   <div class="wrap">
     <div class="sh"><h2 id="ai-h">${esc(h.aiTitle)}</h2><p>${esc(h.aiIntro)}</p></div>
@@ -84,5 +100,7 @@ export function render(ctx) {
   </div>
 </section>`;
 
-  return layout(ctx, { title: h.title, description: h.description, body });
+  const head = `
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@700&text=MVP&display=swap">`;
+  return layout(ctx, { title: h.title, description: h.description, body, head });
 }

@@ -14,10 +14,11 @@ export const PAGES = [
   { id: 'tools', slug: 'support-tools/', tpl: 'case' },
   { id: 'kpi', slug: 'kpi/', tpl: 'case' },
   { id: 'pulse', slug: 'one-to-ones/', tpl: 'case' },
+  { id: 'mvp', slug: 'mvp-holiday-issue/' }, // a case with a template of its own
   { id: 'about', slug: 'about/' },
 ];
 
-export const CASES = ['trainee', 'writing', 'kb', 'tools', 'kpi', 'pulse'];
+export const CASES = ['trainee', 'writing', 'kb', 'tools', 'kpi', 'pulse', 'mvp'];
 
 export const CONTACTS = {
   email: 'your.own.egor@gmail.com',

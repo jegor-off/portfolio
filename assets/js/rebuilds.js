@@ -1,7 +1,6 @@
 // KPI rebuild: the block calculator recounts as you type, and the norm change can be applied. No dependencies.
 (() => {
   document.querySelectorAll('[data-kpi]').forEach(root => {
-    const ru = root.dataset.lang === 'ru';
     const t = root.querySelector('[data-tickets]');
     const er = root.querySelector('[data-errors]');
     const lv = root.querySelector('[data-level]');
@@ -19,7 +18,7 @@
     er.addEventListener('input', calc);
     const ap = root.querySelector('[data-apply]');
     ap.addEventListener('click', () => {
-      root.querySelector('[data-norm]').textContent = ru ? '1 300' : '1,300';
+      root.querySelector('[data-norm]').textContent = '1,300';
       root.querySelector('[data-chg]').textContent = '4';
       ap.textContent = ap.dataset.done;
       ap.disabled = true;

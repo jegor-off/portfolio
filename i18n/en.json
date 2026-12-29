@@ -8,11 +8,13 @@
   },
   "ui": {
     "nav": {
-      "label": "Main",
-      "work": "At work",
+      "label": "Main menu",
+      "work": "Work",
       "ai": "Built with AI",
       "about": "About",
-      "studio": "Studio"
+      "studio": "Studio",
+      "cv": "CV",
+      "contact": "Contact"
     },
     "lang": "Language",
     "theme": "Dark theme",
@@ -25,142 +27,217 @@
     "home": "Home",
     "top": "Back to top",
     "cv": "Download CV",
+    "cvRu": "In Russian",
+    "cvRuFile": "Egor-Dziuban-CV-RU.pdf",
     "cvFile": "Egor-Dziuban-CV-EN.pdf"
   },
   "footer": {
-    "contact": "Get in touch",
+    "contact": "Contact",
     "line": "Open to roles in L&D, training, knowledge management and support enablement.",
     "email": "Email",
     "telegram": "Telegram",
     "linkedin": "LinkedIn",
-    "note": "Screenshots: Studio with fictional sample content, and interface rebuilds with sample data."
+    "note": "© 2026 Egor Dziuban. Interfaces from my job are rebuilt with sample data.",
+    "place": "Belgrade, Serbia"
   },
   "home": {
     "title": "Egor Dziuban — training, documentation and internal tools for support teams",
     "description": "Training & Knowledge Management Lead. I build the training, documentation and internal tools that help support teams work faster.",
-    "h1a": "I build the training, documentation and internal tools",
-    "h1b": "that help support teams work faster.",
-    "lead": "Training & Knowledge Management Lead for a Level 2 payment support department in Belgrade. I started on the support floor handling escalated payment cases, so my materials come from real cases.",
-    "heroCap": "Studio: a knowledge hub page exported from my editor into a wiki.",
-    "numsCaption": "October 2025 – October 2026, 13 months",
+    "lead": "I turn what a support team knows into training, documentation and tools.",
     "nums": [
       {
-        "n": "100+",
-        "t": "knowledge-base pages written from scratch"
-      },
-      {
-        "n": "150+",
-        "t": "Confluence pages edited, thousands of edits"
-      },
-      {
-        "n": "20+",
-        "t": "trainee training flows supervised"
-      },
-      {
         "n": "70+",
-        "t": "trainees trained"
+        "b": "Training",
+        "t": "Trainees taught, with a Moodle course, an onboarding deck and a space for remote groups."
+      },
+      {
+        "n": "100+",
+        "b": "Documentation",
+        "t": "Knowledge-base pages written from scratch in 13 months."
       },
       {
         "n": "3",
-        "t": "teams on one documentation design system"
+        "b": "Design system",
+        "t": "Teams sharing one documentation system, from page layout to CSS."
       },
       {
         "n": "6",
-        "t": "browser extensions shipped for support agents"
+        "b": "Tools",
+        "t": "Browser extensions that take manual steps out of ticket work."
       }
     ],
-    "workTitle": "At my job",
-    "workIntro": "Training programmes, a knowledge base and tools for support agents. Each began with a problem I saw on the support floor.",
     "studio": {
-      "title": "Studio: internal docs people actually open",
-      "text": "My own product for internal documentation: two visual editors, for knowledge-base hubs and for org charts. Its hub pages carry a search engine that runs in the reader’s browser.",
-      "meta": "May – November 2026 · idea, product and UX decisions",
-      "kick": "My own product",
+      "text": "An editor for knowledge-base pages and org charts. Teams build a page in minutes, without code. Readers get a search that understands typos.",
       "name": "Studio",
-      "tagline": "Internal docs people actually open",
-      "caseLink": "Read the Studio case"
+      "caseLink": "Read the case",
+      "open": "Open Studio",
+      "alts": [
+        "A first-week page for new team members, built in Studio",
+        "Support team org chart in the editor",
+        "The page editor with its structure on the left"
+      ]
     },
-    "cases": [
-      {
-        "id": "trainee",
-        "title": "Trainee programme",
-        "text": "One Moodle course trainees are assessed on before probation, an onboarding deck and a training space for remote trainees.",
-        "fact": "70+ trained · 20+ flows"
-      },
-      {
-        "id": "writing",
-        "title": "Writing standard & internal comms",
-        "text": "A 12-rule writing standard built into a model that checks and edits texts as my editor, a channel map by audience and regular formats.",
-        "fact": "12 rules"
-      },
-      {
-        "id": "kb",
-        "title": "Knowledge base and documentation design system",
-        "text": "Moved the knowledge base to Confluence, then gave three teams one look and one content logic.",
-        "fact": "100+ pages · 3 teams"
-      },
-      {
-        "id": "tools",
-        "title": "Tools for support agents",
-        "text": "Six browser extensions, a Q&A logging bot for work chats, wiki widgets and a template generator.",
-        "fact": "6 extensions"
-      },
-      {
-        "id": "kpi",
-        "title": "Interactive KPI policy",
-        "text": "The bonus policy became a page with calculators. Every number is a parameter: one edit updates the whole document.",
-        "fact": "17 sections · 7 calculators"
-      },
-      {
-        "id": "pulse",
-        "title": "1:1 calls (Pulse)",
-        "text": "A 1:1 call in one window: KPI grade, six parameters against last month, call history and two feedback fields.",
-        "fact": "HR tool"
-      },
-      {
-        "id": "mvp",
-        "title": "MVP: the holiday issue",
-        "text": "The annual team awards as the holiday issue of a glossy magazine. The concept, art direction and images are mine, and I made it with my content team.",
-        "fact": "12 spreads"
-      }
-    ],
-    "aiTitle": "Built with AI",
-    "aiIntro": "Side projects where AI takes routine off my hands: the gym programme, translation on a trip, deciding what to clean today. Rules do everything that can be counted; AI gets only what rules can’t do.",
+    "aiTitle": "Side projects",
+    "aiIntro": "Apps I design for my own life and build with AI.",
     "ai": [
       {
         "id": "coach",
         "title": "Pocket Coach",
-        "text": "A personal trainer: rules set the weights and balance the week, AI picks exercises once a week.",
+        "text": "A weekly gym plan that adjusts to what I lifted.",
         "shot": "coach-muscles"
       },
       {
         "id": "phrasebook",
         "title": "Phrasebook",
-        "text": "An offline phrasebook and trip guide; AI translates what isn’t in the book.",
+        "text": "Thai, Vietnamese and Malay, offline.",
         "shot": "phrasebook-show"
       },
       {
         "id": "chisto",
         "title": "Chisto",
-        "text": "A cleaning habit from two minutes a day: the app decides what is due today.",
+        "text": "Keeps a flat clean a few minutes a day.",
         "shot": "chisto-flat"
       }
     ],
     "aboutTitle": "About",
-    "about": "I've been teaching people since 2018: first wine, now payment support. I make the product and UX calls and build working tools with AI as a pair programmer.",
-    "aboutLink": "My path from wine educator to L&D",
-    "aiLink": "All side projects",
-    "ruNote": "Interfaces in Russian",
+    "about": [
+      "I’ve been teaching people since 2018. Wine came first: I worked as a sommelier and taught at the first wine school in the Russian Far East.",
+      "I moved to Serbia in 2023 and joined payment support a year later, handling escalated Level 2 cases. Now I lead training and knowledge management for the department, with a team of specialists."
+    ],
+    "aboutLink": "The whole path, year by year",
+    "aiLink": "See every screen",
     "mvp": {
-      "title": "MVP: the holiday issue",
-      "text": "Our annual team awards, made as a glossy magazine. The concept, art direction and all the images are mine, and I made it with my content team.",
+      "title": "Holiday Issue",
+      "text": "Annual team awards, laid out as a glossy magazine. Every winner gets a portrait and a title, and the 12 spreads have details you can click. The cast is fictional.",
       "meta": "Made at my job, 12 pages. Fictional cast: the original stays inside the company",
-      "read": "Flip through the magazine"
-    }
+      "read": "Flip through the issue",
+      "alts": [
+        "The cover: MVP, Beyond the Numbers",
+        "A spread with four award winners"
+      ]
+    },
+    "based": "Based in Belgrade. Open to remote work and relocation.",
+    "facts": [
+      {
+        "k": "Based in",
+        "v": "Belgrade, Serbia"
+      },
+      {
+        "k": "Languages",
+        "v": "Russian (native), English (C1), French (basic)"
+      },
+      {
+        "k": "Education",
+        "v": "Journalism, Far Eastern Federal University"
+      },
+      {
+        "k": "Looking for",
+        "v": "Roles in L&D, knowledge management and support enablement"
+      }
+    ],
+    "doTitle": "What I do",
+    "xpTitle": "Experience",
+    "xp": [
+      [
+        "2026 – now",
+        "Training & Knowledge Management Lead",
+        "Payment support, Belgrade"
+      ],
+      [
+        "2025 – 2026",
+        "Instructional Designer & Technical Writer",
+        "Payment support, Belgrade"
+      ],
+      [
+        "2025",
+        "Support Trainer",
+        "Payment support, Belgrade"
+      ],
+      [
+        "2024 – 2025",
+        "Payment Support Specialist, Level 2",
+        "Payment support, Belgrade"
+      ],
+      [
+        "2021 – 2023",
+        "Wine Boutique Manager and Buyer",
+        "Moscow. Opened it from scratch, 2,000+ SKUs"
+      ],
+      [
+        "2019 – 2021",
+        "Regional Sales Manager",
+        "Lion Wine, Moscow"
+      ],
+      [
+        "2018 – 2019",
+        "Wine Educator",
+        "Wine Class, Vladivostok"
+      ],
+      [
+        "2017 – 2019",
+        "Sommelier",
+        "Vladivostok. Wine list rated three stars, Russian Wine Awards 2018"
+      ]
+    ],
+    "castAlt": "The cast of the magazine in evening dress: a bear, a fox, a woman in an emerald fur coat, a man with a mirror ball for a head, an octopus and an owl",
+    "who": [
+      [
+        "Bruno",
+        "Guardian of Stability"
+      ],
+      [
+        "Lionel",
+        "Perfectionist of the Year"
+      ],
+      [
+        "Vesper",
+        "Cover star"
+      ],
+      [
+        "Mr. Mirror",
+        "MVP finalist"
+      ],
+      [
+        "Odette",
+        "The Inventor"
+      ],
+      [
+        "Plum",
+        "Rising Star"
+      ]
+    ],
+    "moreTitle": "More work",
+    "moreText": "Made for the department where I work. Interfaces are rebuilt with sample data.",
+    "more": [
+      [
+        "trainee",
+        "Course, onboarding, remote training"
+      ],
+      [
+        "kb",
+        "One system for three teams"
+      ],
+      [
+        "tools",
+        "Six extensions and a chat bot"
+      ],
+      [
+        "writing",
+        "12 rules and an AI editor"
+      ],
+      [
+        "kpi",
+        "A document with calculators inside"
+      ],
+      [
+        "pulse",
+        "The whole call in one window"
+      ]
+    ]
   },
   "studio": {
     "title": "Studio: internal docs people actually open — Egor Dziuban",
-    "description": "Case study: two visual editors for company documentation and a search engine that runs in the reader's browser.",
+    "description": "Case study: two visual editors for company documentation and a search engine that runs in the reader’s browser.",
     "h1": "Studio: internal docs people actually open",
     "lead": "Two visual editors for company documentation. Charts builds org charts with roles, people and the documents that connect teams. Hubs assembles knowledge-base landing pages with a built-in smart search. Both export a single self-contained HTML page that drops straight into Confluence.",
     "facts": [
@@ -181,7 +258,7 @@
         "v": "Plain HTML, CSS, JS · Claude Code"
       }
     ],
-    "heroCap": "A hub page exported from Studio. All screenshots show a fictional support team; the product interface is in Russian.",
+    "heroCap": "A page made in Studio: the first week for new team members. All the content on these screenshots is invented.",
     "originTitle": "It started as an org chart",
     "origin": "I was asked to build an org chart. It grew into an editor: first a chart editor, then a hub editor, then smart search, a chat map and charts embedded in hubs. A hub or a chart now takes minutes: no code, no AI tokens, one visual style.",
     "editorsTitle": "Two editors, one way of working",
@@ -208,9 +285,9 @@
       ],
       "alt": "Org chart editor with a support team structure and document bubbles on links"
     },
-    "searchTitle": "A search engine that runs in the reader's browser",
+    "searchTitle": "A search engine that runs in the reader’s browser",
     "searchBefore": "Before, the global Confluence search returned everything, and a team search looked only at titles and short descriptions.",
-    "searchIntro": "Now the hub owner picks the pages of their space. When a reader opens the hub, their browser fetches those pages through the Confluence REST API with the reader's own permissions, builds an index and searches it. Pages a reader cannot open never reach their results. No server, no database, no third party.",
+    "searchIntro": "Now the hub owner picks the pages of their space. When a reader opens the hub, their browser fetches those pages through the Confluence REST API with the reader’s own permissions, builds an index and searches it. Pages a reader cannot open never reach their results. No server, no database, no third party.",
     "field": {
       "n": "1,400",
       "t": "lines of dependency-free JavaScript: the whole search engine, shipped inside the exported page"
@@ -250,25 +327,25 @@
     ],
     "examples": [
       {
-        "img": "search-typo",
+        "img": "en-typo",
         "q": "refnud limts",
         "t": "Typos: up to two edits in a long word. The engine says it corrected the query and offers an exact-match fallback.",
         "alt": "Search for 'refnud limts' corrected to 'refund limits'"
       },
       {
-        "img": "search-layout",
+        "img": "en-layout",
         "q": "дшьшеы",
         "t": "\"limits\" typed with the Russian layout still on. Layout and translit apply to the whole line, because on a Russian layout the \".\" key is the letter \"ю\".",
         "alt": "Search typed in the wrong keyboard layout finds 'limits'"
       },
       {
-        "img": "search-synonym",
+        "img": "en-synonym",
         "q": "case escalation",
-        "t": "Synonyms from the author's dictionary: \"case\" finds pages that only say \"ticket\".",
+        "t": "Synonyms from the author’s dictionary: \"case\" finds pages that only say \"ticket\".",
         "alt": "Search for 'case escalation' finds ticket pages through synonyms"
       },
       {
-        "img": "search-prefix",
+        "img": "en-prefix",
         "q": "statu",
         "t": "Prefixes: results appear while the last word is still being typed.",
         "alt": "Search for 'statu' finds statuses as the reader types"
@@ -312,7 +389,7 @@
     "decisions": [
       {
         "b": "One input instead of a dashboard.",
-        "t": "The first search UI had a heading, a status line and index counters. I cut it to one input and a thin progress line: readers don't need stem counts."
+        "t": "The first search UI had a heading, a status line and index counters. I cut it to one input and a thin progress line: readers don’t need stem counts."
       },
       {
         "b": "A cache that knows what it was built from.",
@@ -399,34 +476,14 @@
         "t": "A catalog view and subsections for search, copying the module between hubs, importing only chosen blocks."
       }
     ],
-    "next": "Next: the trainee programme",
-    "kick": "My own product",
-    "kicks": {
-      "origin": "Origin",
-      "editors": "Charts and Hubs",
-      "search": "Smart search",
-      "charts": "Charts in hubs",
-      "decisions": "Decisions",
-      "arch": "Architecture",
-      "timeline": "Timeline"
-    },
     "originMore": "The product went from prototype to a cloud version with sign-in, then to fully local storage with no server. After a short demo, people from other teams edit and create their own hubs in a few minutes.",
-    "originShots": [
-      {
-        "name": "work-charts",
-        "alt": "Org chart editor: an infinite canvas with role cards and groups, an employee card panel on the right"
-      },
-      {
-        "name": "work-hubs",
-        "alt": "Hub builder: page blocks on the left, a hub with search that fixed a wrong keyboard layout"
-      }
-    ]
+    "editorCap": "The search editor. A section is a set of page links and a filter button above the results; subsections work the same way. Synonyms and index settings have their own tabs."
   },
   "ai": {
-    "title": "Built with AI — Egor Dziuban",
+    "title": "Side projects — Egor Dziuban",
     "description": "Side projects where AI takes routine off my hands: a gym trainer, an offline phrasebook with a trip guide, and a cleaning habit app. Designed and built with AI.",
-    "h1": "Built with AI",
-    "lead": "Side projects where AI takes routine off my hands: the gym programme, translation on a trip, deciding what to clean today. Each is a working app I use, designed by me and built with AI as a pair programmer.",
+    "h1": "Side projects",
+    "lead": "Three apps I use myself: a gym trainer, a phrasebook for a trip and a cleaning habit. I designed them and built them with AI. I made them for myself, so they speak Russian, and every screen here has an explanation next to it.",
     "stack": "Stack",
     "projects": [
       {
@@ -460,32 +517,38 @@
           {
             "name": "coach-muscles",
             "cap": "What the week really trained",
-            "alt": "Progress screen: front and back body figures with the muscles trained this week filled in green, 9 of 16 groups"
+            "alt": "Progress screen: front and back body figures with the muscles trained this week filled in green, 9 of 16 groups",
+            "p": "The figure shows the week from the front and the back. The brighter the green, the closer a muscle is to its weekly target; the grey ones got no work. Here 9 of the 16 main groups are covered. The switches at the top open body measurements, the log and recovery."
           },
           {
             "name": "coach-today",
             "cap": "The workout, set by set",
-            "alt": "Workout in progress: seated leg press, three sets of 120 kg ticked off, with last session’s numbers above"
+            "alt": "Workout in progress: seated leg press, three sets of 120 kg ticked off, with last session’s numbers above",
+            "p": "A workout in progress. Each exercise has its sets with weight, reps and effort from 1 to 10, and the green tick logs a set. Last session’s numbers stay above the table, so I don’t have to remember them. The two arrows swap the exercise for another one."
           },
           {
             "name": "coach-plan",
             "cap": "The week, after the engine balanced it",
-            "alt": "Weekly programme: the engine’s note on balanced volume and the sets per muscle group"
+            "alt": "Weekly programme: the engine’s note on balanced volume and the sets per muscle group",
+            "p": "The plan for a four-day week. In the orange note the app explains what it changed: it added work for the chest, back and quads and took extra sets off the forearms, glutes and arms. Below are the sets per muscle group, then every day with weights, effort and rest."
           },
           {
             "name": "coach-trend",
             "cap": "Volume per muscle group against target",
-            "alt": "Progress screen: weekly volume for each muscle group as a bar against its target, with lagging groups in red, and the total lifted this week"
+            "alt": "Progress screen: weekly volume for each muscle group as a bar against its target, with lagging groups in red, and the total lifted this week",
+            "p": "The same week in numbers. A bar is the sets done against the target, with the kilograms next to it. Red bars are behind: glutes, abs, calves, lower back and hamstrings. The total for the week is 20,800 kg."
           },
           {
             "name": "coach-gym",
             "cap": "Training days, session length and my gym",
-            "alt": "Profile: training days, 60 minutes per session, machines only, and the list of machines in my gym"
+            "alt": "Profile: training days, 60 minutes per session, machines only, and the list of machines in my gym",
+            "p": "Everything the plan is built from: training days, minutes per session, machines only or free weights too, the goal and the level. In “My gym” I tick the machines my gym has, here 37 of 38, and the plan uses only those."
           },
           {
             "name": "coach-library",
             "cap": "Exercise library",
-            "alt": "Exercise library with muscle filters and machine photos"
+            "alt": "Exercise library with muscle filters and machine photos",
+            "p": "All the exercises, with search and a filter by muscle; 104 of them are on my list. Each one has three buttons: use it, replace it, leave it out. The plan follows these choices."
           }
         ],
         "flow": [
@@ -538,32 +601,38 @@
           {
             "name": "phrasebook-list",
             "cap": "Phrase, script, transcription",
-            "alt": "Thai phrase list: Russian meaning, Thai script and a transcription with stress marks"
+            "alt": "Thai phrase list: Russian meaning, Thai script and a transcription with stress marks",
+            "p": "Each phrase takes three lines: the meaning in Russian, the Thai script and how to say it in Russian letters, with the stress marked. The star saves a phrase, the speaker says it aloud. The top row switches the country, the next one the topic."
           },
           {
             "name": "phrasebook-show",
             "cap": "One tap: full screen for the other person",
-            "alt": "A Thai phrase for “good morning” shown full screen on a vermilion background, with transcription"
+            "alt": "A Thai phrase for “good morning” shown full screen on a vermilion background, with transcription",
+            "p": "“Good morning” in Thai. A tap on a phrase opens it across the whole screen, and I show the phone to the person I’m talking to. The line at the bottom reminds me why it works: they can read it even if my pronunciation fails."
           },
           {
             "name": "phrasebook-ai",
             "cap": "Not in the book: AI translation",
-            "alt": "AI translation of a phrase that is not in the book, with transcription and buttons to show, play and save"
+            "alt": "AI translation of a phrase that is not in the book, with transcription and buttons to show, play and save",
+            "p": "I typed “Can we have a table by the window?”, which the book doesn’t have. The AI returned the Thai text and a transcription. The buttons show it full screen, say it aloud or save it, and saved translations work offline."
           },
           {
             "name": "phrasebook-vi",
             "cap": "Vietnamese, food and drink",
-            "alt": "Vietnamese phrase list, food and drink section: Russian meaning, Vietnamese text and Russian transcription"
+            "alt": "Vietnamese phrase list, food and drink section: Russian meaning, Vietnamese text and Russian transcription",
+            "p": "Food and drink in Vietnamese, 24 phrases. The menu, please. What do you recommend? Not spicy, a little spicy, no sugar, no ice. Vietnam is marked in green, Thailand in red."
           },
           {
             "name": "phrasebook-ms",
             "cap": "Each country has its own colour",
-            "alt": "A Malay phrase for “thank you” shown full screen on a blue background, with transcription"
+            "alt": "A Malay phrase for “thank you” shown full screen on a blue background, with transcription",
+            "p": "“Thank you” in Malay, on blue. Every country has its own colour, so I can see at a glance which language is open."
           },
           {
             "name": "phrasebook-trip",
             "cap": "The trip guide: day by day",
-            "alt": "Trip guide, day 4 in Da Nang: a pagoda, a scenic road and a peak, with times, tags and map buttons"
+            "alt": "Trip guide, day 4 in Da Nang: a pagoda, a scenic road and a peak, with times, tags and map buttons",
+            "p": "The route of the trip, day four, Da Nang. Every stop has a time, what there is to see and what to know in advance: this pagoda is free, but shoulders and knees have to be covered. The button under the text opens the map."
           }
         ],
         "flow": [
@@ -612,32 +681,38 @@
           {
             "name": "chisto-today",
             "cap": "Today: what to do and where",
-            "alt": "Today screen: five minutes after dinner, the bedroom and hallway highlighted on the floor plan"
+            "alt": "Today screen: five minutes after dinner, the bedroom and hallway highlighted on the floor plan",
+            "p": "Five minutes for today, after dinner: the bedroom and the hallway, both lit up on the plan. The green button starts the timer. The line under it is for days with no energy: one task, one minute, and the day counts."
           },
           {
             "name": "chisto-task",
             "cap": "A task shows its room on the plan",
-            "alt": "Task card: open the window to air the bedroom, with the bedroom highlighted on the plan and buttons to do it now or mark it done"
+            "alt": "Task card: open the window to air the bedroom, with the bedroom highlighted on the plan and buttons to do it now or mark it done",
+            "p": "One task: open the window and air the bedroom, a minute, every day. The card shows where it is in the flat and how to do it. I can start now or mark it as already done."
           },
           {
             "name": "chisto-run",
             "cap": "Timer mode, task by task",
-            "alt": "Timer mode: the current task with its room on the plan, a countdown and a done button"
+            "alt": "Timer mode: the current task with its room on the plan, a countdown and a done button",
+            "p": "Cleaning mode, one task on the screen at a time: the room, the countdown and a short instruction. Three tasks are left. The green button means done, the line under it puts the task off."
           },
           {
             "name": "chisto-flat",
             "cap": "The flat, shaded by freshness",
-            "alt": "The whole apartment as a floor plan with furniture, rooms shaded by how recently they were cleaned"
+            "alt": "The whole apartment as a floor plan with furniture, rooms shaded by how recently they were cleaned",
+            "p": "The whole flat, 47 m² and two balconies, drawn from real measurements down to the furniture. The brighter a room, the more recently it was cleaned."
           },
           {
             "name": "chisto-rhythm",
             "cap": "The norm: ten steps",
-            "alt": "Rhythm screen: the daily norm as ten rising steps, currently five minutes"
+            "alt": "Rhythm screen: the daily norm as ten rising steps, currently five minutes",
+            "p": "The daily norm has ten steps, from 2 minutes to 75. This is the second one, five minutes. Four more full days and the app will offer ten. The two buttons change the norm by hand, starting tomorrow."
           },
           {
             "name": "chisto-kit",
             "cap": "Tap what runs out, get a shopping list",
-            "alt": "Supplies screen: two cleaning products marked to buy and a shopping list ready to copy"
+            "alt": "Supplies screen: two cleaning products marked to buy and a shopping list ready to copy",
+            "p": "Cleaning supplies for this flat, 13 products, each with what it is for. I tap the one that is running out and it goes to the shopping list at the top, which I can copy."
           }
         ],
         "flow": [
@@ -686,16 +761,14 @@
       ],
       "studio": "Studio, my documentation editor, was built the same way: Claude Code wrote the code, the product and UX calls were mine.",
       "studioLink": "Read the Studio case"
-    },
-    "ruNote": "Interface in Russian"
+    }
   },
   "work": {
-    "of": "Case {n} of {total} · At my job",
     "problem": "Problem",
     "did": "What I did",
     "result": "Result",
-    "back": "All work cases",
-    "nextTo": "Next case",
+    "back": "All work",
+    "nextTo": "Next",
     "period": "October 2025 – October 2026, 13 months",
     "cases": {
       "trainee": {
@@ -796,7 +869,7 @@
       "kb": {
         "title": "Knowledge base and documentation design system — Egor Dziuban",
         "description": "Moved a support knowledge base to Confluence and gave three teams one design system: 100+ pages from scratch, thousands of edits across 150+ pages.",
-        "h1": "Knowledge base and documentation design system",
+        "h1": "Knowledge base",
         "lead": "Moved the team knowledge base to Confluence, then gave three teams one look and one content logic.",
         "problem": "The team knowledge base was still partly in Bookstack, and the hubs of three teams were separate pages, each in its own look.",
         "didIntro": "Old pages are brought to the common look; new ones are assembled from ready blocks.",
@@ -909,7 +982,7 @@
       "tools": {
         "title": "Tools for support agents — Egor Dziuban",
         "description": "Six browser extensions that remove manual steps inside the ticket, a Q&A logging bot for work chats with no server, wiki widgets and a template generator.",
-        "h1": "Tools for support agents",
+        "h1": "Support tools",
         "lead": "Six browser extensions that remove manual steps inside the ticket, a bot that logs questions in work chats, and small tools around them.",
         "problem": "Inside every ticket agents did small steps by hand: typing dates in the right format, looking up a payment method’s limits, finding out which colleague an admin login belongs to, opening attachments one by one.",
         "didIntro": "Each extension takes one manual step out of the ticket. The numbers on the sketch follow the list.",
@@ -1175,7 +1248,7 @@
       "kpi": {
         "title": "Interactive KPI policy — Egor Dziuban",
         "description": "The bonus policy became a page with calculators: every number is a parameter, an edit mode with a wiki export, level criteria as checkable actions. 17 sections, 7 calculators.",
-        "h1": "Interactive KPI policy",
+        "h1": "KPI policy",
         "lead": "The bonus policy with its scales and thresholds became a page that employees calculate on and editors change in one edit.",
         "facts": [
           {
@@ -1214,7 +1287,7 @@
       "writing": {
         "title": "Writing standard & internal comms — Egor Dziuban",
         "description": "A 12-rule writing standard built into a model that checks and edits texts, a channel map by audience and regular internal formats.",
-        "h1": "Writing standard & internal comms",
+        "h1": "Writing standard",
         "lead": "A writing standard built into a model that checks and edits texts as my editor, and a system of channels and regular formats around it.",
         "facts": [
           {
@@ -1249,7 +1322,7 @@
       "pulse": {
         "title": "1:1 calls (Pulse) — Egor Dziuban",
         "description": "Pulse: a 1:1 call form over the spreadsheet. KPI grade on a six-level scale, six parameters against last month, call history and two feedback fields.",
-        "h1": "1:1 calls (Pulse)",
+        "h1": "1:1 calls",
         "lead": "A regular 1:1 call in one window, with the employee’s trend visible without switching tabs.",
         "facts": [
           {
@@ -1277,7 +1350,7 @@
         "result": "A call happens in one window, and the manager sees the employee’s trend without switching tabs."
       },
       "mvp": {
-        "h1": "MVP: The Holiday Issue"
+        "h1": "Holiday Issue"
       }
     },
     "rebuild": "Interface rebuild, sample data",
@@ -1287,43 +1360,9 @@
   "about": {
     "title": "About — Egor Dziuban",
     "description": "From wine educator to training and knowledge management lead: wine, teaching, payment support, training and the knowledge base, Studio.",
-    "h1": "From wine to L&D",
-    "lead": "I’ve been teaching people since 2018: first wine, now payment support. I started on the support floor handling escalated payment cases, so my materials come from real cases. Today I’m Training & Knowledge Management Lead for a Level 2 payment support department in Belgrade.",
+    "h1": "About",
+    "lead": "I’ve been teaching people since 2018: first wine, now payment support. I started on the support floor with escalated payment cases, so my materials come from real ones.",
     "pathTitle": "Path",
-    "pathIntro": "2015 to 2026: wine, teaching, payment support, training and the knowledge base, Studio.",
-    "phasesLabel": "Years by stage",
-    "phases": [
-      {
-        "b": "Wine",
-        "d": "2015–2023",
-        "s": 2015,
-        "e": 2023
-      },
-      {
-        "b": "Teaching",
-        "d": "2018–2019",
-        "s": 2018,
-        "e": 2019
-      },
-      {
-        "b": "Payment support",
-        "d": "2024",
-        "s": 2024,
-        "e": 2024
-      },
-      {
-        "b": "Training and knowledge base",
-        "d": "2025–2026",
-        "s": 2025,
-        "e": 2026
-      },
-      {
-        "b": "Studio",
-        "d": "2026",
-        "s": 2026,
-        "e": 2026
-      }
-    ],
     "timeline": [
       {
         "d": "2015–2016",
@@ -1346,9 +1385,9 @@
         "t": "Moscow: regional sales, including product training for partners and training cards. Opened a wine boutique from scratch, built a range of 2,000+ SKUs and an online store on Tilda."
       },
       {
-        "d": "2024",
+        "d": "2023–2024",
         "p": "Payment support",
-        "t": "Moved to Serbia. Level 2 payment support specialist."
+        "t": "Moved to Serbia in 2023. Joined payment support as a Level 2 specialist in 2024."
       },
       {
         "d": "2025",
@@ -1358,7 +1397,7 @@
       {
         "d": "2026",
         "p": "Training and knowledge base · Studio",
-        "t": "Training and knowledge management lead with a team of specialists. Studio."
+        "t": "Training and knowledge management lead with a team of specialists. Designed Studio, an editor for internal documentation."
       }
     ],
     "langTitle": "Languages",
@@ -1369,7 +1408,7 @@
       },
       {
         "k": "English",
-        "v": "professional working proficiency"
+        "v": "C1"
       },
       {
         "k": "French",
@@ -1378,13 +1417,13 @@
     ],
     "eduTitle": "Education",
     "edu": "Studied journalism at Far Eastern Federal University.",
-    "cvText": "The same path on two pages, with contacts."
+    "cvText": "The same path on two pages."
   },
   "notFound": {
     "title": "Page not found — Egor Dziuban",
     "description": "This page does not exist.",
     "h1": "Page not found",
-    "lead": "This address does not exist or has moved. The cases and everything else are on the home page.",
+    "lead": "There is no page at this address, or it has moved.",
     "home": "Go to the home page"
   },
   "mvp": {
@@ -1826,9 +1865,11 @@
         },
         {
           "b": "This page",
-          "t": "I turned the slides into a web page in two languages. It has its own layout for phones, and almost every spread has something to press or move. On a big screen you can flip through it like a printed magazine."
+          "t": "I turned the slides into a web page. It has its own layout for phones, and almost every spread has something to press or move. On a big screen you can flip through it like a printed magazine."
         }
       ]
-    }
+    },
+    "readH": "The issue",
+    "readP": "Twelve spreads. Scroll through them here or press Flip and turn the pages. Almost every spread has something to press or move."
   }
 }

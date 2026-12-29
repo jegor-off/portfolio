@@ -1,121 +1,4 @@
 {
- "hub-page": {
-  "w": 2880,
-  "h": 1800,
-  "dir": "studio",
-  "ws": [
-   1200,
-   2400
-  ],
-  "themes": [
-   "light",
-   "dark"
-  ]
- },
- "hub-constructor": {
-  "w": 2880,
-  "h": 1800,
-  "dir": "studio",
-  "ws": [
-   1200,
-   2400
-  ],
-  "themes": [
-   "light",
-   "dark"
-  ]
- },
- "charts-editor": {
-  "w": 2880,
-  "h": 1800,
-  "dir": "studio",
-  "ws": [
-   1200,
-   2400
-  ],
-  "themes": [
-   "light",
-   "dark"
-  ]
- },
- "charts-selected": {
-  "w": 2880,
-  "h": 1800,
-  "dir": "studio",
-  "ws": [
-   1200,
-   2400
-  ],
-  "themes": [
-   "light",
-   "dark"
-  ]
- },
- "hub-chart-card": {
-  "w": 2880,
-  "h": 1440,
-  "dir": "studio",
-  "ws": [
-   1200,
-   2400
-  ],
-  "themes": [
-   "light",
-   "dark"
-  ]
- },
- "search-typo": {
-  "w": 2480,
-  "h": 1320,
-  "dir": "studio",
-  "ws": [
-   1200,
-   2400
-  ],
-  "themes": [
-   "light",
-   "dark"
-  ]
- },
- "search-layout": {
-  "w": 2480,
-  "h": 1320,
-  "dir": "studio",
-  "ws": [
-   1200,
-   2400
-  ],
-  "themes": [
-   "light",
-   "dark"
-  ]
- },
- "search-synonym": {
-  "w": 2480,
-  "h": 1320,
-  "dir": "studio",
-  "ws": [
-   1200,
-   2400
-  ],
-  "themes": [
-   "light",
-   "dark"
-  ]
- },
- "search-prefix": {
-  "w": 2480,
-  "h": 1320,
-  "dir": "studio",
-  "ws": [
-   1200,
-   2400
-  ],
-  "themes": [
-   "light",
-   "dark"
-  ]
- },
  "search-editor": {
   "w": 2880,
   "h": 1800,
@@ -127,6 +10,126 @@
   "themes": [
    "light",
    "dark"
+  ]
+ },
+ "en-page": {
+  "w": 2436,
+  "h": 1604,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
+  ]
+ },
+ "en-chart": {
+  "w": 3200,
+  "h": 2000,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
+  ]
+ },
+ "en-chart-sel": {
+  "w": 3200,
+  "h": 2000,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
+  ]
+ },
+ "en-hub": {
+  "w": 3156,
+  "h": 1804,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
+  ]
+ },
+ "en-search-editor": {
+  "w": 3092,
+  "h": 1734,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
+  ]
+ },
+ "en-card": {
+  "w": 2356,
+  "h": 1604,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
+  ]
+ },
+ "en-typo": {
+  "w": 2356,
+  "h": 1060,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
+  ]
+ },
+ "en-layout": {
+  "w": 2356,
+  "h": 1060,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
+  ]
+ },
+ "en-synonym": {
+  "w": 2356,
+  "h": 1060,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
+  ]
+ },
+ "en-prefix": {
+  "w": 2356,
+  "h": 1060,
+  "dir": "studio",
+  "ws": [
+   1200,
+   2300
+  ],
+  "themes": [
+   "light"
   ]
  }
 }

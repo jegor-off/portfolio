@@ -9,7 +9,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
 const dict = Object.fromEntries(LANGS.map(l => [l, JSON.parse(readFileSync(join(root, 'i18n', `${l}.json`), 'utf8'))]));
 const readShots = d => JSON.parse(readFileSync(join(root, `assets/img/${d}/manifest.json`), 'utf8'));
-const shots = { ...readShots('studio'), ...readShots('apps'), ...readShots('work'), ...readShots('mvp') };
+const shots = { ...readShots('studio'), ...readShots('apps'), ...readShots('work'), ...readShots('mvp'), ...readShots('home') };
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -39,7 +39,25 @@ for (const page of PAGES) {
   }
 }
 
-// 404: one page per language, outside the sitemap. GitHub Pages serves it at any depth,
+// Old Russian addresses: /ru/<slug> sends the visitor to the same English page, the #anchor kept.
+for (const { slug } of PAGES) {
+  const dir = join(out, 'ru', slug), to = `${SITE}/${slug}`, rel = '../'.repeat(slug ? 2 : 1) + slug;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Egor Dziuban</title>
+<link rel="canonical" href="${to}">
+<script>location.replace('${rel}' + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=${rel}">
+</head>
+<body><a href="${rel}">egor.fyi/${slug}</a></body>
+</html>
+`);
+}
+
+// 404: outside the sitemap. GitHub Pages serves it at any depth,
 // so its links are absolute (from the site's base path).
 {
   const base = new URL(SITE).pathname.replace(/\/?$/, '/');

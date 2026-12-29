@@ -1,6 +1,7 @@
-// Public address of the site, used for canonical, hreflang and the sitemap.
+// Public address of the site, used for canonical addresses and the sitemap.
 export const SITE = 'https://egor.fyi';
-export const LANGS = ['en', 'ru'];
+export const LANGS = ['en'];
+// The Russian version is gone; its old addresses under /ru/ lead to the English pages.
 
 // Pages that exist. Links to a case are only rendered once its page is listed here.
 export const PAGES = [

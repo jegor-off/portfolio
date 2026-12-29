@@ -1,8 +1,14 @@
-import { layout, shot, esc, arrow } from '../layout.mjs';
+import { layout, shot, big, esc } from '../layout.mjs';
 import { CASES } from '../config.mjs';
 import { traineePath, kbBeforeAfter, ticketSketch } from '../diagrams.mjs';
 import { demos } from '../demos.mjs';
 import { hasRebuild, rebuild, dsGlyphs } from '../rebuilds.mjs';
+
+// The way on: the next piece of work set as a heading, and a link back to the list.
+export const next = (ctx, id, title) => `<nav class="nx" aria-label="${esc(ctx.t.work.nextTo)}">
+  <a href="${ctx.href(ctx.lang, ctx.slugOf(id))}">${esc(ctx.t.work.nextTo)}${big(title, 'span')}</a>
+  <a class="lk" href="${ctx.href(ctx.lang, '')}#more">${esc(ctx.t.work.back)}</a>
+</nav>`;
 
 // A work case: problem → what I did → result. Studio is case 1, these follow it; the last one hands over to Studio.
 // Optional parts of a case (i18n work.cases.<id>): facts (type, role), did (headed items) or list (plain items),
@@ -14,10 +20,9 @@ export function render(ctx) {
   const i = CASES.indexOf(page.id);
   const nextId = CASES[i + 1] || 'studio';
   const nextTitle = nextId === 'studio' ? t.home.studio.name : w.cases[nextId].h1;
-  const homeHref = ctx.href(lang, '');
   const wide = '(min-width: 1440px) 1312px, 100vw';
 
-  const items = list => `<ol class="did">${list.map(d => typeof d === 'string'
+  const items = list => `<ol class="did${list.length > 6 ? ' long' : ''}">${list.map(d => typeof d === 'string'
     ? `<li><span>${esc(d)}</span></li>`
     : `<li><b>${esc(d.b)}</b><span>${esc(d.t)}</span></li>`).join('')}</ol>`;
   const figure = (svg, cap) => `<figure class="dgf">${cap ? `<figcaption class="dgc">${esc(cap)}</figcaption>` : ''}${svg}</figure>`;
@@ -26,11 +31,12 @@ export function render(ctx) {
   const picture = s => hasRebuild(s.name)
     ? (used.add(s.name), `<figure class="wshot"><div class="rb" role="group" aria-label="${esc(s.alt)}">${rebuild(s.name, lang)}</div><figcaption>${esc(w.rebuild)}</figcaption></figure>`)
     : `<figure class="wshot"><div class="frame">${shot(ctx, s.name, s.alt, { sizes: wide })}</div><figcaption>${esc(w.rebuild)}</figcaption></figure>`;
-  const facts = f => f ? `<dl class="facts">${f.map(x => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>` : '';
+  const facts = f => f ? `<dl class="g fx">${f.map(x => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>` : '';
 
-  let work = '';
-  if (page.id === 'trainee') work = figure(traineePath(c.dg), c.dgTitle);
-  if (page.id === 'kb') work = figure(kbBeforeAfter(c.dg), c.dgTitle);
+  // The main picture stands right under the title; the rest of the work follows the problem
+  let work = '', lead = c.shot ? picture(c.shot) : '';
+  if (page.id === 'trainee') lead = figure(traineePath(c.dg), c.dgTitle);
+  if (page.id === 'kb') lead = figure(kbBeforeAfter(c.dg), c.dgTitle);
   if (page.id === 'tools') work = `
   <div class="tk">
     <figure class="tk-s">${ticketSketch(c.dg)}</figure>
@@ -41,7 +47,6 @@ export function render(ctx) {
   </div>`;
   if (c.did) work += items(c.did);
   if (c.list) work += items(c.list);
-  if (c.shot) work += picture(c.shot);
   if (c.more) work += `
   <h3 class="more-h">${esc(c.moreTitle)}</h3>
   <ul class="dec">${c.more.map(d => `<li><b>${esc(d.b)}</b> ${esc(d.t)}</li>`).join('')}</ul>`;
@@ -61,33 +66,29 @@ export function render(ctx) {
 
   const body = `
 <article>
-<header class="ch wrap">
-  <p class="kick ch-k">${esc(w.of.replace('{n}', i + 2).replace('{total}', CASES.length + 1))}</p>
-  <h1>${esc(c.h1)}</h1>
-  <p class="lead">${esc(c.lead)}</p>
+<header class="ph">
+  ${big(c.h1, 'h1')}
+  <div class="g"><p class="say">${esc(c.lead)}</p></div>
   ${facts(c.facts)}
 </header>
+${lead ? `<div class="lead-pic">${lead}</div>` : ''}
 
 <section class="sec wrap" aria-labelledby="problem">
-  <div class="sh"><div class="sh-h"><p class="kick">01</p><h2 id="problem">${esc(w.problem)}</h2></div><p class="prob">${esc(c.problem)}</p></div>
+  <div class="sh"><h2 id="problem">${esc(w.problem)}</h2><p class="prob">${esc(c.problem)}</p></div>
 </section>
 
 <section class="sec wrap" aria-labelledby="did">
-  <div class="sh"><div class="sh-h"><p class="kick">02</p><h2 id="did">${esc(w.did)}</h2></div><p>${esc(c.didIntro)}</p></div>
+  <div class="sh"><h2 id="did">${esc(w.did)}</h2><p>${esc(c.didIntro)}</p></div>
   ${work}
 </section>
 ${c.demo ? demos(c, w) + `
 <script src="${ctx.rel}assets/js/demos.js" defer></script>` : ''}
 ${blocks}
-<section class="sec wrap" aria-labelledby="result">
-  <div class="sh"><div class="sh-h"><p class="kick">03</p><h2 id="result">${esc(w.result)}</h2></div>${c.result ? `<p class="prob">${esc(c.result)}</p>` : page.id === 'trainee' || page.id === 'kb' ? `<p>${esc(w.period)}</p>` : ''}</div>
-  ${c.nums ? `<dl class="snums">${c.nums.map(n => `<div><dt>${esc(n.n)}</dt><dd>${esc(n.t)}</dd></div>`).join('')}</dl>` : ''}
+<section class="sec wrap k res" aria-labelledby="result">
+  <div class="sh"><h2 id="result">${esc(w.result)}</h2>${c.result ? `<p class="prob">${esc(c.result)}</p>` : page.id === 'trainee' || page.id === 'kb' ? `<p>${esc(w.period)}</p>` : ''}</div>
+  ${c.nums ? `<dl class="g">${c.nums.map(n => `<div><dt class="thin">${esc(n.n)}</dt><dd>${esc(n.t)}</dd></div>`).join('')}</dl>` : ''}
 </section>
-
-<nav class="nextc wrap" aria-label="${esc(w.nextTo)}">
-  <a href="${ctx.href(lang, ctx.slugOf(nextId))}"><span><small>${esc(w.nextTo)}</small>${esc(nextTitle)}</span>${arrow}</a>
-  <a class="more" href="${homeHref}#work">${esc(w.back)}</a>
-</nav>
+${next(ctx, nextId, nextTitle)}
 </article>`;
 
   // The design system rebuild shows its own typefaces: load only the glyphs it uses

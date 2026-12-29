@@ -1,18 +1,14 @@
-import { layout, esc, arrow } from '../layout.mjs';
+import { layout, big, esc } from '../layout.mjs';
 
-// 404. GitHub Pages serves the root 404.html for any missing address, so the English page
-// sends a missing /ru/… address on to the Russian one, and every link is absolute.
+// 404. GitHub Pages serves the root 404.html for any missing address,
+// so every link is absolute.
 export function render(ctx) {
   const { t, lang } = ctx;
   const n = t.notFound;
-  const toRu = lang === 'en'
-    ? `<script>if(location.pathname.indexOf(${JSON.stringify(ctx.base + 'ru/')})===0)location.replace(${JSON.stringify(ctx.base + 'ru/404.html')});</script>`
-    : '';
-  const body = `${toRu}
-<header class="ch wrap nf">
-  <h1>${esc(n.h1)}</h1>
-  <p class="lead">${esc(n.lead)}</p>
-  <p class="nf-a"><a href="${ctx.href(lang, '')}">${esc(n.home)}${arrow}</a></p>
+  const body = `
+<header class="ph" style="padding-bottom:clamp(90px,10vw,190px)">
+  ${big('404', 'h1')}
+  <div class="g"><div class="say"><p>${esc(n.lead)}</p><a class="lk" style="font-size:17px;letter-spacing:0" href="${ctx.href(lang, '')}">${esc(n.home)}</a></div></div>
 </header>`;
   return layout(ctx, { title: n.title, description: n.description, body });
 }

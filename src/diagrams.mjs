@@ -25,43 +25,9 @@ const arrowHead = (x, y, dir = 'r') => {
   return `<path d="${d}" class="sk" fill="none"/>`;
 };
 
-// ---------- Trainee path: five stages on one line, the numbers on a bracket over it ----------
+// ---------- Trainee path: five stages in a row, the exam stands out ----------
 export function traineePath(d) {
-  const steps = d.steps;
-  const head = (x, y, anchorEnd) => `<text x="${x}" y="${y}" class="lbl"${anchorEnd ? ' text-anchor="end"' : ''}><tspan class="big">${esc(d.flowsN)}</tspan><tspan dx="10">${esc(d.flows)}</tspan><tspan dx="28" class="big">${esc(d.trainedN)}</tspan><tspan dx="10">${esc(d.trained)}</tspan></text>`;
-  const node = (cx, cy, i) => {
-    const gate = i === 3, last = i === steps.length - 1;
-    return `<circle cx="${cx}" cy="${cy}" r="${gate ? 13 : 10}" class="${gate ? 'acc' : last ? 'ink' : 'pap sk'}"/>` +
-      (gate ? `<circle cx="${cx}" cy="${cy}" r="21" class="ska" fill="none"/>` : '');
-  };
-
-  // wide: 1200 × 290
-  const W = 1200, col = 236, y0 = 150;
-  let w = head(0, 40);
-  w += `<path d="M2 84V70H${W - 2}V84" class="sk" fill="none"/>`;
-  w += `<path d="M10 ${y0}H${W - 4}" class="sk2" fill="none"/>${arrowHead(W - 2, y0)}`;
-  steps.forEach((s, i) => {
-    const x = 10 + i * col;
-    w += node(x, y0, i);
-    w += `<text x="${x - 10}" y="${y0 + 52}" class="num">0${i + 1}</text>`;
-    w += tx(x - 10, y0 + 80, s.b, 'tt', 24);
-    w += tx(x - 10, y0 + 106, s.s, 'ts', 27);
-  });
-  const wide = svg(W, 300, w, 'dg-w', d.label);
-
-  // narrow: 360 wide, a vertical line
-  let n = `<text x="0" y="34" class="lbl"><tspan class="big">${esc(d.flowsN)}</tspan><tspan dx="8">${esc(d.flows)}</tspan></text>`;
-  n += `<text x="0" y="78" class="lbl"><tspan class="big">${esc(d.trainedN)}</tspan><tspan dx="8">${esc(d.trained)}</tspan></text>`;
-  const top = 128, step = 100;
-  n += `<path d="M14 ${top}V${top + step * (steps.length - 1) + 30}" class="sk2" fill="none"/>${arrowHead(14, top + step * (steps.length - 1) + 34, 'd')}`;
-  steps.forEach((s, i) => {
-    const y = top + i * step;
-    n += node(14, y, i);
-    n += tx(50, y + 6, s.b, 'tt', 30);
-    n += tx(50, y + 32, s.s, 'ts', 34);
-  });
-  const narrow = svg(360, top + step * (steps.length - 1) + 60, n, 'dg-n', d.label);
-  return both(wide, narrow);
+  return `<ol class="tp">${d.steps.map((s, i) => `<li${i === 3 ? ' class="on"' : ''}><i>${i + 1}</i><b>${esc(s.b)}</b><span>${esc(s.s)}</span></li>`).join('')}</ol>`;
 }
 
 // ---------- Knowledge base: before and after ----------

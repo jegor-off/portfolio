@@ -1,5 +1,6 @@
-import { layout, esc, arrow } from '../layout.mjs';
-import { CASES } from '../config.mjs';
+import { layout, bar, pic as still, esc } from '../layout.mjs';
+import { cast } from './home.mjs';
+import { next } from './case.mjs';
 
 // The MVP holiday issue: an awards presentation rebuilt as a magazine of twelve live spreads.
 // Texts: i18n "mvp". Look: assets/css/mvp.css. Everything reads without JavaScript; assets/js/mvp.js adds the play.
@@ -13,11 +14,7 @@ const BARS = 'M0 0h2v80h-2zM4 0h1v80h-1zM8 0h4v80h-4zM14 0h2v80h-2zM19 0h1v80h-1
 
 export function render(ctx) {
   const { t, lang, page } = ctx;
-  const m = t.mvp, w = t.work;
-  const i = CASES.indexOf(page.id);
-  const nextId = CASES[i + 1] || 'studio';
-  const nextTitle = nextId === 'studio' ? t.home.studio.name : w.cases[nextId].h1;
-  const homeHref = ctx.href(lang, '');
+  const m = t.mvp;
 
   const pic = (name, alt, sizes, eager = false) => {
     const s = ctx.shots[name], base = `${ctx.rel}assets/img/mvp/${name}`;
@@ -183,12 +180,17 @@ ${inner}
   const chev = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>`;
   const body = `
 <article>
-<header class="ch wrap">
-  <p class="kick ch-k">${esc(w.of.replace('{n}', i + 2).replace('{total}', CASES.length + 1))}</p>
-  <h1>${esc(m.h1)}</h1>
-  <p class="lead">${esc(m.lead)}</p>
-  <dl class="facts">${m.facts.map(x => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
+<header class="hi pg">
+  ${bar(ctx)}
+  <h1 class="d">Holiday Issue</h1>
+  ${cast(ctx, t.home)}
 </header>
+<div class="hi2 v">
+  <div class="g"><p class="say">${esc(m.lead)}</p></div>
+  <dl class="g fx">${m.facts.map(x => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
+  <div class="bn"><div class="t c6">${still(ctx, 'hold', t.home.mvp.alts[0], { sizes: '(min-width: 801px) 50vw, 100vw' })}</div><div class="t c6">${still(ctx, 'open', t.home.mvp.alts[1], { sizes: '(min-width: 801px) 50vw, 100vw' })}</div></div>
+</div>
+<section class="top" id="read"><h2 class="hh2">${esc(m.readH)}</h2><p>${esc(m.readP)}</p></section>
 
 <div class="mz" data-year="26">
 <div class="bk">${cover}${contents}${story}${numbers}${frost}${system}${talk}${portraits}${finalist}${expedition}${gifts}${finale}
@@ -206,10 +208,7 @@ ${inner}
   <ol class="did">${m.made.items.map(d => `<li><b>${esc(d.b)}</b><span>${esc(d.t)}</span></li>`).join('')}</ol>
 </section>
 
-<nav class="nextc wrap" aria-label="${esc(w.nextTo)}">
-  <a href="${ctx.href(lang, ctx.slugOf(nextId))}"><span><small>${esc(w.nextTo)}</small>${esc(nextTitle)}</span>${arrow}</a>
-  <a class="more" href="${homeHref}#work">${esc(w.back)}</a>
-</nav>
+${next(ctx, 'ai', t.home.aiTitle)}
 </article>`;
 
   const headExtra = `
@@ -217,5 +216,5 @@ ${inner}
 <link rel="stylesheet" href="${ctx.rel}assets/css/mvp.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="${ctx.rel}assets/js/mvp.js" defer></script>`;
-  return layout(ctx, { title: m.title, description: m.description, body, head: headExtra, og: { file: `mvp-${lang}.jpg`, alt: m.ogAlt } });
+  return layout(ctx, { title: m.title, description: m.description, body, head: headExtra, ownBar: true, og: { file: `mvp-${lang}.jpg`, alt: m.ogAlt } });
 }

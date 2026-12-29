@@ -1,6 +1,7 @@
 // Static site build: templates in src/, texts in i18n/*.json, output in dist/.
 // No dependencies. Run: node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, LANGS, PAGES } from './src/config.mjs';
@@ -15,6 +16,12 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 if (existsSync(join(root, 'cv'))) cpSync(join(root, 'cv'), join(out, 'cv'), { recursive: true });
+
+// Styles and scripts carry a hash of their content (site.css?v=1a2b3c4d), so after an update
+// a browser never shows a new page with the old styles from its cache.
+const hashes = {};
+const versioned = html => html.replace(/(assets\/(?:css|js)\/[\w.-]+\.(?:css|js))(?=")/g, (m, f) =>
+  `${f}?v=${hashes[f] ??= createHash('sha256').update(readFileSync(join(root, f))).digest('hex').slice(0, 8)}`);
 
 const urlFor = (lang, slug) => (lang === 'en' ? '' : `${lang}/`) + slug;
 const sitemap = [];
@@ -34,7 +41,7 @@ for (const page of PAGES) {
     };
     const dir = join(out, path);
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'index.html'), render(ctx));
+    writeFileSync(join(dir, 'index.html'), versioned(render(ctx)));
     sitemap.push(ctx.abs(lang, page.slug));
   }
 }
@@ -71,7 +78,7 @@ for (const { slug } of PAGES) {
       has: id => PAGES.some(p => p.id === id),
       slugOf: id => PAGES.find(p => p.id === id)?.slug,
     };
-    writeFileSync(join(out, urlFor(lang, '404.html')), render(ctx));
+    writeFileSync(join(out, urlFor(lang, '404.html')), versioned(render(ctx)));
   }
 }
 

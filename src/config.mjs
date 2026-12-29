@@ -1,5 +1,5 @@
 // Public address of the site, used for canonical, hreflang and the sitemap.
-export const SITE = 'https://jegor-off.github.io/portfolio';
+export const SITE = 'https://egor.fyi';
 export const LANGS = ['en', 'ru'];
 
 // Pages that exist. Links to a case are only rendered once its page is listed here.

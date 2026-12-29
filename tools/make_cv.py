@@ -53,7 +53,7 @@ EN = dict(
     role='Training & Knowledge Management Lead <span>·</span> L&amp;D and enablement for support teams',
     contacts=['Belgrade, Serbia · open to remote and relocation',
               '<b>your.own.egor@gmail.com</b> · Telegram @jegor_off',
-              'jegor-off.github.io/portfolio · linkedin.com/in/egor-dziuban'],
+              'egor.fyi · linkedin.com/in/egor-dziuban'],
     h_summary='Summary',
     summary=("Trainer since 2018, now leading content and trainee training for a Level 2 payment support department "
              "and a team of specialists. I build the training, documentation and internal tools that help "
@@ -82,7 +82,7 @@ EN = dict(
     ],
     h_proj='Projects',
     proj=[('Studio', 'my editors for knowledge-base hubs and org charts, with a search engine that runs in the reader’s browser (typos, word forms, wrong keyboard layout, BM25F ranking).'),
-          ('Built with AI', 'Pocket Coach (gym programme PWA), an offline phrasebook with an AI translator, a cleaning-habit app. Details: jegor-off.github.io/portfolio')],
+          ('Built with AI', 'Pocket Coach (gym programme PWA), an offline phrasebook with an AI translator, a cleaning-habit app. Details: egor.fyi')],
     h_wine='Earlier',
     wine=[('Wine Boutique Manager, Wine Buyer', 'Moscow', '2021 – 2023', 'Opened a boutique from scratch, hired and trained staff, grew a range to 2,000+ SKUs, built an online store.'),
           ('Regional Sales Manager', 'Lion Wine, Moscow', '2019 – 2021', 'Sales in Moscow and 6 regions; product training and training cards for partners.'),
@@ -104,7 +104,7 @@ RU = dict(
     role='Training & Knowledge Management Lead <span>·</span> обучение и база знаний для поддержки',
     contacts=['Белград, Сербия · удалённо или релокация',
               '<b>your.own.egor@gmail.com</b> · Telegram @jegor_off',
-              'jegor-off.github.io/portfolio · linkedin.com/in/egor-dziuban'],
+              'egor.fyi · linkedin.com/in/egor-dziuban'],
     h_summary='Коротко',
     summary=("Обучаю людей с 2018 года. Сейчас веду контент и обучение стажёров в отделе платёжной поддержки второй линии, "
              "руковожу командой специалистов. Делаю обучение, документацию и внутренние инструменты, с которыми "
@@ -133,7 +133,7 @@ RU = dict(
     ],
     h_proj='Проекты',
     proj=[('Studio', 'мои редакторы хабов базы знаний и оргструктур с поиском, который работает прямо в браузере читателя (опечатки, формы слов, неверная раскладка, ранжирование BM25F).'),
-          ('Сделано с ИИ', 'Pocket Coach (PWA-тренер), офлайн-разговорник с ИИ-переводчиком, приложение для привычки к уборке. Подробнее: jegor-off.github.io/portfolio')],
+          ('Сделано с ИИ', 'Pocket Coach (PWA-тренер), офлайн-разговорник с ИИ-переводчиком, приложение для привычки к уборке. Подробнее: egor.fyi')],
     h_wine='Раньше',
     wine=[('Управляющий винным бутиком, закупщик', 'Москва', '2021 – 2023', 'Открыл бутик с нуля, нанял и обучил персонал, расширил ассортимент до 2000+ SKU, сделал интернет-магазин.'),
           ('Региональный менеджер по продажам', 'Lion Wine, Москва', '2019 – 2021', 'Продажи в Москве и 6 регионах; обучение партнёров и обучающие карточки.'),
@@ -154,7 +154,7 @@ RU = dict(
 LINKS = {
     'your.own.egor@gmail.com': 'mailto:your.own.egor@gmail.com',
     'Telegram @jegor_off': 'https://t.me/jegor_off',
-    'jegor-off.github.io/portfolio': 'https://jegor-off.github.io/portfolio/',
+    'egor.fyi': 'https://egor.fyi/',
     'linkedin.com/in/egor-dziuban': 'https://www.linkedin.com/in/egor-dziuban',
 }
 
@@ -162,7 +162,7 @@ LINKS = {
 def linkify(text, lang):
     # Clickable contacts that never break across lines (a broken URL reads as "jegoroff" in the text layer).
     for label, url in LINKS.items():
-        if url.startswith('https://jegor-off') and lang == 'ru':
+        if url.startswith('https://egor.fyi') and lang == 'ru':
             url += 'ru/'
         text = text.replace(label, f'<a href="{url}" style="white-space:nowrap">{label}</a>')
     # Words with a hyphen and year ranges stay whole: a line break inside them garbles the text layer.

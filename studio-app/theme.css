@@ -1,0 +1,75 @@
+/* Studio inside egor.fyi: the look of the site for the document list, both editors and the chart viewer.
+   Loaded after each page's own styles. Exported pages do not use it: they keep the look of the document. */
+:root {
+  --bg: #F4F4F2; --bg2: #EFEFEB; --surface: #fff; --s2: #F4F4F2; --s3: #E6E6E1;
+  --b1: rgba(10, 10, 10, .1); --b2: rgba(10, 10, 10, .2); --b3: rgba(10, 10, 10, .36);
+  --t1: #0A0A0A; --t2: #4A4A45; --t3: #66665F;
+  --accent: #2B27C4; --accent2: #2B27C4; --ac: 43, 39, 196; --main: #0A0A0A; --on-main: #F4F4F2;
+  --grid: rgba(10, 10, 10, .05); --sh: 0 1px 2px rgba(10, 10, 10, .06); --sh2: 0 18px 40px -24px rgba(10, 10, 10, .45);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171A; --bg2: #262B30; --surface: #1D2125; --s2: #262B30; --s3: #30363C;
+    --b1: rgba(244, 244, 242, .1); --b2: rgba(244, 244, 242, .2); --b3: rgba(244, 244, 242, .36);
+    --t1: #F4F4F2; --t2: #C2C2BC; --t3: #9A9A94;
+    --accent: #A9B4FF; --accent2: #A9B4FF; --ac: 169, 180, 255; --main: #F4F4F2; --on-main: #0A0A0A;
+    --grid: rgba(244, 244, 242, .05); --sh: 0 1px 2px rgba(0, 0, 0, .3); --sh2: 0 18px 40px -20px rgba(0, 0, 0, .7);
+  }
+}
+html, body { letter-spacing: -.005em; }
+::selection { background: var(--main); color: var(--on-main); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* the name is set in type, there is no logo */
+.logo, .nav-logo, .hdr-title { font-weight: 700; font-size: 17px; letter-spacing: -.045em; color: var(--t1); text-decoration: none; white-space: nowrap; }
+.logo { display: block; }
+.logo b { font-weight: 400; color: inherit; }
+.nav-logo { gap: 18px; }
+.nav-logo a:first-child { font-weight: 400; color: var(--t2); letter-spacing: -.02em; font-size: 15px; }
+.nav-logo a:hover, .logo:hover { opacity: .6; }
+
+/* black is the main action, blue marks what is selected */
+.btn, .btn-ic, .btn-icon { font-weight: 500; }
+.btn.primary { background: var(--main); border-color: var(--main); color: var(--on-main); }
+.btn.primary:hover { background: var(--main); opacity: .8; }
+.seg button.on, .seg-field button.on { background: var(--main); color: var(--on-main); }
+.seg button, .seg-field button, .tabs button { font-weight: 500; }
+.mob-sel-bar { background: var(--main) !important; color: var(--on-main) !important; box-shadow: none !important; }
+.toast { background: var(--main); color: var(--on-main); }
+
+/* labels: sentence case, no letter-spacing */
+.fl, .pane-head, .sb-head, .tour-step { text-transform: none; letter-spacing: -.005em; font-size: 12px; font-weight: 500; color: var(--t2); }
+.pane-head, .sb-head { font-size: 13px; font-weight: 700; color: var(--t1); }
+.pane-head .tag { font-size: 11px; letter-spacing: 0; }
+.fl .note { font-size: 11.5px; }
+.hintbox, .import-note, .help-body .note { border-left: 1px solid var(--b1); }
+
+.cv-wrap { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+
+/* cards on the canvas keep the font of the exported chart */
+.onode { font-family: Geist, system-ui, sans-serif; letter-spacing: 0; }
+.snap-lbl { background: var(--surface); }
+
+/* document list */
+.nav { background: var(--bg); border-bottom: 0; height: 60px; }
+.main { max-width: none; padding: 40px 28px 80px; }
+.page-title { font-size: clamp(40px, 6.4vw, 104px); letter-spacing: -.068em; line-height: .95; margin-left: -.04em; }
+@media (max-width: 640px) {
+  .nav { height: auto; flex-wrap: wrap; padding: 12px 18px; gap: 10px; }
+  .nav-right { margin-left: 0; flex-wrap: wrap; }
+  .main { padding: 24px 18px 60px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* chart viewer: the browser's own button gets the look of the others */
+.btn-open { font: 500 14px "Inter Tight", system-ui, sans-serif; padding: 10px 16px; border: 0; border-radius: 5px; background: var(--main); color: var(--on-main); cursor: pointer; }
+
+/* empty chart: what to do first */
+.first { position: absolute; z-index: 3; inset-inline-start: 50%; top: 46%; translate: -50% -50%; width: min(420px, calc(100% - 36px)); padding: 26px 28px 28px; background: var(--surface); border: 1px solid var(--b1); border-radius: 5px; cursor: default; }
+[dir=rtl] .first { translate: 50% -50%; }
+.cv-wrap:has(.onode) .first { display: none; }
+.first h2 { font-size: 26px; font-weight: 700; letter-spacing: -.05em; line-height: 1.05; }
+.first ol { margin: 14px 0 20px; padding-inline-start: 1.2em; font-size: 15px; line-height: 1.4; color: var(--t2); }
+.first li + li { margin-top: 6px; }
+.first div { display: flex; flex-wrap: wrap; gap: 6px; }
+.first .btn { padding: 10px 14px; font-size: 14px; }

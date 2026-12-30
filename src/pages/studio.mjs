@@ -15,10 +15,10 @@ export function render(ctx) {
 <article>
 <header class="ph">
   ${big('Studio', 'h1', { attrs: ' ' })}
-  <div class="g"><div class="say"><p>${esc(s.lead)}</p><a class="lk" style="font-size:17px;letter-spacing:0" href="https://dzyubane.github.io/Studio/">${esc(t.home.studio.open)}</a></div></div>
+  <div class="g"><div class="say"><p>${esc(s.lead)}</p><a class="lk" style="font-size:17px;letter-spacing:0" href="app/">${esc(t.home.studio.open)}</a></div></div>
   <dl class="g fx">${s.facts.map(f => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl>
 </header>
-<div class="bn stt"><figure class="c12">${full('en-page', s.heroCap, 'blue', '88vw')}<figcaption class="cap" style="padding-left:calc(var(--m) - 6px)"><p>${esc(s.heroCap)}</p></figcaption></figure></div>
+<div class="bn stt"><figure class="c12"><div class="t pad blue pair">${shot(ctx, 'en-page', s.heroAlts[0], { sizes: '(min-width: 801px) 62vw, 92vw' })}${shot(ctx, 'en-page-phone', s.heroAlts[1], { sizes: '(min-width: 801px) 19vw, 60vw' })}</div><figcaption class="cap" style="padding-left:calc(var(--m) - 6px)"><p>${esc(s.heroCap)}</p></figcaption></figure></div>
 
 <section class="sec wrap" aria-labelledby="origin">
   <div class="sh"><h2 id="origin">${esc(s.originTitle)}</h2><div><p>${esc(s.origin)}</p><p>${esc(s.originMore)}</p></div></div>

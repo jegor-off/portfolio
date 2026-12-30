@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<!-- Studio · Copyright (C) 2026 · AGPL v3.0 · https://github.com/jegor-off/portfolio/blob/main/studio-app/LICENSE -->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="lang.js?v=dev"></script>
+<title>Studio · Charts</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff;--bg2:#f5f4f1;--b1:rgba(0,0,0,.07);--b2:rgba(0,0,0,.12);
+  --t1:#111;--t2:#555;--t3:#999;--accent:var(--accent);
+  --sh:0 1px 3px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.07);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1d2125;--bg2:#252a2f;--b1:rgba(255,255,255,.07);--b2:rgba(255,255,255,.13);
+    --t1:#e6e4de;--t2:#9a9790;--t3:#5a5855;--sh:0 1px 3px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.3);
+  }
+}
+html,body{height:100%;font-family:"Inter Tight",system-ui,sans-serif;background:var(--bg);color:var(--t1);overflow:hidden}
+.app{display:flex;flex-direction:column;height:100vh}
+.hdr{height:52px;display:flex;align-items:center;padding:0 24px;gap:10px;background:var(--bg);border-bottom:1px solid var(--b1);flex-shrink:0;position:relative}
+.hdr-mark{width:28px;height:28px;border-radius:4px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-mark svg{width:13px;height:13px}
+.hdr-title{font-size:13px;font-weight:700;letter-spacing:-.02em}
+.hdr-right{margin-left:auto;font-size:11px;color:var(--t3)}
+.hdr-tip{position:absolute;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.62);color:#fff;font-size:11.5px;padding:5px 16px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .5s;z-index:99;white-space:nowrap}
+.body{flex:1;overflow:hidden;position:relative;background:var(--bg);cursor:grab}
+#stage{position:absolute;transform-origin:top left}
+#svg-lines{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.onode{position:absolute;width:200px;border-radius:14px;background:var(--bg);border:1.5px solid var(--b1);box-shadow:var(--sh);cursor:pointer;overflow:hidden;transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s,border-color .18s}
+.onode:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.onode.active{border-color:var(--accent) !important;box-shadow:0 4px 20px rgba(0,0,0,.12),0 0 0 3px rgba(var(--ac),.15) !important}
+.onode.onode-static{cursor:default}
+.onode.onode-static:hover{transform:none;box-shadow:var(--sh)}
+.onode.onode-group{border-radius:18px;min-width:140px}
+.on-head{padding:11px 12px 11px;display:flex;align-items:center;gap:8px}
+.onode-group .on-head{padding:14px 14px 13px}
+.on-texts{flex:1;min-width:0}
+.on-role{font-size:12.5px;font-weight:700;color:#fff;line-height:1.3;overflow-wrap:break-word}
+.onode-group .on-role{font-size:13.5px;white-space:nowrap}
+.on-dept{font-size:10.5px;color:rgba(255,255,255,.7);margin-top:2px;overflow-wrap:break-word}
+.onode-group .on-arr{border-radius:8px}
+.on-arr{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s,background .15s}
+.on-arr svg{width:8px;height:8px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.onode.active .on-arr{transform:rotate(90deg);background:rgba(255,255,255,.35)}
+.dp{position:fixed;z-index:200;width:308px;max-width:calc(100vw - 40px);display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--b2);border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.16);pointer-events:none;opacity:0;transform:scale(.96) translateX(-6px);transition:opacity .2s,transform .22s cubic-bezier(.34,1.2,.64,1)}
+.dp.open{opacity:1;transform:scale(1) translateX(0);pointer-events:auto}
+.dp-bar{height:4px}
+.dp-head{padding:15px 16px 11px;position:relative;flex-shrink:0;border-bottom:1px solid var(--b1)}
+.dp-x{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:7px;background:var(--bg2);border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dp-x svg{width:10px;height:10px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round}
+.dp-role{font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:var(--t1);padding-right:28px;line-height:1.3}
+.dp-dept{font-size:11.5px;color:var(--t2);margin-top:3px}
+.dp-sched{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 10px;border-radius:20px;background:var(--bg2);border:1px solid var(--b1);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--t3)}
+.dp-sd{width:5px;height:5px;border-radius:50%;flex-shrink:0;display:inline-block}
+.dp-body{padding:2px 16px 18px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--b2) transparent}
+.dp-slb{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin:13px 0 7px}
+.dp-duty{display:flex;gap:9px;padding:5px 0;border-bottom:1px solid var(--b1);font-size:12px;color:var(--t2);line-height:1.5}
+.dp-duty:last-of-type{border-bottom:none}
+.dp-dd{width:4px;height:4px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.dp-emp{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;background:var(--bg2);border:1px solid var(--b1);border-radius:11px}
+.dp-emp:last-child{margin-bottom:0}
+.dp-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;overflow:hidden}
+.dp-av img{width:100%;height:100%;object-fit:cover}
+.dp-en{font-size:12.5px;font-weight:600;color:var(--t1)}
+.dp-eid{font-size:11px;color:var(--t2);margin-top:3px;display:flex;align-items:center;gap:5px}
+.login-ic{width:16px;height:16px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.dp-none{font-size:11.5px;color:var(--t3);font-style:italic;padding:6px 0}
+.zoom-ctrl{position:fixed;top:68px;right:16px;z-index:100;display:flex;flex-direction:column;gap:4px}
+html[dir=rtl] .zoom-ctrl{right:auto;left:16px}
+html[dir=rtl] #body{direction:ltr}
+html[dir=rtl] #body .onode{direction:rtl}
+.zoom-ctrl button{width:32px;height:32px;border-radius:4px;font-size:16px;font-weight:600;background:var(--bg);border:1px solid var(--b2);color:var(--t1);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.zoom-ctrl button:hover{background:var(--bg2)}
+.cd-bead,.cd-pop,.cd-layer,.cd-list{--cd-bg:var(--bg);--cd-bg2:var(--bg2);--cd-b1:var(--b1);--cd-b2:var(--b2);--cd-t1:var(--t1);--cd-t2:var(--t2);--cd-t3:var(--t3)}
+.dp-desc{font-size:12px;color:var(--t2);line-height:1.6;padding:2px 0;white-space:pre-wrap}
+.err{display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:12px;color:var(--t3);padding:20px;text-align:center}
+.err-title{font-size:18px;font-weight:700;color:var(--t1)}
+.err-sub{font-size:13px}
+
+@media(max-width:640px){
+  .hdr{padding:0 14px}
+  .hdr-title{font-size:12px}
+  .hdr-right{display:none}
+  .zoom-ctrl{top:60px;right:10px}
+  html[dir=rtl] .zoom-ctrl{right:auto;left:10px}
+  .zoom-ctrl button{width:30px;height:30px;font-size:14px}
+  .dp{width:calc(100vw - 16px);left:8px !important;right:8px}
+}
+</style>
+<link rel="stylesheet" href="theme.css?v=dev">
+</head>
+<body>
+
+<div id="err-view" class="err">
+  <div style="font-size:36px">📄</div>
+  <div class="err-title">Откройте файл схемы</div>
+  <div class="err-sub" id="err-sub" data-en="Drop a <b>.json</b> exported from Studio here — or pick it with the button below. The file is not sent anywhere; the chart is drawn right in your browser.">Перетащите сюда <b>.json</b>, выгруженный из Studio, — или выберите его кнопкой ниже. Файл никуда не отправляется, схема рисуется прямо в браузере.</div>
+  <button class="btn-open" onclick="document.getElementById('file-in').click()">Выбрать файл</button>
+  <input type="file" id="file-in" accept=".json,application/json" style="display:none">
+</div>
+
+<div id="app" class="app" style="display:none">
+  <div class="hdr">
+    
+    <div><div class="hdr-title" id="hdr-title">Studio</div></div>
+    <div id="hdr-tip" class="hdr-tip">Тяните мышью для навигации · +/− для масштаба</div>
+    <div class="hdr-right">Нажмите на карточку</div>
+  </div>
+  <div class="body" id="body">
+    <div id="stage"><svg id="svg-lines"></svg><div id="cd-layer" class="cd-layer"></div></div>
+  </div>
+  <div class="dp" id="dp">
+    <div class="dp-bar" id="dp-bar"></div>
+    <div class="dp-head">
+      <button class="dp-x" onclick="closeDP()"><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button>
+      <div class="dp-role" id="dp-role"></div>
+      <div class="dp-dept" id="dp-dept"></div>
+      <div class="dp-sched" id="dp-sched-box"><span class="dp-sd" id="dp-sd"></span><span id="dp-st"></span></div>
+    </div>
+    <div class="dp-body">
+      <div class="dp-slb" id="dp-slb-duties">Обязанности</div><div id="dp-duties"></div>
+      <div class="dp-slb" id="dp-slb-emps">Сотрудники</div><div id="dp-emps"></div>
+      <div class="dp-slb" id="dp-slb-docs">Документы</div><div id="dp-docs"></div>
+    </div>
+  </div>
+</div>
+
+<div class="zoom-ctrl" id="zoom-ctrl">
+  <button onclick="chgZ(.15)" title="Увеличить">+</button>
+  <div id="zlbl" style="font-size:10px;font-weight:600;color:var(--t3);text-align:center">100%</div>
+  <button onclick="chgZ(-.15)" title="Уменьшить">−</button>
+  <button onclick="fitV()" title="Вписать" style="font-size:11px">⊡</button>
+</div>
+
+<script>
+
+/* English for the static markup above (see lang.js) */
+STUDIO_I18N.apply({
+  "Откройте файл схемы": "Open a chart file",
+  "Выбрать файл": "Choose file",
+  "Тяните мышью для навигации · +/− для масштаба": "Drag to pan · +/− to zoom",
+  "Нажмите на карточку": "Click a card",
+  "Обязанности": "Responsibilities",
+  "Сотрудники": "Employees",
+  "Документы": "Documents",
+  "Увеличить": "Zoom in",
+  "Уменьшить": "Zoom out",
+  "Вписать": "Fit"
+});
+const LOGIN = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTIiIGZpbGw9IiM2NDc0OGIiLz48cGF0aCBkPSJNMTUuNCAxMmEzLjQgMy40IDAgMSAxLTMuNC0zLjRBMy40IDMuNCAwIDAgMSAxNS40IDEyem0wIDB2MS4zYTIuMSAyLjEgMCAwIDAgNC4yIDBWMTJhNy42IDcuNiAwIDEgMC0zIDYuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+';
+
+let NODES = [], CONNS = [], SETTINGS = {};
+let W = 0, H = 0;
+let vx = 0, vy = 0, zoom = 1, activeId = null;
+const body = document.getElementById('body');
+const stage = document.getElementById('stage');
+
+function applyT() {
+  stage.style.transform = 'translate(' + vx + 'px,' + vy + 'px) scale(' + zoom + ')';
+}
+
+function fitV() {
+  if (!W || !H) return;
+  const r = body.getBoundingClientRect();
+  zoom = Math.min(1.5, Math.max(.1, Math.min((r.width - 80) / W, (r.height - 40) / H)));
+  vx = (r.width - W * zoom) / 2;
+  vy = 16;
+  applyT();
+  document.getElementById('zlbl').textContent = Math.round(zoom * 100) + '%';
+}
+
+function chgZ(d) {
+  const r = body.getBoundingClientRect();
+  const nz = Math.min(3, Math.max(.2, zoom + d));
+  const sc = nz / zoom;
+  vx = r.width / 2 - sc * (r.width / 2 - vx);
+  vy = r.height / 2 - sc * (r.height / 2 - vy);
+  zoom = nz;
+  applyT();
+  document.getElementById('zlbl').textContent = Math.round(zoom * 100) + '%';
+}
+
+let panning = false, panSX = 0, panSY = 0;
+
+body.addEventListener('mousedown', function(e) {
+  if ((e.button === 0 && !e.target.closest('.onode') && !e.target.closest('.dp')) || e.button === 1) {
+    panning = true;
+    panSX = e.clientX - vx;
+    panSY = e.clientY - vy;
+    body.style.cursor = 'grabbing';
+    e.preventDefault();
+  }
+});
+
+document.addEventListener('mousemove', function(e) {
+  if (!panning) return;
+  const r = body.getBoundingClientRect();
+  const pad = 60;
+  vx = Math.min(pad, Math.max(r.width - W * zoom - pad, e.clientX - panSX));
+  vy = Math.min(pad, Math.max(r.height - H * zoom - pad, e.clientY - panSY));
+  applyT();
+});
+
+document.addEventListener('mouseup', function() {
+  if (panning) {
+    panning = false;
+    body.style.cursor = 'grab';
+  }
+});
+
+body.addEventListener('wheel', function(e) {
+  if (e.ctrlKey || e.metaKey) {
+    e.preventDefault();
+    const r = body.getBoundingClientRect();
+    const nz = Math.min(3, Math.max(.2, zoom + (e.deltaY > 0 ? -.08 : .08)));
+    const cx = e.clientX - r.left;
+    const cy = e.clientY - r.top;
+    const sc = nz / zoom;
+    vx = cx - sc * (cx - vx);
+    vy = cy - sc * (cy - vy);
+    zoom = nz;
+    applyT();
+    document.getElementById('zlbl').textContent = Math.round(zoom * 100) + '%';
+  }
+}, {passive: false});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeDP();
+});
+
+function ha(h, a) {
+  try {
+    const r = parseInt(h.slice(1,3), 16);
+    const g = parseInt(h.slice(3,5), 16);
+    const b = parseInt(h.slice(5,7), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  } catch(e) { return h; }
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/** Светлый фон требует тёмного текста — иначе подпись не читается. */
+function isLightColor(h) {
+  try {
+    const r = parseInt(h.slice(1,3), 16);
+    const g = parseInt(h.slice(3,5), 16);
+    const b = parseInt(h.slice(5,7), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6;
+  } catch(e) { return false; }
+}
+
+/** Ширина карточки группы — по её тексту: подпись в ней не переносится. */
+function groupCardWidth(roleText, hasArrow, nDocs) {
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:-9999px;font-family:Geist,system-ui,sans-serif;font-weight:700;font-size:13.5px';
+  probe.textContent = roleText;
+  document.body.appendChild(probe);
+  const textW = probe.offsetWidth;
+  probe.remove();
+  return Math.max(140, Math.min(640, Math.ceil(textW + 28 + (hasArrow ? 28 : 0) + DK.chipW(nDocs || 0))));
+}
+
+/* ══ chartDocsKit:begin ══ */
+/* Документы на схемах: баблы на связях, значок на карточках и карточка
+   документа по клику. Одна и та же функция работает в редакторе,
+   в выгрузке HTML, во view.html и в хабах — копии держим одинаковыми. */
+function chartDocsKit(){
+  if (window.__chartDocs) return window.__chartDocs;
+  var TYPES = {
+    reg:  { name:L('Регламент', 'Policy'),  c:['#4f46e5','#a5b4fc'], ic:'<path d="M3.5 1.5h4l2.5 2.5v7.5h-6.5z"/><path d="M7.5 1.5V4H10"/><path d="M5.3 7h3M5.3 9h2"/>' },
+    agr:  { name:L('Соглашение', 'Agreement'), c:['#0e7490','#67e8f9'], ic:'<circle cx="4.9" cy="6.5" r="2.9"/><circle cx="8.1" cy="6.5" r="2.9"/>' },
+    sla:  { name:'SLA',        c:['#b45309','#fcd34d'], ic:'<circle cx="6.5" cy="6.5" r="4.6"/><path d="M6.5 4v2.7l1.8 1.1"/>' },
+    proc: { name:L('Процесс', 'Process'),    c:['#475569','#cbd5e1'], ic:'<circle cx="3.2" cy="3.4" r="1.5"/><circle cx="9.8" cy="9.6" r="1.5"/><path d="M4.7 3.4h2.8a2.2 2.2 0 0 1 2.2 2.2v2.5"/>' },
+    none: { name:L('Без типа', 'No type'),   c:['#85837e','#8a8781'], ic:'<circle cx="6.5" cy="6.5" r="1.9" fill="currentColor" stroke="none"/>' }
+  };
+  var VIEWS = { collapse:L('Со сворачиванием', 'Collapsed'), beads:L('Бусины', 'Beads'), lines:L('Отдельные линии', 'Separate lines'), count:L('Счётчик', 'Counter') };
+  /* На линии — не больше трёх баблов в виде «Со сворачиванием»;
+     шаг по вертикали, отступ от карточек, зазор и шаг пучка линий. */
+  var CAP = 3, SLOT = 36, EDGE = 24, GAP = 8, LANE = 11;
+  var LINK = '<svg viewBox="0 0 8 8"><path d="M2 6L6 2M3 2h3v3"/></svg>';
+  var DOC = '<svg viewBox="0 0 13 13"><path d="M3.5 1.5h4l2.5 2.5v7.5h-6.5z"/><path d="M7.5 1.5V4H10"/></svg>';
+  var CHEV = '<svg class="cd-chev" viewBox="0 0 8 8"><path d="M2.5 1.5l3 2.5-3 2.5"/></svg>';
+  var XSVG = '<svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>';
+  var MONO = "'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace";
+  var SANS = "Geist,system-ui,-apple-system,'Segoe UI',sans-serif";
+  var CSS = [
+    '.cd-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:2}',
+    '.cd-bead{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;height:28px;max-width:180px;margin:0;padding:0 10px 0 4px;border-radius:999px;background:var(--cd-bg,#fff);border:1px solid var(--cd-b2,rgba(0,0,0,.13));box-shadow:0 1px 2px rgba(0,0,0,.06);font:600 11.5px/1 ' + SANS + ';letter-spacing:0;text-transform:none;color:var(--cd-t1,#111);white-space:nowrap;cursor:pointer;box-sizing:border-box;transition:border-color .15s,box-shadow .15s,transform .18s cubic-bezier(.16,1,.3,1)}',
+    '.cd-bead:hover{border-color:var(--c);box-shadow:0 2px 8px rgba(0,0,0,.1);transform:translate(-50%,calc(-50% - 1px))}',
+    '.cd-bead.on{border-color:var(--c);box-shadow:0 2px 8px rgba(0,0,0,.1),0 0 0 3px var(--cr)}',
+    '.cd-bead:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}',
+    '.cd-ic{display:inline-grid;place-items:center;flex-shrink:0;width:20px;height:20px;border-radius:999px}',
+    '.cd-ic svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}',
+    '.cd-tx{overflow:hidden;text-overflow:ellipsis;min-width:0}',
+    '.cd-lk{display:inline-grid;place-items:center;color:var(--cd-t3,#999)}',
+    '.cd-lk svg,.cd-ext svg,.cd-src svg{width:8px;height:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
+    '.cd-more{padding:0 10px;background:var(--cd-bg2,#f5f4f1);font-family:' + MONO + ';font-weight:500;color:var(--cd-t2,#555)}',
+    '.cd-count{padding:0 11px 0 5px;gap:7px}',
+    '.cd-stack{display:flex}',
+    '.cd-stack .cd-ic{width:18px;height:18px;border:2px solid var(--cd-bg,#fff);margin-left:-6px;box-sizing:content-box}',
+    '.cd-stack .cd-ic:first-child{margin-left:0}',
+    '.cd-stack .cd-ic svg{width:10px;height:10px}',
+    '.cd-n{font-family:' + MONO + ';font-weight:500}',
+    '.cd-cn .cd-hl{opacity:0;transition:opacity .15s}',
+    '.cd-cn.act .cd-hl,.cd-cn.hot .cd-hl{opacity:1}',
+    '.cd-cn.act .cd-base,.cd-cn.hot .cd-base{opacity:0}',
+    '.cd-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:pointer}',
+    '.cd-chip{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px 0 5px;border-radius:999px;font:500 10.5px/1 ' + MONO + ';flex-shrink:0;box-sizing:border-box}',
+    '.cd-chip svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}',
+    '.cd-pop{position:fixed;z-index:400;left:0;top:0;width:316px;max-width:calc(100vw - 32px);max-height:min(460px,calc(100vh - 32px));display:flex;flex-direction:column;box-sizing:border-box;text-align:left;background:var(--cd-bg,#fff);border:1px solid var(--cd-b2,rgba(0,0,0,.13));border-radius:18px;overflow:hidden;box-shadow:0 6px 28px rgba(0,0,0,.18);font-family:' + SANS + ';color:var(--cd-t1,#111);opacity:0;transform:scale(.97);transition:opacity .18s,transform .22s cubic-bezier(.16,1,.3,1);pointer-events:none}',
+    '.cd-pop *{box-sizing:border-box}',
+    '.cd-pop.open{opacity:1;transform:none;pointer-events:auto}',
+    '.cd-bar{height:4px;flex-shrink:0}',
+    '.cd-head{padding:14px 16px 12px;border-bottom:1px solid var(--cd-b1,rgba(0,0,0,.07));position:relative;display:flex;flex-direction:column;gap:7px;flex-shrink:0}',
+    '.cd-x{position:absolute;top:12px;right:12px;width:26px;height:26px;margin:0;padding:0;border-radius:8px;background:var(--cd-bg2,#f5f4f1);border:1px solid var(--cd-b1,rgba(0,0,0,.07));display:grid;place-items:center;cursor:pointer;color:var(--cd-t2,#555)}',
+    '.cd-x svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}',
+    '.cd-ty{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:2px 9px 2px 3px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}',
+    '.cd-ty .cd-ic{width:18px;height:18px}',
+    '.cd-title{font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.3;padding-right:30px;overflow-wrap:anywhere}',
+    '.cd-via{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--cd-t2,#555);flex-wrap:wrap}',
+    '.cd-via i{width:7px;height:7px;border-radius:2.5px;flex-shrink:0;display:inline-block}',
+    '.cd-via b{font-weight:400;color:var(--cd-t3,#999)}',
+    '.cd-body{padding:12px 16px 14px;overflow-y:auto;font-size:13px;color:var(--cd-t2,#555);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}',
+    '.cd-body.cd-listbody{white-space:normal;padding-top:2px}',
+    '.cd-open{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 12px 12px;padding:9px 12px;border-radius:11px;background:var(--cd-bg2,#f5f4f1);border:1px solid var(--cd-b1,rgba(0,0,0,.07));color:var(--cd-t1,#111);text-decoration:none;font-size:12.5px;font-weight:600;flex-shrink:0}',
+    '.cd-open:hover{border-color:var(--cd-b3,rgba(0,0,0,.22))}',
+    '.cd-src{font-family:' + MONO + ';font-size:11px;font-weight:400;color:var(--cd-t3,#999);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;min-width:0}',
+    '.cd-nolink{margin:0 16px 14px;font-size:11.5px;color:var(--cd-t3,#999);font-style:italic}',
+    '.cd-li{border-bottom:1px solid var(--cd-b1,rgba(0,0,0,.07))}',
+    '.cd-li:last-child{border-bottom:none}',
+    '.cd-li-btn{width:100%;display:flex;align-items:center;gap:9px;margin:0;padding:8px 0;background:none;border:none;color:var(--cd-t1,#111);font:600 12.5px/1.35 ' + SANS + ';text-align:left;cursor:pointer}',
+    '.cd-li-btn .cd-ic{width:22px;height:22px}',
+    '.cd-li-t{flex:1;min-width:0;overflow-wrap:anywhere}',
+    '.cd-chev{width:8px;height:8px;fill:none;stroke:var(--cd-t3,#999);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;flex-shrink:0}',
+    '.cd-li.open .cd-chev{transform:rotate(90deg)}',
+    '.cd-li-more{display:none;padding:0 0 12px 31px;font-size:12px;color:var(--cd-t2,#555);line-height:1.6}',
+    '.cd-li.open .cd-li-more{display:block}',
+    '.cd-li-desc{white-space:pre-wrap;overflow-wrap:anywhere}',
+    '.cd-ext{display:flex;width:fit-content;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:600;color:#3b82f6;text-decoration:none}',
+    '.cd-ext:hover{text-decoration:underline}',
+    '.cd-li-btn:focus-visible,.cd-open:focus-visible,.cd-x:focus-visible,.cd-ext:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}',
+    '@media(max-width:560px){.cd-pop{left:16px!important;right:16px;width:auto;max-width:none;top:auto!important;bottom:16px}}',
+    '@media(prefers-reduced-motion:reduce){.cd-bead,.cd-pop,.cd-cn .cd-hl,.cd-chev{transition:none}}'
+  ].join('\n');
+
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function ha(h, a){
+    var m = /^#([0-9a-f]{6})$/i.exec(String(h || ''));
+    if (!m) return h;
+    var n = parseInt(m[1], 16);
+    return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function ty(t){ return TYPES[t] ? t : 'none'; }
+  function tcolor(t, dark){ return TYPES[ty(t)].c[dark ? 1 : 0]; }
+  function icon(t, dark, size){
+    var c = tcolor(t, dark);
+    return '<span class="cd-ic" style="color:' + c + ';background:' + ha(c, dark ? .16 : .13) + '"><svg viewBox="0 0 13 13" aria-hidden="true">' + TYPES[ty(t)].ic + '</svg></span>';
+  }
+  function plural(n, f){ var lg = window.STUDIO_I18N ? STUDIO_I18N.current() : window.STUDIO_LANG; if (lg && lg !== 'ru') return (lg === 'fr' ? n < 2 : n === 1) ? f[0] : f[2]; var a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; }
+  function docWord(n){ return n + ' ' + plural(n, [L('документ', 'document'),L('документа', 'documents'),L('документов', 'documents')]); }
+  function docsOf(x){ return x && Array.isArray(x.docs) ? x.docs.filter(function(d){ return d && typeof d === 'object'; }) : []; }
+  function title(d){ return String(d.title || '').trim() || L('Без названия', 'Untitled'); }
+  function view(c, settings){
+    var v = c && c.docsView;
+    if (!VIEWS[v]) v = settings && settings.docsView;
+    return VIEWS[v] ? v : 'collapse';
+  }
+  /* Подпись источника по адресу — так же, как плитки в хабах. */
+  function source(url){
+    var h = String(url || '');
+    if (/docs\.google\.com\/spreadsheets|sheets\.google\./i.test(h)) return L('Google Таблица', 'Google Sheet');
+    if (/docs\.google\.com\/document/i.test(h)) return L('Google Документ', 'Google Doc');
+    if (/docs\.google\.com\/forms|forms\.gle\//i.test(h)) return L('Google Форма', 'Google Form');
+    if (/docs\.google\.com\/presentation/i.test(h)) return L('Google Презентация', 'Google Slides');
+    if (/drive\.google\.com/i.test(h)) return L('Google Диск', 'Google Drive');
+    if (/confluence|\/wiki\/|\/display\/|viewpage\.action|\/pages\/\d/i.test(h)) return 'Confluence';
+    var m = h.match(/^https?:\/\/(?:www\.)?([^\/?#]+)/i);
+    return m ? m[1] : L('Ссылка', 'Link');
+  }
+  function safeUrl(u){
+    u = String(u || '').trim();
+    if (!u || /^\s*(javascript|data|vbscript):/i.test(u)) return '';
+    return u;
+  }
+  /* Ссылку открываем из верхнего окна, как плитки хаба: страница
+     часто встроена в Confluence, и из фрейма вкладку браузер блокирует. */
+  function openLink(url, sameTab){
+    url = safeUrl(url);
+    if (!url) return;
+    var top = window;
+    try { top = window.top || window; } catch (e) {}
+    if (sameTab) { try { top.location.assign(url); } catch (e) { window.location.assign(url); } return; }
+    try {
+      var w = top.open(url, '_blank', 'noopener,noreferrer');
+      if (!w || w.closed) top.location.assign(url);
+    } catch (e) {
+      try { top.location.assign(url); } catch (e2) { window.open(url, '_blank'); }
+    }
+  }
+  function linkHtml(cls, url, inner){
+    return '<a class="' + cls + ' hub-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+  }
+
+  /* ── Значок на карточке ── */
+  function chipHtml(n, light){
+    if (!n) return '';
+    return '<span class="cd-chip" title="' + docWord(n) + '" style="color:' + (light ? '#1a1a1a' : '#fff') + ';background:' + (light ? 'rgba(0,0,0,.1)' : 'rgba(255,255,255,.2)') + '">' + DOC + n + '</span>';
+  }
+  /* Сколько значок добавляет к ширине карточки группы (вместе с зазором). */
+  function chipW(n){ return n ? Math.ceil(33 + 6.5 * String(n).length) : 0; }
+
+  /* ── Геометрия ── */
+  function shift(b, dx){ return { cx:b.cx + dx, l:b.l + dx, r:b.r + dx, top:b.top, bot:b.bot }; }
+  function fan(base, o){
+    var ax = base.x1 + o * 12, bx = base.x2 + o * 12, mx = base.x1 + o * 172;
+    var y1 = base.y1, y2 = base.y2, ym = (y1 + y2) / 2;
+    return { d:'M' + ax + ',' + y1 + ' C' + ax + ',' + (y1 + 70) + ' ' + mx + ',' + (ym - 80) + ' ' + mx + ',' + ym +
+                ' C' + mx + ',' + (ym + 80) + ' ' + bx + ',' + (y2 - 70) + ' ' + bx + ',' + y2,
+             x1:ax, y1:y1, x2:bx, y2:y2, mid:{ x:mx, y:ym } };
+  }
+  /* «Отдельные линии»: блоки строго друг под другом и документов до
+     четырёх — веер; иначе плотный пучок, чтобы не вылезать за схему. */
+  function geoms(p, ch, n, mode, connGeom){
+    var base = connGeom(p, ch);
+    base.hor = base.y1 === base.y2 && base.x1 !== base.x2;
+    if (mode !== 'lines' || n < 2) return [base];
+    var out = [], i, o, g;
+    for (i = 0; i < n; i++) {
+      o = i - (n - 1) / 2;
+      if (!base.hor && base.x1 === base.x2 && n <= 4) out.push(fan(base, o));
+      else if (base.hor) out.push({ d:'M' + base.x1 + ',' + (base.y1 + o * LANE) + ' L' + base.x2 + ',' + (base.y2 + o * LANE),
+                                     x1:base.x1, y1:base.y1 + o * LANE, x2:base.x2, y2:base.y2 + o * LANE, hor:true });
+      else { g = connGeom(shift(p, o * LANE), shift(ch, o * LANE)); g.hor = false; out.push(g); }
+    }
+    return out;
+  }
+  /* Точки линии без DOM: путь — это M, L и C из connGeom. */
+  function sample(d){
+    var re = /([MLC])([^MLC]*)/g, m, cur = [0, 0], pts = [], a, i, s, t, v;
+    while ((m = re.exec(d))) {
+      a = (m[2].match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || []).map(Number);
+      if (m[1] === 'M') { cur = [a[0], a[1]]; pts.push({ x:cur[0], y:cur[1] }); }
+      else if (m[1] === 'L') {
+        for (i = 0; i + 1 < a.length; i += 2) {
+          for (s = 1; s <= 40; s++) { t = s / 40; pts.push({ x:cur[0] + (a[i] - cur[0]) * t, y:cur[1] + (a[i + 1] - cur[1]) * t }); }
+          cur = [a[i], a[i + 1]];
+        }
+      } else {
+        for (i = 0; i + 5 < a.length; i += 6) {
+          for (s = 1; s <= 60; s++) {
+            t = s / 60; v = 1 - t;
+            pts.push({ x:v*v*v*cur[0] + 3*v*v*t*a[i] + 3*v*t*t*a[i + 2] + t*t*t*a[i + 4],
+                       y:v*v*v*cur[1] + 3*v*v*t*a[i + 1] + 3*v*t*t*a[i + 3] + t*t*t*a[i + 5] });
+          }
+          cur = [a[i + 4], a[i + 5]];
+        }
+      }
+    }
+    return pts;
+  }
+  function xAt(pts, y){
+    var best = pts[0], bd = Infinity, i, dd;
+    for (i = 0; i < pts.length; i++) { dd = Math.abs(pts[i].y - y); if (dd < bd) { bd = dd; best = pts[i]; } }
+    return best ? best.x : 0;
+  }
+  function midPt(pts){
+    var acc = [0], i, half;
+    for (i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    half = acc[acc.length - 1] / 2;
+    for (i = 1; i < pts.length; i++) if (acc[i] >= half) return pts[i];
+    return pts[0] || { x:0, y:0 };
+  }
+
+  function marker(id, color, w){
+    return '<marker id="' + id + '" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">' +
+      '<path d="M1 1.5L8 5L1 8.5" fill="none" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" stroke="' + color + '"/></marker>';
+  }
+
+  /* ── Баблы ── */
+  function beadEl(d, dark){
+    var c = tcolor(d.type, dark), b = document.createElement('button');
+    b.type = 'button'; b.className = 'cd-bead';
+    b.style.setProperty('--c', c); b.style.setProperty('--cr', ha(c, .22));
+    b.innerHTML = icon(d.type, dark) + '<span class="cd-tx">' + esc(title(d)) + '</span>' + (safeUrl(d.url) ? '<span class="cd-lk" aria-hidden="true">' + LINK + '</span>' : '');
+    b.setAttribute('aria-label', TYPES[ty(d.type)].name + ': ' + title(d));
+    return b;
+  }
+  function moreEl(n){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cd-bead cd-more';
+    b.style.setProperty('--c', 'var(--cd-t3,#999)'); b.style.setProperty('--cr', 'rgba(127,127,127,.18)');
+    b.textContent = '+' + n; b.setAttribute('aria-label', L('Ещё ', 'More: ') + docWord(n));
+    return b;
+  }
+  function countEl(docs, dark){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cd-bead cd-count';
+    b.style.setProperty('--c', 'var(--cd-t3,#999)'); b.style.setProperty('--cr', 'rgba(127,127,127,.18)');
+    b.innerHTML = '<span class="cd-stack">' + docs.slice(0, 3).map(function(d){ return icon(d.type, dark); }).join('') + '</span>' +
+      '<span><span class="cd-n">' + docs.length + '</span> ' + plural(docs.length, [L('документ', 'document'),L('документа', 'documents'),L('документов', 'documents')]) + '</span>';
+    b.setAttribute('aria-label', docWord(docs.length) + L(' на связи', ' on the link'));
+    return b;
+  }
+
+  /* Линии и баблы одной схемы. o: svg, layer, conns, box(id), node(id)
+     → {role,color}, activeId, selConn, defStroke, uid, settings, dark,
+     connGeom; в редакторе ещё edit и onPick(conn, индексы, бабл). */
+  function drawConns(o){
+    var uid = o.uid || 'cd', seen = {}, recs = [];
+    var defs = '<defs>' + marker('ah-' + uid, 'context-stroke', 2), body = '';
+    (o.conns || []).forEach(function(c, ci){
+      var key = c.from + '>' + c.to;
+      if (seen[key]) return; seen[key] = 1;
+      var p = o.box(c.from), ch = o.box(c.to);
+      if (!p || !ch) return;
+      var docs = docsOf(c), mode = view(c, o.settings);
+      var gs = geoms(p, ch, docs.length, mode, o.connGeom);
+      var a = o.node(c.from) || {}, b = o.node(c.to) || {};
+      var sc = esc(a.color || '#3b82f6'), tc = esc(b.color || '#3b82f6');
+      var act = c === o.selConn || (!!o.activeId && (c.from === o.activeId || c.to === o.activeId));
+      var ks = gs.map(function(g, gi){
+        var k = uid + '-' + ci + '-' + gi;
+        var hl = act || docs.length;
+        if (hl) {
+          defs += '<linearGradient id="' + k + '-g" gradientUnits="userSpaceOnUse" x1="' + g.x1 + '" y1="' + g.y1 + '" x2="' + g.x2 + '" y2="' + (g.y2 + (g.x1 === g.x2 && g.y1 === g.y2 ? 1 : 0)) + '">' +
+            '<stop offset="0%" stop-color="' + sc + '"/><stop offset="100%" stop-color="' + tc + '"/></linearGradient>' + marker(k + '-e', tc, 2.5);
+          if (c.both) defs += marker(k + '-s', sc, 2.5);
+        }
+        body += '<g class="cd-cn' + (act ? ' act' : '') + '" data-k="' + k + '">' +
+          '<path class="cd-base" d="' + g.d + '" fill="none" stroke="' + esc(c.color || o.defStroke) + '" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah-' + uid + ')"' + (c.both ? ' marker-start="url(#ah-' + uid + ')"' : '') + '/>' +
+          (hl ? '<path class="cd-hl" d="' + g.d + '" fill="none" stroke="url(#' + k + '-g)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#' + k + '-e)"' + (c.both ? ' marker-start="url(#' + k + '-s)"' : '') + '/>' : '') +
+          (o.edit ? '<path class="cd-hit" data-ci="' + ci + '" d="' + g.d + '"/>' : '') + '</g>';
+        return k;
+      });
+      recs.push({ c:c, ci:ci, docs:docs, mode:mode, gs:gs, ks:ks, via:{ a:a, b:b, both:!!c.both } });
+    });
+    o.svg.innerHTML = defs + '</defs>' + body;
+    o.layer.innerHTML = '';
+    recs.forEach(function(R){ place(o, R); });
+    /* Открытая карточка документа держится за свой бабл: после
+       перерисовки находим его заново по ключу. */
+    if (popKey) {
+      var again = o.layer.querySelector('[data-cdk="' + popKey + '"]');
+      if (again) { popAnchor = again; again.classList.add('on'); if (again.__g) again.__g.forEach(function(g){ g.classList.add('hot'); }); }
+      else if (popAnchor && !document.body.contains(popAnchor)) close();
+    }
+  }
+
+  function place(o, R){
+    var docs = R.docs, n = docs.length, mode = R.mode, dark = !!o.dark;
+    if (!n) return;
+    var gEls = R.ks.map(function(k){ return o.svg.querySelector('[data-k="' + k + '"]'); });
+    var keep = R.c === o.selConn;
+    function put(el, x, y, gi, key, idxs){
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.setAttribute('data-cdk', (o.uid || 'cd') + ':' + R.ci + ':' + key);
+      el.__g = [gEls[gi]];
+      el.addEventListener('mouseenter', function(){ el.__g.forEach(function(g){ if (g) g.classList.add('hot'); }); });
+      el.addEventListener('mouseleave', function(){ if (!el.classList.contains('on')) el.__g.forEach(function(g){ if (g) g.classList.remove('hot'); }); });
+      el.addEventListener('mousedown', function(e){ e.stopPropagation(); });
+      el.addEventListener('click', function(e){
+        e.stopPropagation();
+        if (o.onPick) { o.onPick(R.c, idxs, el); return; }
+        if (popAnchor === el) { close(); return; }
+        if (idxs.length === 1 && el.className.indexOf('cd-count') < 0 && el.className.indexOf('cd-more') < 0) openDoc(el, docs[idxs[0]], R.via, dark);
+        else openList(el, idxs.map(function(i){ return docs[i]; }), R.via, dark);
+      });
+      o.layer.appendChild(el);
+      if (keep && gEls[gi]) gEls[gi].classList.add('act');
+    }
+    var all = docs.map(function(_, i){ return i; });
+    if (mode === 'count') {
+      put(countEl(docs, dark), 0, 0, 0, 'c', all);
+      var mp = midPt(sample(R.gs[0].d)), last = o.layer.lastChild;
+      last.style.left = mp.x + 'px'; last.style.top = mp.y + 'px';
+      return;
+    }
+    var lines = mode === 'lines' && R.gs.length > 1;
+    if (lines && R.gs[0].mid) {
+      docs.forEach(function(d, i){ put(beadEl(d, dark), R.gs[i].mid.x, R.gs[i].mid.y, i, 'd' + i, [i]); });
+      return;
+    }
+    var cap = mode === 'collapse' ? CAP : Infinity, base = R.gs[0], items = [], v, j;
+    var els = docs.map(function(d){ return beadEl(d, dark); });
+    if (base.hor) {
+      els.forEach(function(e){ e.style.visibility = 'hidden'; o.layer.appendChild(e); });
+      var ws = els.map(function(e, i){ return e.offsetWidth || Math.min(180, 40 + 6.6 * title(docs[i]).length); });
+      var probe = moreEl(n); probe.style.visibility = 'hidden'; o.layer.appendChild(probe);
+      var wm = probe.offsetWidth || 36; probe.remove();
+      els.forEach(function(e){ e.remove(); e.style.visibility = ''; });
+      var avail = Math.abs(base.x2 - base.x1) - 2 * EDGE;
+      var width = function(v){ var cnt = v + (v < n ? 1 : 0), t = 0, i; for (i = 0; i < v; i++) t += ws[i]; return t + (v < n ? wm : 0) + GAP * Math.max(0, cnt - 1); };
+      v = Math.min(n, cap);
+      if (!lines) while (v > 0 && (width(v) > avail || v + (v < n ? 1 : 0) > cap)) v--;
+      for (j = 0; j < v; j++) items.push({ e:els[j], w:ws[j], idxs:[j], gi:lines ? j : 0, key:'d' + j });
+      if (v < n) items.push({ e:moreEl(n - v), w:wm, idxs:all.slice(v), gi:0, key:'m' });
+      var x = (base.x1 + base.x2) / 2 - width(v) / 2;
+      items.forEach(function(it){ put(it.e, x + it.w / 2, lines ? R.gs[it.gi].y1 : base.y1, it.gi, it.key, it.idxs); x += it.w + GAP; });
+    } else {
+      var availV = Math.abs(base.y2 - base.y1) - 2 * EDGE, fit = Math.max(1, Math.floor((availV + GAP) / SLOT));
+      var slots = lines ? n : Math.min(fit, cap);
+      v = n <= slots ? n : slots - 1;
+      for (j = 0; j < v; j++) items.push({ e:els[j], idxs:[j], gi:lines ? j : 0, key:'d' + j });
+      if (v < n) items.push({ e:moreEl(n - v), idxs:all.slice(v), gi:0, key:'m' });
+      var ym = (base.y1 + base.y2) / 2, cache = {};
+      items.forEach(function(it, k){
+        var y = ym + (k - (items.length - 1) / 2) * SLOT;
+        var pts = cache[it.gi] || (cache[it.gi] = sample(R.gs[it.gi].d));
+        put(it.e, xAt(pts, y), y, it.gi, it.key, it.idxs);
+      });
+    }
+  }
+
+  /* ── Карточка документа и список ── */
+  function viaHtml(v){
+    return '<div class="cd-via"><i style="background:' + esc(v.a.color) + '"></i>' + esc(v.a.role || '') + '<b>' + (v.both ? '↔' : '→') + '</b>' +
+      '<i style="background:' + esc(v.b.color) + '"></i>' + esc(v.b.role || '') + '</div>';
+  }
+  function listHtml(docs, dark){
+    return '<div class="cd-list">' + docs.map(function(d){
+      var url = safeUrl(d.url), desc = String(d.desc || '').trim();
+      return '<div class="cd-li"><button type="button" class="cd-li-btn" aria-expanded="false">' + icon(d.type, dark) +
+        '<span class="cd-li-t">' + esc(title(d)) + '</span>' + CHEV + '</button><div class="cd-li-more">' +
+        (desc ? '<div class="cd-li-desc">' + esc(desc) + '</div>' : (url ? '' : L('<div class="cd-li-desc">Описания нет.</div>', '<div class="cd-li-desc">No description.</div>'))) +
+        (url ? linkHtml('cd-ext', url, L('Открыть · ', 'Open · ') + esc(source(url)) + ' ' + LINK) : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  var pop = null, popAnchor = null, popKey = '', raf = 0;
+  function ensure(){
+    if (!document.getElementById('cd-css')) {
+      var s = document.createElement('style'); s.id = 'cd-css'; s.textContent = CSS;
+      (document.head || document.documentElement).appendChild(s);
+    }
+    if (!pop && document.body) {
+      pop = document.createElement('div'); pop.className = 'cd-pop'; pop.setAttribute('role', 'dialog');
+      document.body.appendChild(pop);
+    }
+  }
+  function show(anchor, html, label){
+    ensure();
+    if (popAnchor && popAnchor !== anchor) release(popAnchor);
+    pop.innerHTML = html; pop.setAttribute('aria-label', label);
+    popAnchor = anchor; popKey = anchor.getAttribute('data-cdk') || '';
+    anchor.classList.add('on');
+    if (anchor.__g) anchor.__g.forEach(function(g){ if (g) g.classList.add('hot'); });
+    position(); pop.classList.add('open');
+    cancelAnimationFrame(raf);
+    (function tick(){ if (!popAnchor) return; position(); raf = requestAnimationFrame(tick); })();
+  }
+  function openDoc(anchor, d, via, dark){
+    var c = tcolor(d.type, dark), url = safeUrl(d.url), desc = String(d.desc || '').trim();
+    show(anchor,
+      '<div class="cd-bar" style="background:' + c + L('"></div><div class="cd-head"><button type="button" class="cd-x" aria-label="Закрыть">', '"></div><div class="cd-head"><button type="button" class="cd-x" aria-label="Close">') + XSVG + '</button>' +
+      '<span class="cd-ty" style="color:' + c + ';background:' + ha(c, dark ? .16 : .12) + '">' + icon(d.type, dark) + TYPES[ty(d.type)].name + '</span>' +
+      '<div class="cd-title">' + esc(title(d)) + '</div>' + viaHtml(via) + '</div>' +
+      (desc ? '<div class="cd-body">' + esc(desc) + '</div>' : '') +
+      (url ? linkHtml('cd-open', url, L('Открыть документ<span class="cd-src">', 'Open document<span class="cd-src">') + esc(source(url)) + ' ' + LINK + '</span>')
+           : '<div class="cd-nolink">' + (desc ? L('Ссылки нет — только описание.', 'No link — description only.') : L('Ни описания, ни ссылки пока нет.', 'No description or link yet.')) + '</div>'),
+      title(d));
+  }
+  function openList(anchor, docs, via, dark){
+    show(anchor,
+      L('<div class="cd-head"><button type="button" class="cd-x" aria-label="Закрыть">', '<div class="cd-head"><button type="button" class="cd-x" aria-label="Close">') + XSVG + '</button>' +
+      '<div class="cd-title">' + docWord(docs.length) + '</div>' + viaHtml(via) + '</div>' +
+      '<div class="cd-body cd-listbody">' + listHtml(docs, dark) + '</div>', L('Документы на связи', 'Documents on the link'));
+  }
+  function position(){
+    if (!popAnchor || !pop) return;
+    if (!document.body.contains(popAnchor)) { close(); return; }
+    if (window.innerWidth <= 560) { pop.style.left = ''; pop.style.top = ''; return; }
+    var r = popAnchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, m = 16;
+    var left = r.right + 12, top = r.top + r.height / 2 - ph / 2;
+    if (left + pw > window.innerWidth - m) left = r.left - 12 - pw;
+    if (left < m) {
+      left = Math.min(Math.max(m, r.left + r.width / 2 - pw / 2), window.innerWidth - m - pw);
+      top = r.bottom + 10;
+      if (top + ph > window.innerHeight - m) top = r.top - 10 - ph;
+    }
+    top = Math.min(Math.max(m, top), window.innerHeight - m - ph);
+    pop.style.left = Math.round(left) + 'px'; pop.style.top = Math.round(top) + 'px';
+  }
+  function release(a){
+    a.classList.remove('on');
+    if (a.__g && !(a.matches && a.matches(':hover'))) a.__g.forEach(function(g){ if (g) g.classList.remove('hot'); });
+  }
+  function close(){
+    if (popAnchor) release(popAnchor);
+    popAnchor = null; popKey = '';
+    cancelAnimationFrame(raf);
+    if (pop) pop.classList.remove('open');
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var li = t.closest('.cd-li-btn');
+    if (li) {
+      var it = li.parentNode; it.classList.toggle('open');
+      li.setAttribute('aria-expanded', it.classList.contains('open') ? 'true' : 'false');
+      return;
+    }
+    var a = t.closest('a.cd-open, a.cd-ext');
+    if (a) {
+      /* В хабе такие ссылки уже открывает его общий обработчик. */
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      openLink(a.getAttribute('href'), e.altKey);
+      return;
+    }
+    if (t.closest('.cd-x')) { close(); return; }
+    if (popAnchor && pop && !pop.contains(t)) close();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && popAnchor) close(); });
+
+  ensure();
+  window.__chartDocs = {
+    TYPES:TYPES, VIEWS:VIEWS, esc:esc, ha:ha, ty:ty, tcolor:tcolor, icon:icon, docWord:docWord, docsOf:docsOf,
+    view:view, source:source, safeUrl:safeUrl, openLink:openLink, chipHtml:chipHtml, chipW:chipW,
+    drawConns:drawConns, listHtml:listHtml, close:close, ensure:ensure
+  };
+  return window.__chartDocs;
+}
+/* ══ chartDocsKit:end ══ */
+const DK = chartDocsKit();
+
+function init() {
+  NODES.forEach(function(d) {
+    const isGroup = d.kind === 'group';
+    const el = document.createElement('div');
+    el.className = isGroup ? 'onode onode-group' : 'onode';
+    el.id = d.id;
+    el.style.left = d.x + 'px';
+    el.style.top = d.y + 'px';
+    el.style.setProperty('--nc', d.color);
+    const c1 = ha(d.color, .5);
+    const c2 = ha(d.color, .93);
+    const light = isLightColor(d.color);
+    const roleColor = light ? '#1a1a1a' : '#fff';
+    const deptColor = light ? 'rgba(0,0,0,.62)' : 'rgba(255,255,255,.7)';
+    const arrBg = light ? 'rgba(0,0,0,.1)' : 'rgba(255,255,255,.2)';
+    const arrStroke = light ? '#1a1a1a' : '#fff';
+    const subtitle = isGroup ? esc(d.dept || '') : (esc(d.dept || '') + ' \u00B7 <bdi>' + esc(d.sched || '') + '</bdi>');
+    const subHtml = subtitle.trim() ? '<div class="on-dept" style="color:' + deptColor + '">' + subtitle + '</div>' : '';
+    /* Группа без описания и без документов раскрывать нечем — она просто шапка. */
+    const nDocs = DK.docsOf(d).length;
+    const expandable = !(isGroup && !d.desc && !nDocs);
+    const arrHtml = expandable ? '<div class="on-arr" style="background:' + arrBg + '"><svg viewBox="0 0 8 8" fill="none"><path d="M2 1.5l3.5 3L2 7" stroke="' + arrStroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' : '';
+    if (!expandable) el.classList.add('onode-static');
+    const centerText = isGroup && !d.dept && !expandable;
+    el.innerHTML =
+      '<div class="on-head" style="background:linear-gradient(135deg,' + c1 + ',' + c2 + ')">' +
+      '<div class="on-texts"' + (centerText ? ' style="text-align:center"' : '') + '><div class="on-role" style="color:' + roleColor + '">' + esc(d.role) + '</div>' +
+      subHtml + '</div>' + DK.chipHtml(nDocs, light) + arrHtml +
+      '</div>';
+    if (isGroup) el.style.width = (d.w || groupCardWidth(d.role, expandable, nDocs)) + 'px';
+    if (expandable) el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openNode(d.id);
+    });
+    stage.appendChild(el);
+  });
+
+  /* Размеры карточек известны только после отрисовки: группа шире
+     обычной, а блок с длинным названием выше — иначе холст обрежет
+     край. Поэтому сначала рисуем, потом считаем границы. */
+  const padX = 40, padTop = 16, padBottom = 40;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  NODES.forEach(function(d) {
+    const el = document.getElementById(d.id);
+    const w = (el && el.offsetWidth) || 200, h = (el && el.offsetHeight) || 70;
+    if (d.x < minX) minX = d.x;
+    if (d.y < minY) minY = d.y;
+    if (d.x + w > maxX) maxX = d.x + w;
+    if (d.y + h > maxY) maxY = d.y + h;
+  });
+  W = maxX - minX + padX * 2;
+  H = maxY - minY + padTop + padBottom;
+  stage.style.width = W + 'px';
+  stage.style.height = H + 'px';
+  NODES = NODES.map(function(n){
+    return Object.assign({}, n, {x: n.x - minX + padX, y: n.y - minY + padTop});
+  });
+  NODES.forEach(function(d) {
+    const el = document.getElementById(d.id);
+    if (el) { el.style.left = d.x + 'px'; el.style.top = d.y + 'px'; }
+  });
+
+  drawLines();
+  setTimeout(function() {
+    fitV();
+    const hint = document.getElementById('hdr-tip');
+    if (hint) {
+      hint.style.opacity = '1';
+      setTimeout(function(){ hint.style.opacity = '0'; }, 3500);
+    }
+  }, 100);
+}
+
+function openNode(id) {
+  if (activeId === id) { closeDP(); return; }
+  document.querySelectorAll('.onode.active').forEach(function(n){ n.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  activeId = id;
+  const d = NODES.find(function(n){ return n.id === id; });
+  if (!d) return;
+  document.getElementById('dp-bar').style.background = d.color;
+  document.getElementById('dp-role').textContent = d.role;
+  document.getElementById('dp-dept').textContent = d.dept;
+  document.getElementById('dp-sd').style.background = d.color;
+  document.getElementById('dp-st').innerHTML = esc(L('График ', 'Hours ')) + '<bdi>' + esc(d.sched || '') + '</bdi>';
+  document.getElementById('dp-sched-box').style.display = d.kind === 'group' ? 'none' : 'inline-flex';
+
+  const empSlb = document.getElementById('dp-slb-emps');
+  const empDiv = document.getElementById('dp-emps');
+  const dutSlb = document.getElementById('dp-slb-duties');
+  const docs = DK.docsOf(d);
+  DK.close();
+  document.getElementById('dp-slb-docs').style.display = docs.length ? 'block' : 'none';
+  document.getElementById('dp-slb-docs').textContent = L('Документы · ', 'Documents · ') + docs.length;
+  document.getElementById('dp-docs').innerHTML = docs.length
+    ? DK.listHtml(docs, window.matchMedia('(prefers-color-scheme:dark)').matches) : '';
+
+  if (d.kind === 'group') {
+    /* Группа с одними документами раскрывается без пустого «Описания». */
+    dutSlb.textContent = L('Описание', 'Description');
+    dutSlb.style.display = d.desc || !docs.length ? 'block' : 'none';
+    document.getElementById('dp-duties').innerHTML = d.desc
+      ? '<div class="dp-desc">' + esc(d.desc) + '</div>'
+      : (docs.length ? '' : '<div class="dp-none">—</div>');
+    empSlb.style.display = 'none';
+    empDiv.innerHTML = '';
+    posDP(id);
+    document.getElementById('dp').classList.add('open');
+    drawLines();
+    return;
+  }
+
+  dutSlb.textContent = L('Обязанности', 'Responsibilities');
+  dutSlb.style.display = 'block';
+  document.getElementById('dp-duties').innerHTML = d.duties && d.duties.length
+    ? d.duties.map(function(t){
+        return '<div class="dp-duty"><span class="dp-dd" style="background:' + esc(d.color) + '"></span>' + esc(t) + '</div>';
+      }).join('')
+    : '<div class="dp-none">—</div>';
+
+  if (d.emps === null || d.emps === undefined) {
+    empSlb.style.display = 'none';
+    empDiv.innerHTML = '';
+  } else {
+    empSlb.style.display = 'block';
+    empDiv.innerHTML = d.emps.length === 0
+      ? L('<div class="dp-none">Список уточняется</div>', '<div class="dp-none">List to be confirmed</div>')
+      : d.emps.slice().sort(function(a, b){ return (a.name || '').localeCompare(b.name || '', 'ru'); }).map(function(e) {
+          const ini = (e.name || '').split(' ').map(function(w){ return w[0] || ''; }).join('').slice(0,2).toUpperCase();
+          const avHtml = e.avatar ? '<img src="' + esc(e.avatar) + '" alt="">' : ini;
+          const loginHtml = e.login ? '<div class="dp-eid"><img class="login-ic" src="' + LOGIN + '" alt=""><bdi>' + esc(e.login) + '</bdi></div>' : '';
+          return '<div class="dp-emp"><div class="dp-av" style="background:' + ha(d.color, .13) + ';color:' + esc(d.color) + '">' + avHtml + '</div>' +
+                 '<div><div class="dp-en">' + esc(e.name || '') + '</div>' + loginHtml + '</div></div>';
+        }).join('');
+  }
+  posDP(id);
+  document.getElementById('dp').classList.add('open');
+  drawLines();
+}
+
+function posDP(id) {
+  const d = NODES.find(function(n){ return n.id === id; });
+  if (!d) return;
+  const MARGIN = 24;                    /* тень панели не должна упираться в край окна */
+  const r = body.getBoundingClientRect();
+  const el = document.getElementById(id);
+  const cw = (el && el.offsetWidth) || 200;
+  const nx = (d.x + cw) * zoom + vx + r.left;
+  const ny = d.y * zoom + vy + r.top;
+  let left = nx + 12;
+  if (left + 320 > window.innerWidth - MARGIN) left = Math.max(MARGIN, nx - cw * zoom - 328);
+  left = Math.max(MARGIN, left);
+  const dp = document.getElementById('dp');
+  /* Высоту ограничиваем окном: длинный список прокручивается внутри
+     .dp-body, а не выезжает за экран. */
+  dp.style.maxHeight = Math.max(160, window.innerHeight - MARGIN * 2) + 'px';
+  dp.style.left = left + 'px';
+  const top = Math.max(r.top + 8, MARGIN, ny);
+  dp.style.top = top + 'px';
+  const h = dp.offsetHeight;
+  if (top + h > window.innerHeight - MARGIN) {
+    dp.style.top = Math.max(MARGIN, window.innerHeight - MARGIN - h) + 'px';
+  }
+}
+
+function closeDP() {
+  document.getElementById('dp').classList.remove('open');
+  document.querySelectorAll('.onode.active').forEach(function(n){ n.classList.remove('active'); });
+  activeId = null;
+  drawLines();
+}
+
+body.addEventListener('click', function(e) {
+  if (!e.target.closest('.onode') && !e.target.closest('.dp')) closeDP();
+});
+
+function nbox(id) {
+  const el = document.getElementById(id);
+  const d = NODES.find(function(n){ return n.id === id; });
+  if (!el || !d) return null;
+  return {cx: d.x + el.offsetWidth / 2, l: d.x, r: d.x + el.offsetWidth, top: d.y, bot: d.y + el.offsetHeight};
+}
+
+/* Та же геометрия линий, что в редакторе: блоки на одном уровне
+   соединяет прямая горизонталь. */
+function connGeom(p,ch){
+  var t=Math.max(p.top,ch.top),b=Math.min(p.bot,ch.bot);
+  if(b>t){
+    var y=Math.round((t+b)/2),ltr=p.cx<=ch.cx;
+    var x1=ltr?p.r:p.l,x2=ltr?ch.l:ch.r;
+    return{d:'M'+x1+','+y+' L'+x2+','+y,x1:x1,y1:y,x2:x2,y2:y};
+  }
+  var down=ch.top>=p.bot,y1=down?p.bot:p.top,y2=down?ch.top:ch.bot;
+  if(Math.abs(p.cx-ch.cx)<1)return{d:'M'+p.cx+','+y1+' L'+p.cx+','+y2,x1:p.cx,y1:y1,x2:p.cx,y2:y2};
+  var m=(y1+y2)/2;
+  return{d:'M'+p.cx+','+y1+' C'+p.cx+','+m+' '+ch.cx+','+m+' '+ch.cx+','+y2,x1:p.cx,y1:y1,x2:ch.cx,y2:y2};
+}
+
+function drawLines() {
+  const svg = document.getElementById('svg-lines');
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  const dark = window.matchMedia('(prefers-color-scheme:dark)').matches;
+  /* Линии и баблы документов — общий chartDocsKit, как в редакторе. */
+  DK.drawConns({
+    svg: svg, layer: document.getElementById('cd-layer'), conns: CONNS, uid: 'v', dark: dark,
+    connGeom: connGeom, settings: SETTINGS, activeId: activeId, box: nbox,
+    defStroke: dark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.15)',
+    node: function(id){ return NODES.find(function(n){ return n.id === id; }); }
+  });
+}
+
+let rf;
+function sd() {
+  cancelAnimationFrame(rf);
+  rf = requestAnimationFrame(drawLines);
+}
+window.addEventListener('resize', sd);
+/* Открыли скрытой — размеры карточек нулевые; перерисуем, когда появится. */
+if (window.ResizeObserver) new ResizeObserver(sd).observe(document.getElementById('body'));
+
+/* Просмотрщик выгруженных схем: файл читается локально,
+   ничего никуда не отправляется. */
+function showChart(title, nodesObj, connsArr, settings) {
+  NODES = Object.values(nodesObj || {});
+  CONNS = connsArr || [];
+  SETTINGS = settings || {};
+  if (!NODES.length) { fail(L('В файле нет ни одного блока', 'The file has no blocks')); return; }
+  document.title = title + ' — Studio';
+  document.getElementById('hdr-title').textContent = title;
+  document.getElementById('err-view').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  init();
+}
+
+function fail(msg) {
+  const err = document.getElementById('err-view');
+  err.style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('err-sub').textContent = msg;
+}
+
+function openFile(file) {
+  const rd = new FileReader();
+  rd.onload = function() {
+    let data;
+    try { data = JSON.parse(rd.result); }
+    catch (e) { fail(L('Файл не читается как JSON', 'The file can\'t be read as JSON')); return; }
+
+    /* поддерживаем и одиночную выгрузку, и резервную копию */
+    let rec = null;
+    if (data && data.doc && data.doc.nodes) rec = data;
+    else if (data && Array.isArray(data.docs)) {
+      rec = data.docs.filter(function(d){ return d.kind !== 'hub' && d.doc && d.doc.nodes; })[0];
+      if (!rec) { fail(L('В резервной копии нет ни одной схемы', 'The backup has no charts')); return; }
+    } else if (data && data.nodes) {
+      rec = {title: L('Схема', 'Chart'), doc: data};
+    }
+    if (!rec) { fail(L('Это не файл схемы Studio', 'This is not a Studio chart file')); return; }
+    showChart(rec.title || L('Схема', 'Chart'), rec.doc.nodes, rec.doc.conns, rec.doc.settings);
+  };
+  rd.readAsText(file);
+}
+
+document.getElementById('file-in').addEventListener('change', function(e) {
+  const f = e.target.files[0];
+  if (f) openFile(f);
+  e.target.value = '';
+});
+
+['dragenter', 'dragover'].forEach(function(ev) {
+  document.addEventListener(ev, function(e) { e.preventDefault(); document.body.classList.add('drag-on'); });
+});
+['dragleave', 'drop'].forEach(function(ev) {
+  document.addEventListener(ev, function(e) {
+    e.preventDefault();
+    if (ev === 'dragleave' && e.relatedTarget) return;
+    document.body.classList.remove('drag-on');
+  });
+});
+document.addEventListener('drop', function(e) {
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) openFile(f);
+});
+</script>
+</body>
+</html>

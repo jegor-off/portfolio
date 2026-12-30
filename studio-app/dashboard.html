@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<!-- Studio · Copyright (C) 2026 · AGPL v3.0 · https://github.com/jegor-off/portfolio/blob/main/studio-app/LICENSE -->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="lang.js?v=dev"></script>
+<title>Studio — мои документы</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0efeb;--surface:#fff;--s2:#f5f4f1;
+  --b1:rgba(0,0,0,.07);--b2:rgba(0,0,0,.13);
+  --t1:#111;--t2:#555;--t3:#999;
+  --accent:var(--accent);--accent2:#5850c8;
+  --danger:#dc2626;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1d2125;--surface:#252a2f;--s2:#2c3138;
+    --b1:rgba(255,255,255,.07);--b2:rgba(255,255,255,.13);
+    --t1:#e6e4de;--t2:#9a9790;--t3:#5a5855;
+  }
+}
+html,body{height:100%;font-family:"Inter Tight",system-ui,sans-serif;background:var(--bg);color:var(--t1)}
+a{text-decoration:none;color:inherit}
+
+.nav{height:54px;display:flex;align-items:center;padding:0 28px;gap:12px;background:var(--surface);border-bottom:1px solid var(--b1);position:sticky;top:0;z-index:50}
+.nav-logo{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:-.02em}
+.nav-logo-icon{width:28px;height:28px;border-radius:4px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:14px;height:14px}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.store-note{font-size:11.5px;color:var(--t3);padding:4px 10px;border:1px solid var(--b1);border-radius:20px;background:var(--s2);white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:4px;font-size:12.5px;font-weight:600;border:1px solid var(--b2);background:var(--surface);color:var(--t1);cursor:pointer;transition:background .12s;font-family:"Inter Tight",sans-serif}
+.btn:hover{background:var(--s2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent2)}
+.btn svg{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.page-title{font-weight:700}
+
+/* выбор: схема или страница */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:28px}
+.pk{display:flex;flex-direction:column;padding:24px;border-radius:5px;background:var(--surface);border:1px solid var(--b1)}
+.pk h2{font-size:clamp(26px,2.5vw,40px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.pk p{margin:10px 0 18px;max-width:30em;font-size:16px;line-height:1.4;color:var(--t2)}
+.pk .btn{align-self:flex-start;padding:10px 16px;font-size:15px}
+.ex-l{margin:26px 0 10px;font-size:14px;color:var(--t2)}
+.exs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.ex{display:block;padding:0;border:1px solid var(--b1);border-radius:5px;overflow:hidden;background:var(--s2);color:var(--t1);font:500 15px/1.25 "Inter Tight",sans-serif;text-align:start;cursor:pointer;transition:border-color .15s}
+.ex:hover{border-color:var(--b3)}
+.ex .pv{height:clamp(130px,13vw,210px)}
+.ex b{display:block;padding:11px 13px 12px;background:var(--surface);border-top:1px solid var(--b1);font-weight:500}
+.has-docs .ex .pv{height:96px}
+
+/* рисунок документа */
+.pv{overflow:hidden;background:var(--s2);pointer-events:none}
+.pv svg{display:block;width:100%;height:100%;padding:12px}
+.hp{height:100%;margin:0 12px;padding:14px 14px 0;transform:translateY(12px);background:var(--surface);border-radius:5px 5px 0 0;box-shadow:0 0 0 1px var(--b1);display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.hp>*{flex-shrink:0}
+.hp-t{font-size:14px;font-weight:700;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t1)}
+.hp-s{display:flex;gap:5px;padding-inline-start:7px;border-inline-start:3px solid var(--c)}
+.hp-s i{display:block;background:var(--s3);border-radius:3px}
+.hp-tiles i{flex:1;height:24px}
+.hp-table,.hp-content{flex-direction:column}
+.hp-table i,.hp-content i{height:5px}
+.hp-content i:nth-child(even){width:70%}
+.hp-contacts i{width:20px;height:20px;border-radius:50%}
+.hp-charts{justify-content:center;flex-wrap:wrap}
+.hp-charts i{width:26%;height:9px;background:var(--c);opacity:.75}
+.hp-charts i:first-child{margin-inline:37%}
+
+/* документы */
+.docs{margin-top:64px}
+.docs-h{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:18px}
+.docs-h h2,.how h2{font-size:clamp(26px,2.5vw,40px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.seg{display:inline-flex;border:1px solid var(--b2);border-radius:5px;overflow:hidden}
+.seg button{padding:8px 14px;font:500 14px "Inter Tight",sans-serif;background:var(--surface);color:var(--t2);border:0;cursor:pointer}
+.seg button+button{border-inline-start:1px solid var(--b2)}
+.seg .count{opacity:.7}
+.find{margin-inline-start:auto;width:240px;padding:9px 12px;border:1px solid var(--b2);border-radius:5px;background:var(--surface);color:var(--t1);font:400 15px "Inter Tight",sans-serif}
+.none{font-size:16px;color:var(--t2)}
+.keep{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;font-size:14px;color:var(--t2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px}
+.diag-card{position:relative;border:1px solid var(--b1);border-radius:5px;overflow:hidden;background:var(--surface);transition:border-color .15s}
+.diag-card:hover{border-color:var(--b3)}
+.diag-card .pv{height:150px;border-bottom:1px solid var(--b1)}
+.card-body{padding:13px 14px 10px}
+.card-title{display:block;font-size:16px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-title::after{content:"";position:absolute;inset:0}
+.card-meta{margin-top:3px;font-size:13px;color:var(--t3)}
+.card-actions{position:relative;z-index:1;display:inline-flex;gap:2px;margin:8px 0 0 -8px}
+.card-act-btn{width:34px;height:34px;border:0;border-radius:5px;background:none;color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.card-act-btn:hover{background:var(--s2);color:var(--t1)}
+.card-act-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.card-act-btn.del:hover{color:var(--danger)}
+
+/* как пользоваться */
+.how{margin-top:72px}
+.how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(20px,3vw,56px);margin-top:22px;list-style:none}
+.how li{padding-top:14px;border-top:1px solid var(--b2)}
+.how h3{font-size:19px;font-weight:700;letter-spacing:-.035em}
+.how p{margin-top:6px;max-width:26em;font-size:16px;line-height:1.4;color:var(--t2)}
+
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-ov.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--b2);border-radius:6px;width:100%;max-width:400px;padding:24px;box-shadow:0 16px 60px rgba(0,0,0,.2)}
+.modal-title{font-size:15px;font-weight:700;margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--t2);margin-bottom:20px;line-height:1.5}
+.modal-input{width:100%;padding:9px 12px;border:1px solid var(--b2);border-radius:4px;background:var(--s2);color:var(--t1);font-family:"Inter Tight",sans-serif;font-size:13.5px;outline:none;margin-bottom:16px;transition:border-color .15s}
+.modal-input:focus{border-color:var(--accent2)}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--t1);color:var(--bg);padding:9px 18px;border-radius:5px;font-size:12.5px;font-weight:500;z-index:999;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:90vw}
+.toast.show{opacity:1}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+@media(max-width:640px){
+  .nav{padding:0 14px}
+  .nav-logo{font-size:12.5px}
+  .main{padding:20px 14px}
+  .grid,.pick,.how ol{grid-template-columns:1fr}
+  .pk{padding:18px}
+  .find{margin:0;width:100%}
+}
+</style>
+<link rel="stylesheet" href="theme.css?v=dev">
+</head>
+<body>
+
+<div id="app-view">
+  <nav class="nav">
+    <div class="nav-logo"><a href="../../">Egor Dziuban</a><a href="./"><b>Studio</b></a></div>
+    <div class="nav-right">
+      <button class="btn" onclick="document.getElementById('file-in').click()" title="Открыть .json со схемой, страницей или резервной копией">
+        <svg viewBox="0 0 24 24"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/><path d="m7 8 5-5 5 5M12 3v12"/></svg>
+        Импорт
+      </button>
+    </div>
+  </nav>
+
+  <main class="main" id="main"></main>
+</div>
+
+<div class="modal-ov" id="rename-modal">
+  <div class="modal">
+    <div class="modal-title">Переименовать</div>
+    <div class="modal-sub">Введите новое название</div>
+    <input class="modal-input" id="rename-input" type="text" placeholder="Название" maxlength="80">
+    <div class="modal-btns">
+      <button class="btn" onclick="closeRename()">Отмена</button>
+      <button class="btn primary" onclick="confirmRename()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file-in" accept=".json,application/json" style="display:none">
+<div class="toast" id="toast"></div>
+
+<script src="examples.js?v=dev"></script>
+<script>
+
+/* English for the static markup above (see lang.js) */
+STUDIO_I18N.apply({
+  "Studio — мои документы": "Studio — my documents",
+  "Импорт": "Import",
+  "Переименовать": "Rename",
+  "Введите новое название": "Enter a new name",
+  "Отмена": "Cancel",
+  "Сохранить": "Save",
+  "Открыть .json со схемой, страницей или резервной копией": "Open a .json with a chart, page or backup",
+  "Название": "Name"
+});
+(function(){ var nr = document.querySelector('.nav-right'); nr.insertBefore(STUDIO_I18N.switcher(), nr.firstChild); })();
+/* ═══ Локальное хранилище ══════════════════════════════════
+   Документы лежат в localStorage этого браузера: индекс
+   отдельно от тел, чтобы список открывался без разбора всего.
+   Наружу ничего не уходит — обмен и бэкапы идут файлами. */
+const LS_INDEX = 'studio:index';
+const LS_DOC = 'studio:doc:';
+
+function lsRead(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch (e) { return fallback; }
+}
+function lsWrite(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (e) { return false; }
+}
+function docIndex() { const ix = lsRead(LS_INDEX, []); return Array.isArray(ix) ? ix : []; }
+function docBody(id) { return lsRead(LS_DOC + id, null); }
+function newId() { return 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+function putDoc(id, docKind, title, body) {
+  if (!lsWrite(LS_DOC + id, body)) {
+    toast(L('Не хватает места в браузере — выгрузите резервную копию и удалите лишнее', 'Not enough browser storage — download a backup and delete what you don\'t need'));
+    return false;
+  }
+  const ix = docIndex(), now = Date.now();
+  const row = ix.filter(function (d) { return d.id === id; })[0];
+  if (row) { row.title = title; row.updated = now; }
+  else ix.unshift({ id: id, kind: docKind, title: title, created: now, updated: now });
+  return lsWrite(LS_INDEX, ix);
+}
+function dropDoc(id) {
+  try { localStorage.removeItem(LS_DOC + id); } catch (e) {}
+  lsWrite(LS_INDEX, docIndex().filter(function (d) { return d.id !== id; }));
+}
+
+let docs = [];
+let show = 'all';
+let query = '';
+let renameId = null;
+const $ = function (id) { return document.getElementById(id); };
+const PLUS = '<svg viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg>';
+
+/* ═══ Страница ═══════════════════════════════════════════ */
+function example(id, label) {
+  const x = STUDIO_EXAMPLES.filter(function (e) { return e.id === id; })[0];
+  return '<button class="ex" type="button" data-ex="' + id + '">' + preview(x.kind, x.doc) + '<b>' + esc(label) + '</b></button>';
+}
+function step(title, text) { return '<li><h3>' + title + '</h3><p>' + text + '</p></li>'; }
+
+$('main').innerHTML =
+  '<h1 class="page-title">' + L('Что будем делать?', 'What are you making?') + '</h1>' +
+  '<div class="pick">' +
+    '<section class="pk"><h2>' + L('Схема', 'Org chart') + '</h2><p>' +
+      L('Кто за что отвечает и кто кому подчиняется: карточки, линии и документы между ними.', 'Who does what and who reports to whom: cards, lines and the documents between them.') + '</p>' +
+      '<button class="btn primary" type="button" data-new="charts">' + PLUS + L('Новая схема', 'New chart') + '</button>' +
+      '<div class="ex-l">' + L('Или начните с примера', 'Or start from an example') + '</div><div class="exs">' +
+      example('team', L('Структура команды', 'Team structure')) + example('path', L('Путь проекта', 'Project steps')) + '</div></section>' +
+    '<section class="pk"><h2>' + L('Страница команды', 'Team page') + '</h2><p>' +
+      L('Ссылки, контакты, таблицы и ответы на частые вопросы в одном месте.', 'Links, contacts, tables and answers to common questions in one place.') + '</p>' +
+      '<button class="btn primary" type="button" data-new="hubs">' + PLUS + L('Новая страница', 'New page') + '</button>' +
+      '<div class="ex-l">' + L('Или начните с примера', 'Or start from an example') + '</div><div class="exs">' +
+      example('page', L('О команде', 'About the team')) + example('week', L('Первая неделя', 'First week')) + '</div></section>' +
+  '</div>' +
+  '<section class="docs"><div class="docs-h"><h2>' + L('Ваши документы', 'Your documents') + '</h2>' +
+    '<div class="seg" id="seg" role="group" aria-label="' + L('Ваши документы', 'Your documents') + '"></div>' +
+    '<input class="find" id="find" type="search" placeholder="' + L('Найти документ', 'Find a document') + '" aria-label="' + L('Найти документ', 'Find a document') + '"></div>' +
+    '<p class="none" id="none"></p><div class="grid" id="grid"></div>' +
+    '<div class="keep" id="keep"><span id="store-note"></span><button class="btn" type="button" onclick="exportAll()">' + L('Скачать резервную копию', 'Download a backup') + '</button></div></section>' +
+  '<section class="how"><h2>' + L('Как это работает', 'How it works') + '</h2><ol>' +
+    step(L('Откройте пример или начните с нуля', 'Open an example or start blank'), L('Пример копируется в ваши документы, поэтому меняйте в нём что угодно.', 'The example is copied to your documents, so change anything you like.')) +
+    step(L('Нажимайте и правьте', 'Click and edit'), L('Нажмите на карточку или блок, чтобы изменить текст, цвет и людей. Всё сохраняется само.', 'Click a card or a block to change its text, color and people. Everything saves itself.')) +
+    step(L('Выгрузите готовое', 'Export the result'), L('Получится один HTML-файл. Его можно открыть отдельно или вставить в вики, например в Confluence.', 'You get one HTML file. Open it on its own or put it into a wiki such as Confluence.')) +
+  '</ol></section>';
+
+function loadAll() {
+  docs = docIndex().slice().sort(function (a, b) { return b.updated - a.updated; }).map(function (row) {
+    return { id: row.id, kind: row.kind === 'hub' ? 'hub' : 'chart', title: row.title, updated: row.updated, doc: docBody(row.id) };
+  }).filter(function (d) { return d.doc; });   /* тело потерялось — строку не показываем */
+  showStoreNote();
+  render();
+}
+
+/* Сколько места занято — чтобы переполнение не стало сюрпризом. */
+function showStoreNote() {
+  let bytes = 0;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf('studio:') === 0) bytes += (localStorage.getItem(k) || '').length;
+    }
+  } catch (e) { return; }
+  $('store-note').textContent = L('Документы хранятся только в этом браузере, занято ', 'Documents are kept only in this browser, space used: ') + (bytes > 1048576
+    ? (bytes / 1048576).toFixed(1) + L(' МБ', ' MB') : Math.max(1, Math.round(bytes / 1024)) + L(' КБ', ' KB'));
+}
+
+function act(name, label, path) {
+  return '<button class="card-act-btn' + (name === 'delete' ? ' del' : '') + '" type="button" data-act="' + name + '" title="' + label + '" aria-label="' + label + '"><svg viewBox="0 0 13 13"><path d="' + path + '"/></svg></button>';
+}
+const ACTS = act('rename', L('Переименовать', 'Rename'), 'M2 10l1.5-1.5 5-5L10 5l-5 5L3.5 11.5 2 10z') +
+  act('copy', L('Дублировать', 'Duplicate'), 'M4.5 4.5h6.5v6.5H4.5zM8.5 4.5V2H2v6.5h2.5') +
+  act('export', L('Выгрузить в файл', 'Export to file'), 'M2 9v2h9V9M6.5 1.5v6M4 5.5l2.5 2.5L9 5.5') +
+  act('delete', L('Удалить', 'Delete'), 'M2 3.5h9M5 3.5V2h3v1.5M4 3.5l.6 7.5h3.8l.6-7.5');
+
+function render() {
+  const n = { all: docs.length, chart: 0, hub: 0 };
+  docs.forEach(function (d) { n[d.kind]++; });
+  if (!n[show]) show = 'all';
+  $('main').classList.toggle('has-docs', !!n.all);
+  $('seg').hidden = !(n.chart && n.hub);
+  $('seg').style.display = n.chart && n.hub ? '' : 'none';
+  $('find').style.display = n.all > 5 ? '' : 'none';
+  $('keep').style.display = n.all ? '' : 'none';
+  $('seg').innerHTML = [['all', L('Все', 'All')], ['chart', L('Схемы', 'Charts')], ['hub', L('Страницы', 'Pages')]].map(function (o) {
+    return '<button type="button" data-show="' + o[0] + '" class="' + (show === o[0] ? 'on' : '') + '" aria-pressed="' + (show === o[0]) + '">' + o[1] + ' <span class="count">' + n[o[0]] + '</span></button>';
+  }).join('');
+  const q = n.all > 5 ? query.trim().toLowerCase() : '';
+  const list = docs.filter(function (d) { return (show === 'all' || d.kind === show) && String(d.title).toLowerCase().indexOf(q) >= 0; });
+  $('none').style.display = list.length ? 'none' : '';
+  $('none').textContent = n.all ? L('Ничего не найдено', 'Nothing found') : L('Здесь появится всё, что вы создадите или откроете из примеров.', 'Everything you create or open from the examples will appear here.');
+  $('grid').innerHTML = list.map(function (d) {
+    const date = new Date(d.updated).toLocaleDateString(STUDIO_I18N.lang, { day: 'numeric', month: 'short', year: 'numeric' });
+    const c = d.kind === 'hub' ? (d.doc.sections || []).length : Object.keys(d.doc.nodes || {}).length;
+    const size = d.kind === 'hub' ? c + ' ' + plural(c, L('секция', 'section'), L('секции', 'sections'), L('секций', 'sections'))
+      : c + ' ' + plural(c, L('блок', 'block'), L('блока', 'blocks'), L('блоков', 'blocks'));
+    return '<article class="diag-card" data-id="' + esc(d.id) + '">' + preview(d.kind, d.doc) + '<div class="card-body">' +
+      '<a class="card-title" href="' + pageOf(d.kind) + '?id=' + encodeURIComponent(d.id) + '">' + esc(d.title) + '</a>' +
+      '<div class="card-meta">' + (d.kind === 'hub' ? L('Страница', 'Page') : L('Схема', 'Chart')) + ' · ' + size + ' · ' + date + '</div>' +
+      '<div class="card-actions">' + ACTS + '</div></div></article>';
+  }).join('');
+}
+function pageOf(k) { return k === 'hub' ? 'hub.html' : 'editor.html'; }
+
+$('main').addEventListener('click', function (e) {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const D = b.dataset;
+  if (D.new) return createDoc(D.new);
+  if (D.ex) return openExample(D.ex);
+  if (D.show) { show = D.show; render(); document.querySelector('#seg .on').focus(); return; }
+  if (!D.act) return;
+  const id = b.closest('[data-id]').dataset.id, d = docs.filter(function (x) { return x.id === id; })[0];
+  if (D.act === 'export') exportOne(id);
+  if (D.act === 'rename') startRename(id, d.title);
+  if (D.act === 'copy' && putDoc(newId(), d.kind, d.title + L(' (копия)', ' (copy)'), d.doc)) { loadAll(); toast(L('Копия создана', 'Copy created')); }
+  if (D.act === 'delete') removeDoc(d.kind, id);
+});
+$('find').addEventListener('input', function (e) { query = e.target.value; render(); });
+
+/* ═══ Рисунок документа ══════════════════════════════════ */
+function preview(kind, doc) {
+  return '<div class="pv" aria-hidden="true">' + (kind === 'hub' ? hubPreview(doc) : chartPreview(Object.values(doc.nodes || {}), doc.conns || [])) + '</div>';
+}
+/* Страница: её заголовок и по строке на секцию, у каждого типа свой рисунок. */
+function hubPreview(doc) {
+  const h = doc.hero || {}, count = { tiles: 3, table: 3, content: 4, contacts: 4, charts: 4 };
+  return '<div class="hp"><div class="hp-t">' + esc([h.titleMain, h.titleAccent].filter(Boolean).join(' ') || L('Новая страница', 'New page')) + '</div>' +
+    (doc.sections || []).slice(0, 5).map(function (s) {
+      const t = count[s.type] ? s.type : 'tiles';
+      return '<div class="hp-s hp-' + t + '" style="--c:' + esc(s.accent || '#2b27c4') + '">' + '<i></i>'.repeat(count[t]) + '</div>';
+    }).join('') + '</div>';
+}
+function chartPreview(nodes, conns) {
+  if (!nodes.length) return '';
+  const w = function (n) { return Number(n.w) || 200; }, H = 62;
+  const x0 = Math.min.apply(null, nodes.map(function (n) { return n.x; })), y0 = Math.min.apply(null, nodes.map(function (n) { return n.y; }));
+  const x1 = Math.max.apply(null, nodes.map(function (n) { return n.x + w(n); })), y1 = Math.max.apply(null, nodes.map(function (n) { return n.y + H; }));
+  const by = {};
+  nodes.forEach(function (n) { by[n.id] = n; });
+  return '<svg viewBox="' + [x0, y0, x1 - x0, y1 - y0].join(' ') + '">' + conns.map(function (c) {
+    const a = by[c.from], b = by[c.to];
+    if (!a || !b) return '';
+    const ax = a.x + w(a) / 2, bx = b.x + w(b) / 2, down = b.y >= a.y, ay = down ? a.y + H : a.y, by2 = down ? b.y : b.y + H, m = (ay + by2) / 2;
+    return '<path d="M' + ax + ' ' + ay + 'C' + ax + ' ' + m + ' ' + bx + ' ' + m + ' ' + bx + ' ' + by2 + '" fill="none" stroke="var(--b3)" stroke-width="3"/>';
+  }).join('') + nodes.map(function (n) {
+    return '<rect x="' + n.x + '" y="' + n.y + '" width="' + w(n) + '" height="' + H + '" rx="13" fill="' + esc(n.color || '#2b27c4') + '"/>';
+  }).join('') + '</svg>';
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function plural(n, a, b, c) {
+  if (STUDIO_LANG !== 'ru') return STUDIO_I18N.plural(n, [a, b, c]);
+  const v = Math.abs(n) % 100;
+  const v1 = v % 10;
+  if (v > 10 && v < 20) return c;
+  if (v1 > 1 && v1 < 5) return b;
+  if (v1 === 1) return a;
+  return c;
+}
+
+function createDoc(k) {
+  const id = newId(), hub = k === 'hubs';
+  if (!putDoc(id, hub ? 'hub' : 'chart', hub ? L('Новая страница', 'New page') : L('Без названия', 'Untitled'), hub ? {} : {nodes: {}, conns: []})) return;
+  window.location.href = pageOf(hub ? 'hub' : 'chart') + '?id=' + id;
+}
+/* Пример открывается копией: сам он не меняется. */
+function openExample(key) {
+  const x = STUDIO_EXAMPLES.filter(function (e) { return e.id === key; })[0], id = newId();
+  if (putDoc(id, x.kind, x.title, x.doc)) window.location.href = pageOf(x.kind) + '?id=' + id;
+}
+
+function startRename(id, title) {
+  renameId = id;
+  document.getElementById('rename-input').value = title;
+  document.getElementById('rename-modal').classList.add('open');
+  setTimeout(function(){ document.getElementById('rename-input').focus(); }, 50);
+}
+function closeRename() {
+  document.getElementById('rename-modal').classList.remove('open');
+  renameId = null;
+}
+function confirmRename() {
+  const title = document.getElementById('rename-input').value.trim();
+  if (!title || !renameId) return;
+  const row = docIndex().filter(function(d){ return d.id === renameId; })[0];
+  const body = docBody(renameId);
+  if (row && body) putDoc(renameId, row.kind, title, body);
+  closeRename();
+  loadAll();
+  toast(L('Переименовано', 'Renamed'));
+}
+
+function removeDoc(k, id) {
+  const isHub = k === 'hub';
+  if (!confirm(isHub
+    ? L('Удалить страницу? Она есть только в этом браузере — восстановить можно будет лишь из файла.', 'Delete this page? It exists only in this browser — you could only restore it from a file.')
+    : L('Удалить схему? Она есть только в этом браузере — восстановить можно будет лишь из файла.', 'Delete this chart? It exists only in this browser — you could only restore it from a file.'))) return;
+  dropDoc(id);
+  loadAll();
+  toast(isHub ? L('Страница удалена', 'Page deleted') : L('Схема удалена', 'Chart deleted'));
+}
+
+/* ═══ Файлы ══════════════════════════════════════════════ */
+
+function slug(str) {
+  const map = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',
+    н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',
+    ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+  const out = String(str || '').toLowerCase().split('').map(function(c){
+    return map[c] !== undefined ? map[c] : c;
+  }).join('').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  return out || 'studio';
+}
+
+function download(name, text) {
+  const blob = new Blob([text], {type: 'application/json;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+
+/* Один документ — им удобно обмениваться. */
+function exportOne(id) {
+  const row = docIndex().filter(function(d){ return d.id === id; })[0];
+  const body = docBody(id);
+  if (!row || !body) { toast(L('Документ не найден', 'Document not found')); return; }
+  download(slug(row.title) + '.json', JSON.stringify(
+    {studio: 1, kind: row.kind, id: row.id, title: row.title, updated: row.updated, doc: body}, null, 2));
+  toast(L('Файл сохранён', 'File saved'));
+}
+
+/* Все документы разом — это и есть резервная копия. */
+function exportAll() {
+  const docs = docIndex().map(function(row) {
+    const body = docBody(row.id);
+    return body ? {kind: row.kind, id: row.id, title: row.title, updated: row.updated, doc: body} : null;
+  }).filter(Boolean);
+  if (!docs.length) { toast(L('Пока нечего сохранять', 'Nothing to save yet')); return; }
+  const stamp = new Date().toISOString().slice(0, 10);
+  download('studio-backup-' + stamp + '.json', JSON.stringify({studio: 1, docs: docs}, null, 2));
+  toast(L('Сохранено документов: ', 'Documents saved: ') + docs.length);
+}
+
+/* Принимает и одиночный документ, и полную резервную копию. */
+function importFile(file) {
+  const rd = new FileReader();
+  rd.onload = function() {
+    let data;
+    try { data = JSON.parse(rd.result); }
+    catch (e) { toast(L('Файл не читается как JSON', 'The file can\'t be read as JSON')); return; }
+    const items = data && Array.isArray(data.docs) ? data.docs
+                : (data && data.doc ? [data] : null);
+    if (!items) { toast(L('Это не файл Studio', 'This is not a Studio file')); return; }
+
+    /* Тот же документ обновляем, только если файл новее — тогда
+       повторный импорт одной и той же копии ничего не портит
+       и не плодит дубликаты. */
+    const known = {};
+    docIndex().forEach(function(d){ known[d.id] = d; });
+    let added = 0, updated = 0, skipped = 0;
+
+    items.forEach(function(it) {
+      if (!it || !it.doc) return;
+      const k = it.kind === 'hub' ? 'hub' : 'chart';
+      const title = it.title || L('Без названия', 'Untitled');
+      const prev = it.id ? known[it.id] : null;
+
+      if (!prev) {
+        const id = it.id || newId();
+        if (putDoc(id, k, title, it.doc)) { known[id] = {id: id, updated: it.updated || Date.now()}; added++; }
+        return;
+      }
+      if (!(it.updated && it.updated > prev.updated)) { skipped++; return; }
+      if (putDoc(it.id, k, title, it.doc)) { prev.updated = it.updated; updated++; }
+    });
+
+    loadAll();
+    const parts = [];
+    if (added) parts.push(L('добавлено ', 'added ') + added);
+    if (updated) parts.push(L('обновлено ', 'updated ') + updated);
+    if (skipped) parts.push(L('без изменений ', 'unchanged ') + skipped);
+    toast(parts.length ? parts.join(', ') : L('Ничего не изменилось', 'Nothing changed'));
+  };
+  rd.readAsText(file);
+}
+
+let toastT;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ el.classList.remove('show'); }, 3500);
+}
+
+document.getElementById('rename-modal').addEventListener('click', function(e) {
+  if (e.target === document.getElementById('rename-modal')) closeRename();
+});
+document.getElementById('rename-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') confirmRename();
+  if (e.key === 'Escape') closeRename();
+});
+
+document.getElementById('file-in').addEventListener('change', function(e) {
+  const f = e.target.files[0];
+  if (f) importFile(f);
+  e.target.value = '';
+});
+
+loadAll();
+
+/* ?new=charts or ?new=hubs, from the front page: straight to a blank document.
+   The address is cleaned first, so Back does not create another one. */
+const wanted = (location.search.match(/[?&]new=(charts|hubs)\b/) || [])[1];
+if (wanted) { history.replaceState(null, '', 'dashboard.html'); createDoc(wanted); }
+</script>
+</body>
+</html>

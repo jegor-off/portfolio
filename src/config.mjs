@@ -7,6 +7,7 @@ export const LANGS = ['en'];
 export const PAGES = [
   { id: 'home', slug: '' },
   { id: 'studio', slug: 'studio/' },
+  { id: 'studioapp', slug: 'studio/app/' }, // the app's own front page; the app is in studio-app/
   { id: 'ai', slug: 'ai/' },
   // Work cases share one template; their order here is the reading order (each links to the next).
   { id: 'trainee', slug: 'trainee-programme/', tpl: 'case' },

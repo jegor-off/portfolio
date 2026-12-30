@@ -57,7 +57,7 @@ export function bar(ctx, left = '') {
 </header>`;
 }
 
-export function layout(ctx, { title, description, body, main = '', head = '', og: ogp = null, ownBar = false }) {
+export function layout(ctx, { title, description, body, main = '', head = '', og: ogp = null, ownBar = false, header, footer: foot }) {
   const { lang, t, page } = ctx;
   const og = `${ctx.SITE}/assets/og/${ogp ? ogp.file : `og-${lang}.png`}`;
   // The 404 page is served at any depth, so it has no canonical address of its own.
@@ -93,11 +93,11 @@ ${seo}
 </head>
 <body class="${page.id}">
 <a class="skip" href="#main">${esc(t.meta.skip)}</a>
-${ownBar ? '' : bar(ctx)}
+${header ?? (ownBar ? '' : bar(ctx))}
 <main id="main" tabindex="-1"${main ? ` class="${main}"` : ''}>
 ${body}
 </main>
-${footer(ctx)}
+${foot ?? footer(ctx)}
 <dialog class="lb" aria-label="${esc(t.ui.openShot)}"><img alt=""><button class="lb-x" type="button">${esc(t.ui.close)}</button></dialog>
 </body>
 </html>

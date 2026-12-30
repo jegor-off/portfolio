@@ -41,7 +41,7 @@ export function render(ctx) {
 </section>
 
 <div class="st" id="work">
-  <section class="top">${big('Studio')}<div><p>${esc(h.studio.text)}</p><a class="lk" href="${to('studio')}">${esc(h.studio.caseLink)}</a><a class="lk" href="https://dzyubane.github.io/Studio/">${esc(h.studio.open)}</a></div></section>
+  <section class="top">${big('Studio')}<div><p>${esc(h.studio.text)}</p><a class="lk" href="${to('studio')}">${esc(h.studio.caseLink)}</a><a class="lk" href="${to('studioapp')}">${esc(h.studio.open)}</a></div></section>
   <div class="bn">
     <a class="t c8 big blue" href="${to('studio')}">${cut(ctx, 'en-page', h.studio.alts[0], [7, 11, 108], '(min-width: 801px) 72vw, 108vw')}</a>
     <div class="c4 big duo">

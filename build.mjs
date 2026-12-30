@@ -1,6 +1,6 @@
 // Static site build: templates in src/, texts in i18n/*.json, output in dist/.
 // No dependencies. Run: node build.mjs
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +16,22 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 if (existsSync(join(root, 'cv'))) cpSync(join(root, 'cv'), join(out, 'cv'), { recursive: true });
+
+// The Studio app: copied as is, its ?v=dev replaced with a hash of the whole folder.
+{
+  const from = join(root, 'studio-app'), to = join(out, 'studio/app');
+  const files = readdirSync(from, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && f.name !== 'README.md')
+    .map(f => join(f.parentPath, f.name)).sort();
+  const h = createHash('sha256');
+  files.forEach(f => h.update(readFileSync(f)));
+  const v = h.digest('hex').slice(0, 8);
+  for (const f of files) {
+    const dest = join(to, f.slice(from.length));
+    mkdirSync(dirname(dest), { recursive: true });
+    if (f.endsWith('.html')) writeFileSync(dest, readFileSync(f, 'utf8').replaceAll('?v=dev', `?v=${v}`));
+    else cpSync(f, dest);
+  }
+}
 
 // Styles and scripts carry a hash of their content (site.css?v=1a2b3c4d), so after an update
 // a browser never shows a new page with the old styles from its cache.
@@ -48,7 +64,7 @@ for (const page of PAGES) {
 
 // Old Russian addresses: /ru/<slug> sends the visitor to the same English page, the #anchor kept.
 for (const { slug } of PAGES) {
-  const dir = join(out, 'ru', slug), to = `${SITE}/${slug}`, rel = '../'.repeat(slug ? 2 : 1) + slug;
+  const dir = join(out, 'ru', slug), to = `${SITE}/${slug}`, rel = '../'.repeat(slug.split('/').length) + slug;
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), `<!DOCTYPE html>
 <html lang="en">

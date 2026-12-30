@@ -200,6 +200,8 @@ figcaption { margin-top: 12px; max-width: 46em; }
 .pad { padding: clamp(18px, 3.4vw, 64px); }
 .pad .shot { border-radius: 8px; overflow: hidden; }
 .pad img { height: auto; }
+.pair { display: grid; grid-template-columns: 1fr .3fr; gap: clamp(14px, 2.4vw, 46px); align-items: center; padding-inline: clamp(18px, 8vw, 170px); }
+@media (max-width: 800px) { .pair { grid-template-columns: 1fr; } .pair .shot + .shot { width: 64%; margin-inline: auto; } }
 .c6 > .pad { aspect-ratio: 16 / 10.8; display: grid; align-items: center; }
 figure.c6:nth-child(odd) .cap { padding-left: calc(var(--m) - 6px); }
 .blue { background: var(--blue); color: #fff; } .sky { background: var(--sky); } .night { background: var(--night); color: #fff; }

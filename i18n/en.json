@@ -72,8 +72,8 @@
       "caseLink": "Read the case",
       "open": "Open Studio",
       "alts": [
-        "A first-week page for new team members, built in Studio",
-        "Support team org chart in the editor",
+        "Team page of an invented projects office, built in Studio",
+        "Org chart of an invented projects office in the editor",
         "The page editor with its structure on the left"
       ]
     },
@@ -238,6 +238,292 @@
       ]
     ]
   },
+  "app": {
+    "title": "Studio: org charts and team pages in the browser",
+    "description": "Two visual editors: org charts and team pages. No account, documents stay in your browser.",
+    "nav": {
+      "label": "Studio",
+      "hubs": "Team pages",
+      "about": "How it was made"
+    },
+    "open": "Open Studio",
+    "title2": [
+      "Org charts",
+      "and team pages"
+    ],
+    "lead": "Two visual editors that show who does what and where to find it. This screen is a working chart: rearrange it.",
+    "take": "Continue in the editor",
+    "hint": "Drag a card, or click one to see who is behind it.",
+    "panel": {
+      "duties": "Responsibilities",
+      "people": "People",
+      "close": "Close the card"
+    },
+    "chart": {
+      "name": "Urban Projects Office",
+      "label": "Example org chart. Cards can be moved with the arrow keys and opened with Enter.",
+      "nodes": [
+        {
+          "role": "Office director",
+          "dept": "Management",
+          "color": "#2b27c4",
+          "at": [
+            80,
+            9
+          ],
+          "phone": [
+            50,
+            2
+          ],
+          "duties": [
+            "Chooses the projects for the year",
+            "Approves the budget"
+          ],
+          "people": [
+            "Anna White"
+          ]
+        },
+        {
+          "role": "Design lead",
+          "dept": "Design",
+          "color": "#0f766e",
+          "at": [
+            53,
+            41
+          ],
+          "phone": [
+            17,
+            28
+          ],
+          "duties": [
+            "Keeps one style across projects",
+            "Runs layout reviews"
+          ],
+          "people": [
+            "Olivia Green"
+          ]
+        },
+        {
+          "role": "Project lead",
+          "dept": "Projects",
+          "color": "#7c3aed",
+          "at": [
+            73,
+            41
+          ],
+          "phone": [
+            50,
+            28
+          ],
+          "duties": [
+            "Keeps the work plan",
+            "Meets the residents"
+          ],
+          "people": [
+            "David Miller"
+          ]
+        },
+        {
+          "role": "Workshop lead",
+          "dept": "Production",
+          "color": "#be185d",
+          "at": [
+            91,
+            41
+          ],
+          "phone": [
+            83,
+            28
+          ],
+          "duties": [
+            "Plans the workshop schedule",
+            "Buys materials"
+          ],
+          "people": [
+            "Arthur Bell"
+          ]
+        },
+        {
+          "role": "Architect",
+          "dept": "Squares and yards",
+          "color": "#0f766e",
+          "at": [
+            46,
+            64
+          ],
+          "phone": [
+            17,
+            54
+          ],
+          "duties": [
+            "Draws site plans"
+          ],
+          "people": [
+            "Irene Wood"
+          ]
+        },
+        {
+          "role": "Researcher",
+          "dept": "Surveys",
+          "color": "#6d28d9",
+          "at": [
+            67,
+            64
+          ],
+          "phone": [
+            50,
+            54
+          ],
+          "duties": [
+            "Collects residents’ opinions"
+          ],
+          "people": [
+            "Julia King",
+            "Nick Young"
+          ]
+        },
+        {
+          "role": "Carpenter",
+          "dept": "Benches",
+          "color": "#c2410c",
+          "at": [
+            89,
+            64
+          ],
+          "phone": [
+            83,
+            54
+          ],
+          "duties": [
+            "Makes street furniture"
+          ],
+          "people": [
+            "Paul Adams"
+          ]
+        },
+        {
+          "role": "Installation crew",
+          "dept": "On-site work",
+          "color": "#1d4ed8",
+          "at": [
+            67,
+            88
+          ],
+          "phone": [
+            50,
+            86
+          ],
+          "duties": [
+            "Puts everything in place",
+            "Checks safety"
+          ],
+          "people": []
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 7,
+          "doc": {
+            "type": "reg",
+            "title": "Drawing standards",
+            "desc": "What a plan must show before it goes to the site."
+          }
+        },
+        {
+          "from": 5,
+          "to": 7
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "doc": {
+            "type": "agr",
+            "title": "Furniture handover",
+            "desc": "Who accepts the benches and how they are checked."
+          }
+        }
+      ]
+    },
+    "hubs": {
+      "title": "A team page, built from blocks",
+      "text": "Pick a block to see how it looks on a finished page. All of them are ready-made in the editor, no code needed.",
+      "blocksLabel": "Blocks of the page",
+      "blocks": [
+        {
+          "id": "cards",
+          "name": "Cards"
+        },
+        {
+          "id": "chart",
+          "name": "Org chart"
+        },
+        {
+          "id": "table",
+          "name": "Table"
+        },
+        {
+          "id": "contacts",
+          "name": "Contacts"
+        },
+        {
+          "id": "faq",
+          "name": "Q&A"
+        }
+      ],
+      "whole": "Open the whole page",
+      "frame": "A block of an example hub page"
+    },
+    "factsLabel": "Good to know",
+    "facts": [
+      {
+        "b": "Stays in your browser",
+        "t": "No account and no server. Documents are saved in this browser, so keep a backup file: clearing browser data deletes them."
+      },
+      {
+        "b": "Leaves as one file",
+        "t": "Export gives a single HTML page that opens on its own or inside a wiki such as Confluence."
+      },
+      {
+        "b": "Comes back for edits",
+        "t": "Import an exported page and keep working on it, or send a chart to a colleague as a JSON file."
+      }
+    ],
+    "end": {
+      "title": "Start with an empty canvas",
+      "chart": "New chart",
+      "hub": "New team page"
+    },
+    "foot": {
+      "license": "Free and open source, AGPL v3.0.",
+      "source": "Source code",
+      "by": "Made by"
+    }
+  },
   "studio": {
     "title": "Studio: internal docs people actually open — Egor Dziuban",
     "description": "Case study: two visual editors for company documentation and a search engine that runs in the reader’s browser.",
@@ -261,7 +547,11 @@
         "v": "Plain HTML, CSS, JS · Claude Code"
       }
     ],
-    "heroCap": "A page made in Studio: the first week for new team members. All the content on these screenshots is invented.",
+    "heroCap": "A team page made in Studio, on a desktop and on a phone. All the content on these screenshots is invented.",
+    "heroAlts": [
+      "Team page of an invented projects office: heading, cards and an org chart",
+      "The same page on a phone"
+    ],
     "originTitle": "It started as an org chart",
     "origin": "I was asked to build an org chart. It grew into an editor: first a chart editor, then a hub editor, then smart search, a chat map and charts embedded in hubs. A hub or a chart now takes minutes: no code, no AI tokens, one visual style.",
     "editorsTitle": "Two editors, one way of working",
@@ -286,7 +576,7 @@
         "Copy and paste blocks, two-way arrows, avatars by link or file",
         "The same rendering in the editor, the exported page and inside a hub"
       ],
-      "alt": "Org chart editor with a support team structure and document bubbles on links"
+      "alt": "Org chart editor with the structure of an invented projects office and document bubbles on links"
     },
     "searchTitle": "A search engine that runs in the reader’s browser",
     "searchBefore": "Before, the global Confluence search returned everything, and a team search looked only at titles and short descriptions.",
@@ -381,7 +671,7 @@
     "chartsIntro": "A chart shows not only who reports to whom but which agreements hold the teams together. Documents sit as bubbles right on the links; a click on a card opens duties, people and documents. The same chart embeds into a hub as a snapshot, so the hub stays self-contained.",
     "chartsSelected": {
       "cap": "Editor: a selected block, its colour, duties and people.",
-      "alt": "Chart editor with a selected supervisor block and its properties panel"
+      "alt": "Chart editor with a selected project lead block and its properties panel"
     },
     "chartsCard": {
       "cap": "Inside a hub: the switcher in the heading and an opened role card.",

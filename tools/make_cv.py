@@ -50,7 +50,7 @@ li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 1.6mm
 
 EN = dict(
     lang='en', name='Egor Dziuban',
-    role='Training & Knowledge Management Lead <span>·</span> L&amp;D and enablement for support teams',
+    role='Learning &amp; Development Specialist, Knowledge Management',
     contacts=['Belgrade, Serbia · open to remote and relocation',
               '<b>your.own.egor@gmail.com</b> · Telegram @jegor_off',
               'egor.fyi · linkedin.com/in/egor-dziuban'],
@@ -64,18 +64,18 @@ EN = dict(
     h_exp='Experience',
     org='Confidential company · high-volume online payments · Belgrade, Serbia',
     jobs=[
-        ('Training & Knowledge Management Lead', 'May 2026 – present', 'Official title: Training & Assistance Specialist (Senior L2 PS)', [
+        ('Senior Learning & Development Specialist', 'May 2026 – present', 'Official title: Training & Assistance Specialist (Senior L2 Payment Support)', [
             'Lead two tracks, content and trainee training, and a team of specialists.',
             'Built an isolated training space for remote trainees to information security requirements; supervised 20+ training flows covering 70+ trainees.',
             'Built a documentation design system and moved three teams onto it: shared hubs, one CSS style for every article, pages assembled from ready blocks.',
             'Rebuilt the department’s main hubs in one style and one content logic, with an interactive OKR progress block.',
             'Merged the KPI and bonus rules into one article: 17 sections, 7 interactive calculators.',
             'Shipped six browser extensions that remove manual steps in ticket work, a request template generator and a one-page format for monthly one-to-ones.']),
-        ('Instructional Designer & Technical Writer', 'Aug 2025 – May 2026', 'Official title: Content & Training Specialist (L2 PS)', [
+        ('Knowledge Management Specialist', 'Aug 2025 – May 2026', 'Official title: Content & Training Specialist, L2 Payment Support', [
             'Built the Moodle course trainees are assessed on before probation: structure, lesson pages, slides.',
             'Moved the knowledge base from Bookstack to Confluence; redesigned contents pages and rolled out a dark theme.',
             'Made the onboarding deck for new hires and set the visual style for monthly and annual reports.']),
-        ('Support Trainer', 'Mar 2025 – Aug 2025', 'Official title: Training & Assistance Specialist (L2 PS)', [
+        ('Customer Support Trainer', 'Mar 2025 – Aug 2025', 'Official title: Training & Assistance Specialist, L2 Payment Support', [
             'Took trainees from day one to independent work on live payment cases; turned recurring cases into lessons.']),
         ('Payment Support Specialist (L2)', 'Sep 2024 – Mar 2025', '', [
             'Resolved escalated transaction issues across payment methods; documented fixes with payment providers.']),
@@ -101,7 +101,7 @@ EN = dict(
 
 RU = dict(
     lang='ru', name='Егор Дзюбан',
-    role='Training & Knowledge Management Lead <span>·</span> обучение и база знаний для поддержки',
+    role='Специалист по обучению и развитию, управление знаниями',
     contacts=['Белград, Сербия · удалённо или релокация',
               '<b>your.own.egor@gmail.com</b> · Telegram @jegor_off',
               'egor.fyi · linkedin.com/in/egor-dziuban'],
@@ -115,18 +115,18 @@ RU = dict(
     h_exp='Опыт',
     org='Компания под NDA · онлайн-платежи · Белград, Сербия',
     jobs=[
-        ('Training & Knowledge Management Lead', 'май 2026 – сейчас', 'Официально: Training & Assistance Specialist (Senior L2 PS)', [
+        ('Senior Learning & Development Specialist', 'май 2026 – сейчас', 'Официально: Training & Assistance Specialist (Senior L2 Payment Support)', [
             'Веду два направления — контент и обучение стажёров — и команду специалистов.',
             'Собрал изолированное пространство для удалённых стажёров с учётом требований ИБ; провёл 20+ потоков обучения, 70+ стажёров.',
             'Создал дизайн-систему документации и перевёл на неё три команды: общие хабы, единый CSS-стиль статей, страницы из готовых блоков.',
             'Пересобрал главные хабы отдела в одном стиле и одной логике, с интерактивным блоком прогресса по OKR.',
             'Свёл регламент KPI и премий в одну статью: 17 разделов, 7 интерактивных калькуляторов.',
             'Сделал шесть расширений для браузера, убирающих ручную работу в тикетах, генератор шаблонов запросов и формат ежемесячных встреч один на один.']),
-        ('Instructional Designer & Technical Writer', 'авг 2025 – май 2026', 'Официально: Content & Training Specialist (L2 PS)', [
+        ('Knowledge Management Specialist', 'авг 2025 – май 2026', 'Официально: Content & Training Specialist, L2 Payment Support', [
             'Собрал курс в Moodle, по которому стажёров допускают к испытательному сроку: структура, уроки, слайды.',
             'Перенёс базу знаний из Bookstack в Confluence, переделал оглавления и внедрил тёмную тему.',
             'Сделал онбординг-презентацию для новичков и визуальный стиль ежемесячных и годовых отчётов.']),
-        ('Support Trainer', 'мар 2025 – авг 2025', 'Официально: Training & Assistance Specialist (L2 PS)', [
+        ('Customer Support Trainer', 'мар 2025 – авг 2025', 'Официально: Training & Assistance Specialist, L2 Payment Support', [
             'Вёл стажёров от первого дня до самостоятельной работы; превращал частые сложные кейсы в уроки.']),
         ('Payment Support Specialist (L2)', 'сен 2024 – мар 2025', '', [
             'Решал эскалированные проблемы с транзакциями; документировал решения вместе с платёжными провайдерами.']),

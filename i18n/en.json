@@ -1,10 +1,10 @@
 {
   "meta": {
     "name": "Egor Dziuban",
-    "role": "Training & Knowledge Management Lead",
+    "role": "Learning & Development Specialist, Knowledge Management",
     "langName": "English",
     "skip": "Skip to content",
-    "ogAlt": "Egor Dziuban, Training & Knowledge Management Lead: I build the training, documentation and internal tools that help support teams work faster."
+    "ogAlt": "Egor Dziuban, Learning & Development Specialist, Knowledge Management: I build the training, documentation and internal tools that help support teams work faster."
   },
   "ui": {
     "nav": {
@@ -42,7 +42,7 @@
   },
   "home": {
     "title": "Egor Dziuban — training, documentation and internal tools for support teams",
-    "description": "Training & Knowledge Management Lead. I build the training, documentation and internal tools that help support teams work faster.",
+    "description": "Learning & Development Specialist, Knowledge Management. I build the training, documentation and internal tools that help support teams work faster.",
     "lead": "I turn what a support team knows into training, documentation and tools.",
     "nums": [
       {
@@ -140,22 +140,25 @@
     "xp": [
       [
         "2026 – now",
-        "Training & Knowledge Management Lead",
-        "Payment support, Belgrade"
+        "Senior Learning & Development Specialist",
+        "Payment support, Belgrade",
+        "Official title: Training & Assistance Specialist (Senior L2 Payment Support)"
       ],
       [
         "2025 – 2026",
-        "Instructional Designer & Technical Writer",
-        "Payment support, Belgrade"
+        "Knowledge Management Specialist",
+        "Payment support, Belgrade",
+        "Official title: Content & Training Specialist, L2 Payment Support"
       ],
       [
         "2025",
-        "Support Trainer",
-        "Payment support, Belgrade"
+        "Customer Support Trainer",
+        "Payment support, Belgrade",
+        "Official title: Training & Assistance Specialist, L2 Payment Support"
       ],
       [
         "2024 – 2025",
-        "Payment Support Specialist, Level 2",
+        "Payment Support Specialist (L2)",
         "Payment support, Belgrade"
       ],
       [
@@ -1359,7 +1362,7 @@
   },
   "about": {
     "title": "About — Egor Dziuban",
-    "description": "From wine educator to training and knowledge management lead: wine, teaching, payment support, training and the knowledge base, Studio.",
+    "description": "From wine educator to Senior Learning & Development Specialist: wine, teaching, payment support, training and the knowledge base, Studio.",
     "h1": "About",
     "lead": "I’ve been teaching people since 2018: first wine, now payment support. I started on the support floor with escalated payment cases, so my materials come from real ones.",
     "pathTitle": "Path",
@@ -1392,12 +1395,12 @@
       {
         "d": "2025",
         "p": "Training and knowledge base",
-        "t": "Support trainer, then instructional designer and technical writer."
+        "t": "Customer Support Trainer, then Knowledge Management Specialist."
       },
       {
         "d": "2026",
         "p": "Training and knowledge base · Studio",
-        "t": "Training and knowledge management lead with a team of specialists. Designed Studio, an editor for internal documentation."
+        "t": "Senior Learning & Development Specialist with a team of specialists. Designed Studio, an editor for internal documentation."
       }
     ],
     "langTitle": "Languages",

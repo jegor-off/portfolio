@@ -37,7 +37,7 @@ export function render(ctx) {
 
 <section class="xp wrap k">
   ${big(h.xpTitle)}
-  <ol>${h.xp.map((x, i) => `<li${i === 4 ? ' class="gap"' : ''}><span>${esc(x[0])}</span><b>${esc(x[1])}</b><span>${esc(x[2])}</span></li>`).join('')}</ol>
+  <ol>${h.xp.map((x, i) => `<li${i === 4 ? ' class="gap"' : ''}><span>${esc(x[0])}</span><b>${esc(x[1])}</b><span>${esc(x[2])}${x[3] ? `<small>${esc(x[3])}</small>` : ''}</span></li>`).join('')}</ol>
 </section>
 
 <div class="st" id="work">
